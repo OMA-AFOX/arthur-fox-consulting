@@ -1,5 +1,5 @@
 export const CALENDLY_URL = 'https://calendly.com/arthur-fox';
-export const CONTACT_EMAIL = 'arthur@yieldseeker.xyz';
+export const CONTACT_EMAIL = 'arthur@tokenpage.xyz';
 
 export type WorkCategory = 'AI & Agents' | 'Software & Web3' | 'Ventures';
 
@@ -611,7 +611,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'How quickly can we get started?',
     answer:
-      'I take on a small number of engagements at a time alongside running YieldSeeker. Book a 30-minute discovery call via Calendly or email arthur@yieldseeker.xyz with a few lines on what you are building, and I will tell you straight away whether I can help and when I can start.',
+      'I take on a small number of engagements at a time alongside running YieldSeeker. Book a 30-minute discovery call via Calendly or email arthur@tokenpage.xyz with a few lines on what you are building, and I will tell you straight away whether I can help and when I can start.',
   },
 ];
 
