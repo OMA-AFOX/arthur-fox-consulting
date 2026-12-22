@@ -1,7 +1,7 @@
 import type { SecondaryProject } from '../data/content';
 
 /** Small picture card, used for "More shipped work" and the experiments page */
-export function ProjectCard({ item }: { item: Omit<SecondaryProject, 'category'> }) {
+export function ProjectCard({ item }: { item: SecondaryProject }) {
   // Links within this site open in the same tab, others in a new one
   const external = item.url?.startsWith('http');
   const content = (

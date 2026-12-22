@@ -15,7 +15,7 @@ interface Entry {
   description: string;
 }
 
-const card = ({ slug, ...rest }: Entry): Omit<SecondaryProject, 'category'> => ({
+const card = ({ slug, ...rest }: Entry): SecondaryProject => ({
   ...rest,
   image: `experiments-art/${slug}.jpg`,
   url: `${import.meta.env.BASE_URL}experiments/${slug}/`,

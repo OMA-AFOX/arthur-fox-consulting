@@ -49,14 +49,14 @@ html:root .nav-toggle { border-radius: var(--hy-r); }
 
 /* Boxes: single cards, and Current's joined cells treated as one box */
 html:root :is(.portrait-frame, .proof-ledger, .ai-practice-card, .work-card, .sec-card,
-  .process-grid, .writing-card, .about-callout, .social-strip, .faq-list, .filter-tabs) {
+  .process-grid, .writing-card, .about-callout, .social-strip, .faq-list) {
   background: var(--bg-light);
   border: 1px solid var(--border-light);
   border-radius: var(--hy-r);
   box-shadow: var(--hy-shadow);
 }
 html:root :is(.proof-ledger, .process-grid, .social-strip, .faq-list, .work-card,
-  .writing-card, .filter-tabs, .practices-grid, .formats-grid) { overflow: hidden; }
+  .writing-card, .practices-grid, .formats-grid) { overflow: hidden; }
 
 /* The outer box draws the edge, so the last cells don't double it */
 html:root :is(.proof-cell, .process-cell, .social-cell) { margin: 0 -1px -1px 0; }
@@ -231,7 +231,7 @@ html:root .ai-practice-list li::before {
 }
 
 /* Small labels: nothing under 12px */
-html:root :is(.mono, .eyebrow, .filter-count, .tag, .social-handle, .ai-practice-tag, .work-ext) { font-size: 12px; }
+html:root :is(.mono, .eyebrow, .tag, .social-handle, .ai-practice-tag, .work-ext) { font-size: 12px; }
 html:root :is(.mono, .eyebrow) { letter-spacing: 0.06em; }
 html:root :is(.sec-outcome, .work-metric) { font-size: 12.5px; letter-spacing: 0.02em; }
 html:root .sec-outcome { font-weight: 500; }
@@ -240,10 +240,6 @@ html:root .hero-title { margin-top: 0; }
 html:root .format-title { line-height: 1.2; }
 
 @media (max-width: 760px) {
-  html:root .filter-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
-  html:root .filter-tab { justify-content: space-between; padding: 12px 14px; }
-  html:root .filter-tab:nth-child(even) { border-right: none; }
-  html:root .filter-tab:nth-child(-n + 2) { border-bottom: 1px solid var(--border-light); }
   html:root .ledger-head { flex-direction: column; align-items: flex-start; gap: 6px; }
   html:root .format-head { flex-direction: column; align-items: flex-start; gap: 4px; }
   html:root :is(.practices-grid, .formats-grid, .testimonials-featured, .testimonials-grid) { gap: 14px; }

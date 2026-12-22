@@ -1,7 +1,7 @@
 export const CALENDLY_URL = 'https://calendly.com/arthur-fox';
 export const CONTACT_EMAIL = 'arthur@yieldseeker.xyz';
 
-export type WorkCategory = 'All' | 'AI & Agents' | 'Software & Web3' | 'Ventures';
+export type WorkCategory = 'AI & Agents' | 'Software & Web3' | 'Ventures';
 
 export interface ProofStat {
   value: string;
@@ -31,9 +31,7 @@ export interface AiPracticeCard {
 export interface FlagshipProject {
   id: string;
   name: string;
-  category: Exclude<WorkCategory, 'All'>;
-  /** Other filters this project also belongs under */
-  alsoIn?: Exclude<WorkCategory, 'All'>[];
+  category: WorkCategory;
   role: string;
   metric: string;
   summary: string;
@@ -47,7 +45,6 @@ export interface FlagshipProject {
 
 export interface SecondaryProject {
   name: string;
-  category: Exclude<WorkCategory, 'All'>;
   outcome: string;
   description: string;
   image: string;
@@ -233,7 +230,6 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     id: 'yieldseeker',
     name: 'YieldSeeker',
     category: 'AI & Agents',
-    alsoIn: ['Ventures'],
     role: 'Co-founder & CEO',
     metric: '$470M+ agent-led volume · 280k+ txs',
     summary:
@@ -247,7 +243,6 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     id: 'tokenpage',
     name: 'TokenPage',
     category: 'Ventures',
-    alsoIn: ['AI & Agents', 'Software & Web3'],
     role: 'Co-founder',
     metric: '20+ shipped products · Studio behind YieldSeeker',
     summary:
@@ -287,7 +282,6 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     id: 'everything-timeline',
     name: 'The Everything Timeline',
     category: 'Ventures',
-    alsoIn: ['AI & Agents'],
     role: 'Creator & Builder',
     metric: '50+ country packs · 114+ daily builds',
     summary:
@@ -316,7 +310,6 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
 export const LEDGER_PROJECTS: SecondaryProject[] = [
   {
     name: 'Zen Swap',
-    category: 'Software & Web3',
     outcome: 'Shipped in weeks · Zen Academy',
     description: 'Bespoke onchain swap platform for the Zen Academy community, built with Zeneca.',
     image: 'projects/zenswap.jpg',
@@ -324,7 +317,6 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
   },
   {
     name: 'SwapShop',
-    category: 'Software & Web3',
     outcome: 'MVP in a weekend · full launch in weeks',
     description: 'Peer-to-peer NFT trading app built from concept to launch, now rolled into Wolf Game.',
     image: 'projects/swapshop.jpg',
@@ -332,7 +324,6 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
   },
   {
     name: 'Sprite Club',
-    category: 'Software & Web3',
     outcome: '$1.5M+ ETH raised',
     description: 'Interactive choose-your-own-adventure onchain minting experience.',
     image: 'projects/sprite-club.jpg',
@@ -340,7 +331,6 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
   },
   {
     name: 'Cold Blooded Creepz',
-    category: 'Software & Web3',
     outcome: '5 high-traffic launches',
     description: 'Multi-drop smart contracts and web apps for a major Web3 gaming brand.',
     image: 'projects/creepz-site.jpg',
@@ -348,7 +338,6 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
   },
   {
     name: 'Rude Boys',
-    category: 'Software & Web3',
     outcome: 'Multi-drop delivery',
     description: 'Custom mint site, collector experience, and smart-contract releases.',
     image: 'projects/rudeboys.jpg',
@@ -356,7 +345,6 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
   },
   {
     name: 'Mint Media',
-    category: 'Software & Web3',
     outcome: 'End-to-end Web3 build',
     description: 'Custom web application and token infrastructure for a digital media studio.',
     image: 'projects/mintmedia.jpg',
@@ -364,7 +352,6 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
   },
   {
     name: 'Cameo Pass',
-    category: 'Software & Web3',
     outcome: 'Smart-contract audit review',
     description: 'Independent security review and second pair of eyes for Cameo’s Web3 team.',
     image: 'projects/cameo.jpg',
@@ -372,7 +359,6 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
   },
   {
     name: 'Frontdoor',
-    category: 'Software & Web3',
     outcome: '$1M-backed MVP launch',
     description: 'Zero-to-one product build to get a newly funded startup to market quickly.',
     image: 'projects/frontdoor-site.jpg',
@@ -380,7 +366,6 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
   },
   {
     name: 'Fishy Fam',
-    category: 'Software & Web3',
     outcome: 'Full-stack Web3 launch',
     description: 'Custom smart contracts and community web app for an NFT collection.',
     image: 'projects/fishyfam.jpg',
@@ -388,7 +373,6 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
   },
   {
     name: 'Elixir',
-    category: 'Software & Web3',
     outcome: 'Product design & development',
     description: 'Took a startup’s idea to a fully designed product, with hands-on development along the way.',
     image: 'projects/elixir-app.jpg',
@@ -396,7 +380,6 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
   },
   {
     name: 'MillionDollarTokenPage',
-    category: 'Ventures',
     outcome: 'Origin of TokenPage (2021)',
     description: 'Viral onchain pixel-grid experiment that grew into the TokenPage studio.',
     image: 'projects/mdtp.png',
@@ -404,7 +387,6 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
   },
   {
     name: 'PFP Kit',
-    category: 'Software & Web3',
     outcome: 'NFT community tooling',
     description: 'Web tool letting collectors customise and download token-gated profile art.',
     image: 'projects/pfpkit.jpg',
@@ -412,7 +394,6 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
   },
   {
     name: 'Community Hub',
-    category: 'Software & Web3',
     outcome: 'TokenPage in-house product',
     description: 'Branded, customisable hubs for NFT communities, with galleries, member tools, and rankings.',
     image: 'projects/community-hub.png',
@@ -420,7 +401,6 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
   },
   {
     name: '30 Days of NFT Tech',
-    category: 'Software & Web3',
     outcome: 'Zen Academy collaboration',
     description: 'Free 30-day email course I wrote on smart contracts, blockchains, and consensus.',
     image: 'projects/nft-tech-30.jpg',
@@ -428,7 +408,6 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
   },
   {
     name: 'VReel',
-    category: 'Ventures',
     outcome: 'Co-founder & CTO (2016–2019)',
     description: '360° virtual-reality video platform built from prototype to live product.',
     image: 'projects/vreel.png',
@@ -436,7 +415,6 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
   },
   {
     name: 'Wonderbook: Book of Spells',
-    category: 'Software & Web3',
     outcome: 'Sony London Studio · 2012',
     description: 'Augmented-reality storybook game for PlayStation 3, the launch title for Sony’s Wonderbook.',
     image: 'projects/wonderbook.jpg',

@@ -39,8 +39,8 @@ export function ExperimentsPage() {
             </p>
 
             {[
-              { title: 'Games', items: GAMES },
               { title: 'Apps', items: APPS },
+              { title: 'Games', items: GAMES },
             ].map(({ title, items }) => (
               <section key={title} className="exp-group">
                 <h2>{title}</h2>

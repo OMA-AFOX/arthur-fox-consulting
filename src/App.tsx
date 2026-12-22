@@ -18,15 +18,11 @@ import {
   PUBLICATIONS,
   SOCIAL_LINKS,
   TESTIMONIALS,
-  type WorkCategory,
 } from './data/content';
-
-const CATEGORIES: WorkCategory[] = ['All', 'AI & Agents', 'Software & Web3', 'Ventures'];
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 
 export function App() {
-  const [activeCategory, setActiveCategory] = useState<WorkCategory>('All');
   const [showAllWork, setShowAllWork] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -37,18 +33,6 @@ export function App() {
     const id = window.location.hash.slice(1);
     if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
   }, []);
-
-  const flagshipIn = (cat: WorkCategory) =>
-    FLAGSHIP_PROJECTS.filter(
-      (p) => cat === 'All' || p.category === cat || p.alsoIn?.some((c) => c === cat),
-    );
-
-  const filteredFlagship = flagshipIn(activeCategory);
-
-  const filteredSecondary =
-    activeCategory === 'All'
-      ? LEDGER_PROJECTS
-      : LEDGER_PROJECTS.filter((p) => p.category === activeCategory);
 
   const featuredQuotes = TESTIMONIALS.filter((t) => t.featured);
   const secondaryQuotes = TESTIMONIALS.filter((t) => !t.featured);
@@ -109,7 +93,7 @@ export function App() {
                     />
                   </div>
                   <div className="portrait-caption">
-                    <span className="mono">Arthur Fox · Remote · Global</span>
+                    <span className="mono">Arthur Fox · London · Remote</span>
                     <span className="portrait-status">
                       <span className="status-dot" aria-hidden="true" />
                       <span className="mono">Selective availability</span>
@@ -203,39 +187,9 @@ export function App() {
               </p>
             </div>
 
-            <div className="filter-bar reveal">
-              <div className="filter-tabs" role="tablist" aria-label="Filter projects by category">
-                {CATEGORIES.map((cat) => {
-                  const count =
-                    cat === 'All'
-                      ? FLAGSHIP_PROJECTS.length + LEDGER_PROJECTS.length
-                      : flagshipIn(cat).length +
-                        LEDGER_PROJECTS.filter((p) => p.category === cat).length;
-
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      role="tab"
-                      aria-selected={activeCategory === cat}
-                      className={`filter-tab ${activeCategory === cat ? 'is-active' : ''}`}
-                      onClick={() => setActiveCategory(cat)}
-                    >
-                      <span>{cat}</span>
-                      <span className="filter-count">{count}</span>
-                    </button>
-                  );
-                })}
-              </div>
-              <span className="mono filter-summary">
-                Showing {filteredFlagship.length} flagship
-                {filteredSecondary.length > 0 && ` · ${filteredSecondary.length} additional`}
-              </span>
-            </div>
-
             {/* Flagship Case Studies */}
             <div className="work-grid reveal">
-              {filteredFlagship.map((project) => (
+              {FLAGSHIP_PROJECTS.map((project) => (
                 <article key={project.id} className="work-card">
                   <div className="work-visual-wrap">
                     <img
@@ -282,7 +236,6 @@ export function App() {
             </div>
 
             {/* Secondary Shipped Work Visual Grid with Lively Hover Motion */}
-            {filteredSecondary.length > 0 && (
             <div className="ledger-block is-visible">
               <div className="ledger-head">
                 <div>
@@ -290,34 +243,33 @@ export function App() {
                   <h3 className="ledger-title">Client launches, tools &amp; ventures</h3>
                 </div>
                 <span className="mono ledger-count">
-                  {filteredSecondary.length} {filteredSecondary.length === 1 ? 'project' : 'projects'}
+                  {LEDGER_PROJECTS.length} projects
                 </span>
               </div>
 
               <div className={`secondary-grid ${showAllWork ? '' : 'is-collapsed'}`}>
-                {filteredSecondary.map((item) => (
+                {LEDGER_PROJECTS.map((item) => (
                   <ProjectCard key={item.name} item={item} />
                 ))}
               </div>
 
               {/* Phones only: the first six show until this is pressed */}
-              {filteredSecondary.length > 6 && !showAllWork && (
+              {LEDGER_PROJECTS.length > 6 && !showAllWork && (
                 <button
                   type="button"
                   className="btn btn-secondary show-all-work"
                   onClick={() => setShowAllWork(true)}
                 >
-                  Show all {filteredSecondary.length} projects
+                  Show all {LEDGER_PROJECTS.length} projects
                 </button>
               )}
             </div>
-            )}
 
             <a href={asset('experiments/')} className="experiments-link">
               <span>
                 <strong>Experiments</strong>
                 <span className="experiments-link-text">
-                  Small games and apps I build for myself, outside client work.
+                  Small apps and games I build for myself, outside client work.
                 </span>
               </span>
               <span className="experiments-link-cta">See experiments →</span>

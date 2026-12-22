@@ -789,57 +789,6 @@ button {
 }
 
 /* 5. Selected Work & Lively Visual Cards */
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 28px;
-}
-
-.filter-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  border: 1px solid var(--border-light-strong);
-  background: var(--bg-light);
-}
-
-.filter-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  background: transparent;
-  border: none;
-  border-right: 1px solid var(--border-light);
-  color: var(--muted-light);
-  font-size: 13.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.filter-tab:last-child {
-  border-right: none;
-}
-
-.filter-tab:hover {
-  background: var(--bg-light-alt);
-  color: var(--text-light);
-}
-
-.filter-tab.is-active {
-  background: var(--bg-dark);
-  color: var(--text-dark);
-}
-
-.filter-count {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  opacity: 0.72;
-}
-
 .work-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
