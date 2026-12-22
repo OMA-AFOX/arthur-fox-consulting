@@ -1,10 +1,9 @@
-@import './looks-editorial.css';
 @import './looks-bento.css';
-@import './looks-obsidian.css';
+@import './looks-hybrid.css';
 /* =====================================================================
    v7 · Design look switcher + alternative looks
    Look 1 "current" = v6 styles untouched (only the slim switcher bar is added).
-   Looks 2-4 are scoped under html[data-look="..."] and never affect "current".
+   Looks 2-3 are scoped under html[data-look="..."] and never affect "current".
    ===================================================================== */
 
 :root {

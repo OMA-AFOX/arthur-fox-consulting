@@ -1,0 +1,249 @@
+/* =====================================================================
+   LOOK 3 · HYBRID - Current's identity on Bento's structure
+   From Current: forest and mint palette, mono labels, and the light/dark
+   rhythm (without its background grid). From Bento: separate rounded tiles, the tall portrait,
+   a highlighted stat, and one large feature project.
+   Colours are inherited from index.css, so palette edits there apply here.
+   ===================================================================== */
+html[data-look="hybrid"] {
+  --hy-tile: #ffffff;
+  --hy-line: rgba(0, 19, 1, 0.11);
+  --hy-mint-soft: #e3f6ea;
+  --hy-r: 16px;
+  --hy-r-lg: 28px;
+  --hy-gap: 14px;
+  --hy-shadow: 0 1px 2px rgba(0, 19, 1, 0.04), 0 10px 26px -16px rgba(0, 19, 1, 0.16);
+  --hy-shadow-hover: 0 2px 4px rgba(0, 19, 1, 0.05), 0 20px 40px -18px rgba(0, 19, 1, 0.3);
+}
+
+/* Square brackets don't suit rounded tiles */
+html[data-look="hybrid"] .brk::before,
+html[data-look="hybrid"] .brk::after { display: none; }
+
+html[data-look="hybrid"] .btn { border-radius: 10px; }
+html[data-look="hybrid"] .btn:focus-visible,
+html[data-look="hybrid"] a:focus-visible,
+html[data-look="hybrid"] button:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 2px; }
+html[data-look="hybrid"] .band-dark a:focus-visible { outline-color: var(--accent-dark); }
+html[data-look="hybrid"] .brand-mark { border-radius: 3px; }
+html[data-look="hybrid"] .nav-toggle { border-radius: 10px; }
+
+/* Shared light tile */
+html[data-look="hybrid"] :is(.portrait-frame, .proof-cell, .ai-practice-card, .work-card, .sec-card,
+  .process-cell, .writing-card, .social-cell, .faq-item, .about-callout) {
+  background: var(--hy-tile);
+  border: 1px solid var(--hy-line);
+  border-radius: var(--hy-r);
+  box-shadow: var(--hy-shadow);
+}
+
+/* Shared dark tile */
+html[data-look="hybrid"] :is(.practice-card, .quote-card) {
+  background: var(--bg-dark-alt);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--hy-r);
+}
+
+/* Joined hairline grids become separate tiles */
+html[data-look="hybrid"] :is(.proof-ledger, .practices-grid, .ai-practice-grid, .work-grid, .secondary-grid,
+  .process-grid, .formats-grid, .testimonials-featured, .testimonials-grid, .writing-grid, .social-strip) {
+  gap: var(--hy-gap);
+  border: none;
+  background: transparent;
+}
+
+/* Hero: copy sits on the open canvas, portrait becomes a tall tile */
+html[data-look="hybrid"] .hero { padding: 40px 0 28px; border-bottom: none; background-image: none; }
+html[data-look="hybrid"] .hero-grid {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: stretch;
+}
+html[data-look="hybrid"] .hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 0;
+}
+html[data-look="hybrid"] .hero-title { font-size: clamp(38px, 5.2vw, 68px); }
+html[data-look="hybrid"] .portrait-col { align-items: stretch; }
+html[data-look="hybrid"] .portrait-frame {
+  max-width: none;
+  height: 100%;
+  padding: 10px;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+}
+html[data-look="hybrid"] .portrait-img-wrap { flex: 1; min-height: 400px; border-radius: 14px; }
+html[data-look="hybrid"] .portrait-img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+html[data-look="hybrid"] .portrait-caption { padding: 12px 6px 4px; flex-wrap: wrap; gap: 6px 12px; }
+
+/* Stats: four tiles, the headline number in forest and mint */
+html[data-look="hybrid"] .proof-ledger { margin-top: 32px; }
+html[data-look="hybrid"] .proof-cell { padding: 22px 22px 20px; }
+html[data-look="hybrid"] .proof-value { font-size: 30px; }
+html[data-look="hybrid"] .proof-cell:nth-child(2) {
+  background: var(--bg-dark);
+  border-color: var(--bg-dark);
+}
+html[data-look="hybrid"] .proof-cell:nth-child(2) .proof-value { color: var(--accent-dark); }
+html[data-look="hybrid"] .proof-cell:nth-child(2) .proof-label { color: var(--text-dark); }
+html[data-look="hybrid"] .proof-cell:nth-child(2) .proof-detail { color: var(--muted-dark); }
+
+html[data-look="hybrid"] .pedigree { background: var(--bg-light); border-bottom: none; padding: 14px 0 32px; }
+
+/* Bands: dark sections become one large inset tile */
+html[data-look="hybrid"] .band { padding: 88px 0; }
+html[data-look="hybrid"] .band-light-alt { border: none; }
+html[data-look="hybrid"] .band-dark { margin: 0 16px; padding: 76px 0; border-radius: var(--hy-r-lg); }
+html[data-look="hybrid"] .band-dark::before { display: none; }
+html[data-look="hybrid"] #services { background-color: var(--bg-dark); }
+html[data-look="hybrid"] #ai-in-practice { background: var(--bg-light); }
+
+html[data-look="hybrid"] .cap-heading::before { border-radius: 50%; }
+html[data-look="hybrid"] .ai-practice-num { font-size: 13px; }
+
+/* Filters */
+html[data-look="hybrid"] .filter-tabs {
+  gap: 2px;
+  padding: 4px;
+  border-color: var(--hy-line);
+  border-radius: 12px;
+  background: var(--hy-tile);
+}
+html[data-look="hybrid"] .filter-tab { border-right: none; border-radius: 8px; padding: 8px 14px; }
+
+/* Work: a full-width feature tile, then pairs */
+html[data-look="hybrid"] .work-card {
+  overflow: hidden;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+html[data-look="hybrid"] .work-card::after { display: none; }
+html[data-look="hybrid"] :is(.work-card, .sec-card, .writing-card, .ai-practice-card):hover {
+  background: var(--hy-tile);
+  transform: translateY(-3px);
+  border-color: rgba(18, 122, 64, 0.45);
+  box-shadow: var(--hy-shadow-hover);
+}
+html[data-look="hybrid"] .work-metric {
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: var(--hy-mint-soft);
+  border-color: rgba(18, 122, 64, 0.18);
+  color: var(--accent-light-deep);
+}
+html[data-look="hybrid"] .tag { border-radius: 6px; }
+
+@media (min-width: 1081px) {
+  html[data-look="hybrid"] .work-card:first-child,
+  html[data-look="hybrid"] .work-card:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+    display: grid;
+    align-items: stretch;
+  }
+  html[data-look="hybrid"] .work-card:first-child { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  html[data-look="hybrid"] .work-card:last-child:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+  html[data-look="hybrid"] .work-card:last-child:nth-child(even) .work-visual-wrap { order: 2; }
+  html[data-look="hybrid"] .work-card:is(:first-child, :last-child:nth-child(even)) .work-visual-wrap { border-bottom: none; }
+  html[data-look="hybrid"] .work-card:is(:first-child, :last-child:nth-child(even)) .work-body {
+    justify-content: center;
+    padding: 36px 40px;
+  }
+  html[data-look="hybrid"] .work-card:first-child .work-name { font-size: 32px; }
+  html[data-look="hybrid"] .work-card:first-child .work-summary { font-size: 16px; }
+}
+
+html[data-look="hybrid"] :is(.work-visual-wrap, .sec-thumb-wrap) { background: var(--bg-light-alt); }
+
+/* More shipped work: framed thumbnails */
+html[data-look="hybrid"] .sec-card { padding: 8px 8px 0; }
+html[data-look="hybrid"] .sec-thumb-wrap { border: 1px solid var(--hy-line); border-radius: 10px; }
+html[data-look="hybrid"] .sec-info { padding: 14px 8px 16px; }
+
+/* Engagement: a soft mint panel, so it doesn't run into the dark testimonials */
+html[data-look="hybrid"] .engagement-showcase {
+  margin-top: 40px;
+  padding: 36px;
+  background: var(--hy-mint-soft);
+  border: 1px solid rgba(18, 122, 64, 0.16);
+  border-radius: var(--hy-r-lg);
+  color: var(--text-light);
+}
+html[data-look="hybrid"] .engagement-showcase .eyebrow-dark { color: var(--accent-light-deep); }
+html[data-look="hybrid"] :is(.engagement-title, .format-title, .format-list li) { color: var(--text-light); }
+html[data-look="hybrid"] :is(.engagement-sub, .format-desc, .format-fit) { color: var(--muted-light); }
+html[data-look="hybrid"] .format-cell,
+html[data-look="hybrid"] .format-cell:hover {
+  background: var(--hy-tile);
+  border: 1px solid var(--hy-line);
+  border-radius: 20px;
+}
+html[data-look="hybrid"] .format-cell::before { display: none; }
+html[data-look="hybrid"] :is(.format-tag, .format-check) { color: var(--accent-light-deep); }
+html[data-look="hybrid"] .format-headline { color: var(--accent-light-deep); }
+html[data-look="hybrid"] .format-list { border-top-color: var(--border-light); }
+html[data-look="hybrid"] .engagement-showcase .btn-mint { background: var(--bg-dark); border-color: var(--bg-dark); color: var(--text-dark); }
+html[data-look="hybrid"] .engagement-showcase .btn-mint:hover { background: var(--accent-light-deep); border-color: var(--accent-light-deep); }
+
+/* Testimonials: the lead quote gets the mint tile */
+html[data-look="hybrid"] .testimonials-featured { margin-bottom: var(--hy-gap); }
+html[data-look="hybrid"] .quote-avatar { border-radius: 50%; }
+html[data-look="hybrid"] #testimonials { margin-top: 16px; }
+html[data-look="hybrid"] .testimonials-grid .quote-meta { flex-direction: column; align-items: flex-start; }
+html[data-look="hybrid"] .testimonials-grid .quote-context { text-align: left; }
+html[data-look="hybrid"] .quote-card-featured:first-child { background: var(--accent-dark); border-color: var(--accent-dark); }
+html[data-look="hybrid"] .quote-card-featured:first-child :is(.quote-text, .quote-author, .quote-role, .quote-context) { color: var(--bg-dark); }
+html[data-look="hybrid"] .quote-card-featured:first-child a.quote-author:hover { color: var(--bg-dark); text-decoration: underline; }
+html[data-look="hybrid"] .quote-card-featured:first-child .quote-meta { border-top-color: rgba(0, 19, 1, 0.2); }
+
+html[data-look="hybrid"] .writing-card { overflow: hidden; }
+
+/* About */
+html[data-look="hybrid"] #about { background: var(--bg-light); padding-top: 0; }
+html[data-look="hybrid"] .about-callout { background: var(--hy-mint-soft); border-color: rgba(18, 122, 64, 0.16); box-shadow: none; }
+
+/* FAQ */
+html[data-look="hybrid"] #faq { background: var(--bg-light-alt); }
+html[data-look="hybrid"] .faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: none;
+  background: transparent;
+}
+html[data-look="hybrid"] .faq-item { box-shadow: none; }
+html[data-look="hybrid"] .faq-item.is-open { background: var(--hy-tile); border-color: rgba(18, 122, 64, 0.4); }
+
+/* Footer: closes the page as the last dark tile */
+html[data-look="hybrid"] .footer-band { margin: 16px; padding-bottom: 32px; }
+
+@media (max-width: 1080px) {
+  html[data-look="hybrid"] .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+  html[data-look="hybrid"] .portrait-frame { max-width: 440px; }
+}
+
+@media (max-width: 760px) {
+  html[data-look="hybrid"] { --hy-gap: 12px; --hy-r-lg: 22px; }
+  html[data-look="hybrid"] .hero { padding: 20px 0 24px; }
+  html[data-look="hybrid"] .portrait-frame { max-width: none; }
+  html[data-look="hybrid"] .portrait-img-wrap { min-height: 320px; }
+  html[data-look="hybrid"] .proof-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
+  html[data-look="hybrid"] .proof-cell { padding: 16px; }
+  html[data-look="hybrid"] .proof-value { font-size: 22px; }
+  html[data-look="hybrid"] .proof-label { font-size: 14px; }
+  html[data-look="hybrid"] .band { padding: 60px 0; }
+  html[data-look="hybrid"] .band-dark { margin: 0 8px; padding: 48px 0; }
+  html[data-look="hybrid"] .band-dark .wrap { padding: 0 14px; }
+  html[data-look="hybrid"] #about { padding-top: 0; }
+  html[data-look="hybrid"] #testimonials { margin-top: 8px; }
+  html[data-look="hybrid"] .secondary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-look="hybrid"] .sec-card { padding: 6px 6px 0; }
+  html[data-look="hybrid"] .sec-info { padding: 10px 6px 12px; }
+  html[data-look="hybrid"] .sec-name { font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+  html[data-look="hybrid"] .testimonials-featured .quote-meta { flex-direction: column; align-items: flex-start; }
+  html[data-look="hybrid"] .testimonials-featured .quote-context { text-align: left; }
+  html[data-look="hybrid"] .engagement-showcase { padding: 18px; }
+  html[data-look="hybrid"] .footer-band { margin: 8px; padding-bottom: 24px; }
+}

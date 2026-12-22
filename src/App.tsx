@@ -320,7 +320,7 @@ export function App() {
                         <div className="sec-top">
                           <span className="sec-name">
                             {item.name}
-                            {item.url ? <span className="sec-arrow"> ↗</span> : null}
+                            {item.url ? <span className="sec-arrow">{'\u00a0'}↗</span> : null}
                           </span>
                         </div>
                         <p className="sec-desc">{item.description}</p>

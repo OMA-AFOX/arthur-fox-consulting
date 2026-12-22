@@ -1,6 +1,6 @@
 
 /* =====================================================================
-   LOOK 4 · BENTO - modern product studio, interlocking rounded tiles
+   LOOK 2 · BENTO - modern product studio, interlocking rounded tiles
    ===================================================================== */
 html[data-look="bento"] {
   --bn-bg: #f5f7fb;
@@ -210,6 +210,7 @@ html[data-look="bento"] .pedigree-inner {
   border-radius: 18px;
   padding: 16px 24px;
   width: calc(100% - 56px);
+  max-width: calc(var(--wrap) - 56px);
   box-shadow: var(--bn-shadow);
 }
 html[data-look="bento"] .pedigree-label { color: var(--bn-muted); }
