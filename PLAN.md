@@ -12,7 +12,7 @@ Status: **Checkpoint / Rough Start** (paused intentionally before full visual po
 - **Repo & Hosting:**
   - Public GitHub repo: `https://github.com/OMA-AFOX/arthur-fox-consulting`
   - Collaborator: `arthur-fox`
-  - Hosting: GitHub Actions -> GitHub Pages (`https://oma-afox.github.io/arthur-fox-consulting/`, Vite `base: '/arthur-fox-consulting/'`).
+  - Hosting: GitHub Actions -> GitHub Pages (`https://afox.im/`, Vite `base: '/'`, custom domain in `public/CNAME`).
 - **Headshot asset:** `public/arthur-headshot.png` (copied from `/workspace/shared/arthur-headshot.png`, 800×800).
 
 ## 2. Design System
