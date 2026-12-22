@@ -6,14 +6,13 @@ Status: **Checkpoint / Rough Start** (paused intentionally before full visual po
 - **Owner:** Arthur Fox — Software Development Consulting & Internal AI Transformation.
 - **Visual Direction:** Light canvas with deep dark contrast bands — YieldSeeker's calm botanical-tech palette & typography paired with TokenPage's structural craft (hairline 1px grid cells, subtle corner brackets, numbered steps, plain-English copy backed by real numbers).
 - **No public pricing:** Enquire / book a call only. Engagement formats (focused audits, hands-on build sprints, ongoing advisory/retainers) may be described without rates.
-- **Confidentiality:** Do **NOT** mention BrokerPilot or any mortgage-broker project anywhere.
 - **CTAs:**
   - Primary: `https://calendly.com/arthur-fox`
   - Quiet secondary email (closing CTA / footer): `arthur@yieldseeker.xyz`
 - **Repo & Hosting:**
-  - Public GitHub repo: `https://github.com/alfred-agent-a/arthur-fox-consulting`
+  - Public GitHub repo: `https://github.com/OMA-AFOX/arthur-fox-consulting`
   - Collaborator: `arthur-fox`
-  - Hosting: GitHub Actions -> GitHub Pages (`https://alfred-agent-a.github.io/arthur-fox-consulting/`, Vite `base: '/arthur-fox-consulting/'`).
+  - Hosting: GitHub Actions -> GitHub Pages (`https://oma-afox.github.io/arthur-fox-consulting/`, Vite `base: '/arthur-fox-consulting/'`).
 - **Headshot asset:** `public/arthur-headshot.png` (copied from `/workspace/shared/arthur-headshot.png`, 800×800).
 
 ## 2. Design System

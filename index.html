@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-look="current">
+<html lang="en" data-look="hybrid">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,7 +17,7 @@
     />
     <script>
       (function () {
-        var valid = ['current', 'obsidian', 'editorial', 'bento'];
+        var valid = ['current', 'bento', 'hybrid'];
         var look = null;
         try {
           var q = new URLSearchParams(window.location.search).get('look');
@@ -29,7 +29,7 @@
             if (valid.indexOf(s) !== -1) look = s;
           } catch (e) {}
         }
-        document.documentElement.setAttribute('data-look', look || 'current');
+        document.documentElement.setAttribute('data-look', look || 'hybrid');
       })();
     </script>
   </head>

@@ -2,7 +2,7 @@
 
 Personal consulting landing page for Arthur Fox (Software Development Consulting & Internal AI Transformation).
 
-- **Live URL (GitHub Pages):** https://alfred-agent-a.github.io/arthur-fox-consulting/
+- **Live URL (GitHub Pages):** https://oma-afox.github.io/arthur-fox-consulting/
 - **Full Implementation Blueprint:** see [`PLAN.md`](./PLAN.md)
 
 ## Local Development
