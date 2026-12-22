@@ -621,3 +621,11 @@ html[data-look="editorial"] .portrait-caption {
   align-items: flex-start;
   gap: 4px;
 }
+
+/* Keep stat values on one line inside the narrow 2x2 ledger */
+@media (min-width: 1081px) {
+  html[data-look="editorial"] .proof-value {
+    font-size: 27px;
+    white-space: nowrap;
+  }
+}
