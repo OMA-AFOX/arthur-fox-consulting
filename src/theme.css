@@ -1,0 +1,307 @@
+/* =====================================================================
+   THEME · blue and white, soft shadows, near-square corners
+   Loaded after index.css, which holds the layout. This file sets the
+   colours and finish by overriding its variables and a few details.
+   ===================================================================== */
+html:root {
+  --bg-light: #ffffff;
+  --bg-light-alt: #f3f6fc;
+  --text-light: #0b1220;
+  --muted-light: #52607a;
+  --border-light: rgba(15, 23, 42, 0.1);
+  --border-light-strong: rgba(15, 23, 42, 0.2);
+
+  --bg-dark: #0b1a3a;
+  --bg-dark-alt: #11244c;
+  --text-dark: #f8fafc;
+  --muted-dark: rgba(226, 232, 240, 0.8);
+  --muted-dark-soft: rgba(226, 232, 240, 0.64);
+  --border-dark: rgba(255, 255, 255, 0.12);
+  --border-dark-strong: rgba(255, 255, 255, 0.24);
+
+  --accent-dark: #8ab8ff;
+  --accent-light: #2563eb;
+  --accent-light-deep: #1d4ed8;
+
+  --hy-r: 4px;
+  --hy-shadow: 0 1px 3px rgba(15, 23, 42, 0.07), 0 12px 28px -12px rgba(15, 23, 42, 0.18);
+  --hy-shadow-hover: 0 2px 5px rgba(15, 23, 42, 0.08), 0 20px 40px -16px rgba(37, 99, 235, 0.32);
+  --hy-shadow-dark: 0 18px 44px -20px rgba(0, 0, 0, 0.6);
+}
+
+html:root .brk::before,
+html:root .brk::after { display: none; }
+
+/* Buttons: blue leads everywhere */
+html:root .btn { border-radius: var(--hy-r); }
+html:root :is(.btn-primary, .btn-mint) {
+  background-color: var(--accent-light);
+  border-color: var(--accent-light);
+  color: #ffffff;
+}
+html:root .btn-mint:hover { background-color: #3b76f0; border-color: #3b76f0; }
+html:root :is(a, button):focus-visible { outline: 2px solid var(--accent-light); outline-offset: 2px; }
+html:root :is(.band-dark, .engagement-showcase) :is(a, button):focus-visible { outline-color: var(--accent-dark); }
+
+html:root .nav { background-color: rgba(255, 255, 255, 0.92); }
+html:root .brand-mark { border-radius: 2px; }
+html:root .nav-toggle { border-radius: var(--hy-r); }
+
+/* Boxes: single cards, and Current's joined cells treated as one box */
+html:root :is(.portrait-frame, .proof-ledger, .ai-practice-card, .work-card, .sec-card,
+  .process-grid, .writing-card, .about-callout, .social-strip, .faq-list, .filter-tabs) {
+  background: var(--bg-light);
+  border: 1px solid var(--border-light);
+  border-radius: var(--hy-r);
+  box-shadow: var(--hy-shadow);
+}
+html:root :is(.proof-ledger, .process-grid, .social-strip, .faq-list, .work-card,
+  .writing-card, .filter-tabs, .practices-grid, .formats-grid) { overflow: hidden; }
+
+/* The outer box draws the edge, so the last cells don't double it */
+html:root :is(.proof-cell, .process-cell, .social-cell) { margin: 0 -1px -1px 0; }
+
+/* Hero: Current's layout on plain white */
+html:root .hero { background-image: none; }
+html:root .portrait-img-wrap { border-radius: 2px; }
+html:root .portrait-caption { flex-wrap: wrap; gap: 4px 12px; }
+html:root .proof-detail { color: var(--muted-light); }
+
+/* Dark bands: navy */
+html:root :is(.band-dark, .engagement-showcase) {
+  background-image: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(59, 130, 246, 0.2), transparent 70%);
+}
+html:root .band-dark::before {
+  background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.55), transparent);
+}
+html:root :is(.practices-grid, .formats-grid) {
+  border-radius: var(--hy-r);
+  box-shadow: var(--hy-shadow-dark);
+}
+
+/* Projects: the same two columns, spaced so each box carries its own shadow */
+html:root .work-grid {
+  gap: 24px;
+  border: none;
+  background: transparent;
+}
+html:root .work-card { transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease; }
+html:root :is(.work-card, .sec-card, .writing-card, .ai-practice-card):hover {
+  background: var(--bg-light);
+  border-color: rgba(37, 99, 235, 0.4);
+  box-shadow: var(--hy-shadow-hover);
+  transform: translateY(-3px);
+}
+html:root :is(.work-visual-wrap, .sec-thumb-wrap) { background: var(--bg-light-alt); }
+html:root :is(.work-metric, .tag) { border-radius: 3px; }
+html:root .work-metric {
+  background: rgba(37, 99, 235, 0.07);
+  border-color: rgba(37, 99, 235, 0.18);
+  color: var(--accent-light-deep);
+}
+html:root .sec-sheen {
+  background: linear-gradient(120deg, transparent 25%, rgba(37, 99, 235, 0.14) 50%, transparent 75%);
+}
+
+/* Engagement */
+html:root .engagement-showcase {
+  border-radius: var(--hy-r);
+  box-shadow: 0 24px 56px -24px rgba(11, 26, 58, 0.55);
+}
+html:root .format-cell::before { background: linear-gradient(90deg, #3b82f6, rgba(59, 130, 246, 0.25)); }
+html:root .format-cell:hover { background: #152b59; }
+
+/* Testimonials: joined cells, names kept on one line */
+html:root .testimonials-featured { border-radius: var(--hy-r) var(--hy-r) 0 0; overflow: hidden; }
+html:root .testimonials-grid { border-radius: 0 0 var(--hy-r) var(--hy-r); overflow: hidden; box-shadow: var(--hy-shadow-dark); }
+html:root .quote-card:hover { background: #152b59; }
+html:root .quote-card-featured { background: #16305f; }
+html:root .quote-card-featured:hover { background: #1a386e; }
+html:root .quote-avatar { border-color: rgba(138, 184, 255, 0.45); border-radius: 3px; }
+html:root .testimonials-grid .quote-meta { flex-direction: column; align-items: flex-start; }
+html:root .testimonials-grid .quote-context { text-align: left; }
+
+/* About and FAQ */
+html:root .social-cell:hover { background: #eaf0fd; }
+html:root .faq-item:last-child { border-bottom: none; }
+html:root .faq-item.is-open { background: #f7f9fe; }
+
+@media (max-width: 760px) {
+  html:root .work-grid { gap: 16px; }
+  html:root .proof-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html:root .proof-cell { padding: 16px; }
+  html:root .proof-value { font-size: 22px; }
+  html:root .secondary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  html:root .sec-info { padding: 12px; }
+  html:root .sec-name { font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+  html:root .testimonials-featured .quote-meta { flex-direction: column; align-items: flex-start; }
+  html:root .testimonials-featured .quote-context { text-align: left; }
+}
+
+html:root {
+  --text-light: #142c63;
+  --bg-dark: #1d3f87;
+  --muted-dark: rgba(255, 255, 255, 0.88);
+  --muted-dark-soft: rgba(255, 255, 255, 0.78);
+  --border-dark: rgba(255, 255, 255, 0.22);
+  --border-dark-strong: rgba(255, 255, 255, 0.45);
+  --accent-dark: #c3dafe;
+  --hy2-card-shadow: 0 2px 4px rgba(8, 20, 50, 0.16), 0 18px 36px -14px rgba(8, 20, 50, 0.5);
+}
+
+/* Flat blue: the glow made contrast uneven behind the text */
+html:root :is(.band-dark, .engagement-showcase) { background-image: none; }
+html:root .band-dark::before { display: none; }
+
+/* White cards. Redefining the "on dark" colours here turns all card text dark */
+html:root :is(.practice-card, .format-cell, .quote-card) {
+  --text-dark: #142c63;
+  --muted-dark: #475569;
+  --muted-dark-soft: #52607a;
+  --accent-dark: #1d4ed8;
+  --border-dark: rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  border: none;
+  border-radius: var(--hy-r);
+  box-shadow: var(--hy2-card-shadow);
+}
+html:root :is(.format-cell, .quote-card):hover { background: #ffffff; }
+
+/* Separate cards instead of joined cells, so the blue shows between them */
+html:root :is(.practices-grid, .formats-grid, .testimonials-featured, .testimonials-grid) {
+  gap: 20px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+html:root .testimonials-featured { margin-bottom: 20px; }
+
+/* Services: same treatment as the engagement cards, with blue headings and ticks */
+html:root .practice-title { font-size: 27px; line-height: 1.2; }
+html:root .practice-summary { font-size: 16px; }
+html:root .cap-item { border-bottom-color: rgba(15, 23, 42, 0.08); }
+html:root .cap-heading { font-size: 16px; gap: 11px; }
+html:root .cap-heading::before {
+  content: '✓';
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--accent-light);
+  font-weight: 700;
+  font-size: 14.5px;
+}
+html:root .cap-detail { margin-left: 24px; font-size: 14.5px; }
+
+/* Ways to work together */
+html:root .format-cell::before { display: none; }
+html:root .format-headline { color: var(--accent-light-deep); }
+html:root .format-list li { color: #2b3b5e; }
+
+/* Testimonials: on white, so they don't run into the blue engagement panel above.
+   The sections after it swap white and pale blue to keep alternating. */
+html:root #testimonials {
+  --text-dark: #142c63;
+  --muted-dark: #52607a;
+  --accent-dark: #1d4ed8;
+  background-color: #ffffff;
+}
+html:root .quote-card { border: 1px solid var(--border-light); box-shadow: var(--hy-shadow); }
+html:root :is(#writing, #faq) {
+  background-color: var(--bg-light-alt);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+html:root #about { background-color: var(--bg-light); border: none; }
+html:root .quote-avatar { border-color: rgba(15, 23, 42, 0.14); }
+
+/* Footer: no cards here, so the main button turns white to stand out */
+html:root .footer-band .btn-mint { background: #ffffff; border-color: #ffffff; color: #12306e; }
+html:root .footer-band .btn-mint:hover { background: #dbe8ff; border-color: #dbe8ff; }
+html:root .footer-wordmark { color: rgba(255, 255, 255, 0.1); }
+html:root :is(.practice-card, .format-cell, .quote-card) :is(a, button):focus-visible { outline-color: var(--accent-light); }
+
+/* Internal AI in practice: ticks, like the services and engagement cards */
+html:root .ai-practice-list li { padding-left: 24px; font-size: 14px; color: #2b3b5e; }
+html:root .ai-practice-list li::before {
+  content: '✓';
+  color: var(--accent-light);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* Small labels: nothing under 12px */
+html:root :is(.mono, .eyebrow, .filter-count, .tag, .social-handle, .ai-practice-tag, .work-ext) { font-size: 12px; }
+html:root :is(.mono, .eyebrow) { letter-spacing: 0.06em; }
+html:root :is(.sec-outcome, .work-metric) { font-size: 12.5px; letter-spacing: 0.02em; }
+html:root .sec-outcome { font-weight: 500; }
+html:root .tag { letter-spacing: 0; }
+html:root .hero-title { margin-top: 0; }
+html:root .format-title { line-height: 1.2; }
+
+@media (max-width: 760px) {
+  html:root .filter-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  html:root .filter-tab { justify-content: space-between; padding: 12px 14px; }
+  html:root .filter-tab:nth-child(even) { border-right: none; }
+  html:root .filter-tab:nth-child(-n + 2) { border-bottom: 1px solid var(--border-light); }
+  html:root .ledger-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+  html:root .format-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+  html:root :is(.practices-grid, .formats-grid, .testimonials-featured, .testimonials-grid) { gap: 14px; }
+  html:root .testimonials-featured { margin-bottom: 14px; }
+  html:root .engagement-showcase { padding: 22px 14px 14px; }
+  html:root .engagement-head { padding: 0 8px; }
+}
+
+/* Services: a picture of each kind of work across the top of its card */
+.practice-visual {
+  margin: -36px -36px 0;
+  padding: 22px 20px 16px;
+  background: #e9f0fe;
+  border-bottom: 1px solid #d3e0fb;
+  border-radius: var(--hy-r) var(--hy-r) 0 0;
+}
+.practice-visual svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+.practice-visual text { font-family: var(--font-sans, inherit); }
+@media (prefers-reduced-motion: no-preference) {
+  .pv-dot { animation: pv-move 2.4s ease-in-out infinite; }
+  .pv-dot-late { animation-delay: 1.2s; }
+}
+@keyframes pv-move {
+  0% { transform: translateX(0); opacity: 0; }
+  20%, 75% { opacity: 1; }
+  100% { transform: translateX(var(--pv-x, 24px)); opacity: 0; }
+}
+
+/* Link from the project grid to the experiments page */
+.experiments-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 28px;
+  padding: 22px 26px;
+  background: var(--bg-light-alt);
+  border: 1px solid var(--border-light);
+  border-radius: var(--hy-r);
+  color: var(--text-light);
+  text-decoration: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.experiments-link:hover { border-color: rgba(37, 99, 235, 0.4); box-shadow: var(--hy-shadow-hover); }
+.experiments-link strong { display: block; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+.experiments-link-text { font-size: 14.5px; line-height: 1.5; color: var(--muted-light); }
+.experiments-link-cta { flex-shrink: 0; font-size: 14.5px; font-weight: 600; color: var(--accent-light-deep); }
+
+/* Experiments page */
+.exp-page { padding-top: 72px; }
+.exp-back { display: inline-block; margin-bottom: 28px; font-size: 14.5px; font-weight: 600; color: var(--accent-light-deep); text-decoration: none; }
+.exp-back:hover { text-decoration: underline; }
+.exp-title { margin: 14px 0 0; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05; font-weight: 600; letter-spacing: -0.035em; }
+.exp-note { margin: 0 0 22px; padding: 12px 16px; font-size: 14px; color: var(--text-light); background: #e9f0fe; border-left: 3px solid var(--accent-light); }
+
+@media (max-width: 760px) {
+  .practice-visual { margin: -22px -22px 0; padding: 18px 12px 14px; }
+  .experiments-link { flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px; }
+  .exp-page { padding-top: 36px; }
+}

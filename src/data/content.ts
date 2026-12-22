@@ -11,6 +11,7 @@ export interface ProofStat {
 
 export interface Practice {
   num: string;
+  visual: 'software' | 'ai';
   title: string;
   summary: string;
   capabilities: {
@@ -130,6 +131,7 @@ export const PEDIGREE_ITEMS: string[] = [
 export const PRACTICES: Practice[] = [
   {
     num: '01',
+    visual: 'software',
     title: 'Fractional CTO & Software Delivery',
     summary:
       'Hands-on technical leadership and full-stack engineering for founders who need critical products built properly, from early launches to unblocking stalled roadmaps.',
@@ -158,6 +160,7 @@ export const PRACTICES: Practice[] = [
   },
   {
     num: '02',
+    visual: 'ai',
     title: 'Internal AI Transformation',
     summary:
       'Because I have run product, sales, marketing, and operations as a startup CEO myself, I know first-hand where teams lose hours and build practical AI workflows that fit how they actually work.',
@@ -404,7 +407,7 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     category: 'Software & Web3',
     outcome: 'NFT community tooling',
     description: 'Web tool letting collectors customise and download token-gated profile art.',
-    image: 'projects/pfpkit.png',
+    image: 'projects/pfpkit.jpg',
     url: 'https://pfpkit.xyz',
   },
   {
@@ -512,7 +515,7 @@ export const TESTIMONIALS: Testimonial[] = [
     context: 'TokenPage · $SNSY Launch',
     avatar: 'clients/av-dan-thomson.jpg',
     featured: true,
-    url: 'https://tokenpage-web.vercel.app/',
+    url: 'https://twitter.com/vagrantcrypto',
   },
   {
     quote:
@@ -558,7 +561,7 @@ export const TESTIMONIALS: Testimonial[] = [
     role: 'Founder, Frontdoor',
     context: 'TokenPage · MVP Build',
     avatar: 'clients/av-ashfrontdoor.jpg',
-    url: 'https://tokenpage-web.vercel.app/',
+    url: 'https://twitter.com/ashprabaker',
   },
   {
     quote:

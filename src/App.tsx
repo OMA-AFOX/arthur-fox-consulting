@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
+import { useReveal } from './useReveal';
 import { Nav } from './components/Nav';
-import { LookSwitcher } from './components/LookSwitcher';
+import { Footer } from './components/Footer';
+import { PracticeVisual } from './components/PracticeVisual';
+import { ProjectCard } from './components/ProjectCard';
 import { AiInPractice } from './components/AiInPractice';
 import {
   CALENDLY_URL,
-  CONTACT_EMAIL,
   ENGAGEMENT_FORMATS,
   FAQ_ITEMS,
   FLAGSHIP_PROJECTS,
@@ -28,27 +30,12 @@ export function App() {
   const [showAllWork, setShowAllWork] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
+  useReveal();
+
+  // Arriving from another page with a link like /#work: the section only exists once React has drawn it
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      els.forEach((el) => el.classList.add('is-visible'));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' },
-    );
-
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
   }, []);
 
   const flagshipIn = (cat: WorkCategory) =>
@@ -71,8 +58,6 @@ export function App() {
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
-
-      <LookSwitcher />
 
       <Nav />
 
@@ -178,6 +163,7 @@ export function App() {
             <div className="practices-grid reveal">
               {PRACTICES.map((practice) => (
                 <article key={practice.num} className="practice-card brk brk-dark">
+                  <PracticeVisual kind={practice.visual} />
                   <div className="practice-top">
                     <span className="mono practice-num">{practice.num} / PRACTICE</span>
                     <h3 className="practice-title">{practice.title}</h3>
@@ -309,47 +295,9 @@ export function App() {
               </div>
 
               <div className={`secondary-grid ${showAllWork ? '' : 'is-collapsed'}`}>
-                {filteredSecondary.map((item) => {
-                  const content = (
-                    <>
-                      <div className="sec-thumb-wrap">
-                        <img
-                          src={asset(item.image)}
-                          alt={item.name}
-                          className="sec-thumb"
-                          loading="lazy"
-                        />
-                        <span className="sec-sheen" aria-hidden="true" />
-                      </div>
-                      <div className="sec-info">
-                        <div className="sec-top">
-                          <span className="sec-name">
-                            {item.name}
-                            {item.url ? <span className="sec-arrow">{'\u00a0'}↗</span> : null}
-                          </span>
-                        </div>
-                        <p className="sec-desc">{item.description}</p>
-                        <div className="mono sec-outcome">{item.outcome}</div>
-                      </div>
-                    </>
-                  );
-
-                  return item.url ? (
-                    <a
-                      key={item.name}
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="sec-card sec-card-link"
-                    >
-                      {content}
-                    </a>
-                  ) : (
-                    <div key={item.name} className="sec-card">
-                      {content}
-                    </div>
-                  );
-                })}
+                {filteredSecondary.map((item) => (
+                  <ProjectCard key={item.name} item={item} />
+                ))}
               </div>
 
               {/* Phones only: the first six show until this is pressed */}
@@ -364,6 +312,16 @@ export function App() {
               )}
             </div>
             )}
+
+            <a href={asset('experiments/')} className="experiments-link">
+              <span>
+                <strong>Experiments</strong>
+                <span className="experiments-link-text">
+                  Things I build for myself, outside client work.
+                </span>
+              </span>
+              <span className="experiments-link-cta">See experiments →</span>
+            </a>
           </div>
         </section>
 
@@ -720,74 +678,7 @@ export function App() {
         </section>
       </main>
 
-      {/* 11. CLOSING CTA & FOOTER (Deep Dark Band) */}
-      <footer className="band band-dark footer-band">
-        <div className="wrap">
-          <div className="closing-grid reveal">
-            <div>
-              <span className="eyebrow eyebrow-dark">Start a conversation</span>
-              <h2 className="closing-title">
-                Building something important, or ready to put AI to work inside your team?
-              </h2>
-              <p className="closing-lead">
-                Book a 30-minute discovery call directly with me. We’ll talk through what you’re
-                trying to ship, where your team is losing time, and whether I’m the right fit to
-                help.
-              </p>
-              <div className="hero-actions">
-                <a
-                  href={CALENDLY_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-mint"
-                >
-                  <span>Book a discovery call</span>
-                  <span className="btn-arrow" aria-hidden="true">→</span>
-                </a>
-                <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn-ghost-dark">
-                  <span>{CONTACT_EMAIL}</span>
-                </a>
-              </div>
-            </div>
-
-            <div className="closing-links">
-              <div>
-                <div className="mono footer-col-title">Navigation</div>
-                <ul className="footer-col-list">
-                  <li><a href="#services">Services</a></li>
-                  <li><a href="#ai-in-practice">AI in Practice</a></li>
-                  <li><a href="#work">Selected Work</a></li>
-                  <li><a href="#testimonials">Testimonials</a></li>
-                  <li><a href="#writing">Writing</a></li>
-                  <li><a href="#about">About</a></li>
-                  <li><a href="#faq">FAQ</a></li>
-                </ul>
-              </div>
-              <div>
-                <div className="mono footer-col-title">Elsewhere</div>
-                <ul className="footer-col-list">
-                  {SOCIAL_LINKS.map((s) => (
-                    <li key={s.label}>
-                      <a href={s.url} target="_blank" rel="noopener noreferrer">
-                        {s.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div className="footer-wordmark" aria-hidden="true">
-            ARTHUR FOX
-          </div>
-
-          <div className="footer-bottom">
-            <span className="mono">© {new Date().getFullYear()} Arthur Fox</span>
-            <span className="mono">Fractional CTO · Internal AI Transformation</span>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

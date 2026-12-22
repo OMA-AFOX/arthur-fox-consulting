@@ -10,7 +10,8 @@ const NAV_LINKS = [
   { label: 'FAQ', href: '#faq' },
 ];
 
-export function Nav() {
+/** `home` is the main page's address, needed when the nav is shown on another page */
+export function Nav({ home = '' }: { home?: string }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -24,14 +25,14 @@ export function Nav() {
   return (
     <header className="nav">
       <div className="wrap nav-inner">
-        <a href="#top" className="brand" onClick={() => setOpen(false)}>
+        <a href={home || '#top'} className="brand" onClick={() => setOpen(false)}>
           <span className="brand-mark" aria-hidden="true" />
           <span className="brand-name">Arthur Fox</span>
         </a>
 
         <nav className="nav-links" aria-label="Primary">
           {NAV_LINKS.map((item) => (
-            <a key={item.href} href={item.href} className="nav-link">
+            <a key={item.href} href={home + item.href} className="nav-link">
               {item.label}
             </a>
           ))}
@@ -69,7 +70,7 @@ export function Nav() {
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
-              href={item.href}
+              href={home + item.href}
               className="mobile-drawer-link"
               onClick={() => setOpen(false)}
             >
