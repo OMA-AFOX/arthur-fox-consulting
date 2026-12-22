@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-look="hybrid">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,25 +15,9 @@
       href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script>
-      (function () {
-        var valid = ['current', 'bento', 'hybrid', 'hybrid-2'];
-        var look = null;
-        try {
-          var q = new URLSearchParams(window.location.search).get('look');
-          if (valid.indexOf(q) !== -1) look = q;
-        } catch (e) {}
-        if (!look) {
-          try {
-            var s = window.localStorage.getItem('arthur-fox-look');
-            if (valid.indexOf(s) !== -1) look = s;
-          } catch (e) {}
-        }
-        document.documentElement.setAttribute('data-look', look || 'hybrid');
-      })();
-    </script>
-    <script type="module" crossorigin src="/arthur-fox-consulting/assets/index-n-pwPjel.js"></script>
-    <link rel="stylesheet" crossorigin href="/arthur-fox-consulting/assets/index-Bl1UmxUg.css">
+    <script type="module" crossorigin src="/arthur-fox-consulting/assets/main-CSiwkwCG.js"></script>
+    <link rel="modulepreload" crossorigin href="/arthur-fox-consulting/assets/useReveal-CGTO0Rna.js">
+    <link rel="stylesheet" crossorigin href="/arthur-fox-consulting/assets/useReveal-DlrB3fsu.css">
   </head>
   <body>
     <div id="root"></div>
