@@ -53,13 +53,13 @@ export const APPS = [
     slug: 'worth-automating',
     name: 'Worth Automating?',
     outcome: 'Calculator',
-    description: 'See what a repetitive task costs you a year, and how soon automating it pays off.',
+    description: 'List your team’s repetitive tasks and see which are worth automating first.',
   },
   {
     slug: 'overlap',
     name: 'Overlap',
     outcome: 'Time zones',
-    description: 'Slide across the day to find a meeting time that suits every city.',
+    description: 'Find a meeting time that suits every city, on a globe that shows who’s awake.',
   },
   {
     slug: 'card-shot',
@@ -71,6 +71,6 @@ export const APPS = [
     slug: 'before-you-sign',
     name: 'Before You Sign',
     outcome: 'Crypto safety',
-    description: 'Paste a transaction and read what it would let someone do, in plain English.',
+    description: 'Paste a transaction and see what it would let someone do, in plain English.',
   },
 ].map(card);
