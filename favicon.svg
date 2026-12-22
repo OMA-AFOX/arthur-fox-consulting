@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" fill="#001301"/>
-  <path d="M10 18V10H18M46 10H54V18M54 46V54H46M18 54H10V46" stroke="#40ED82" stroke-width="2.5"/>
-  <text x="32" y="40" text-anchor="middle" fill="#F5F8F5" font-family="system-ui, sans-serif" font-weight="700" font-size="24" letter-spacing="-1">AF</text>
-</svg>
