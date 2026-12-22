@@ -328,7 +328,7 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     outcome: 'MVP in a weekend · full launch in weeks',
     description: 'Peer-to-peer NFT trading app built from concept to launchable product.',
     image: 'projects/swapshop.jpg',
-    url: 'https://swapshop.pro/',
+    url: 'https://wolf.game/',
   },
   {
     name: 'Sprite Club',
@@ -392,6 +392,7 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     outcome: 'Product design & development',
     description: 'Took a startup’s idea to a fully designed product, with hands-on development along the way.',
     image: 'projects/elixir-app.jpg',
+    url: 'https://tokenpage.xyz',
   },
   {
     name: 'MillionDollarTokenPage',
