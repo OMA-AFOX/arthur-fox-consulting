@@ -163,7 +163,6 @@ export function App() {
             <div className="practices-grid reveal">
               {PRACTICES.map((practice) => (
                 <article key={practice.num} className="practice-card brk brk-dark">
-                  <PracticeVisual kind={practice.visual} />
                   <div className="practice-top">
                     <span className="mono practice-num">{practice.num} / PRACTICE</span>
                     <h3 className="practice-title">{practice.title}</h3>
@@ -178,6 +177,7 @@ export function App() {
                       </li>
                     ))}
                   </ul>
+                  <PracticeVisual kind={practice.visual} />
                 </article>
               ))}
             </div>
