@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-look="current">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,6 +15,23 @@
       href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        var valid = ['current', 'obsidian', 'editorial', 'bento'];
+        var look = null;
+        try {
+          var q = new URLSearchParams(window.location.search).get('look');
+          if (valid.indexOf(q) !== -1) look = q;
+        } catch (e) {}
+        if (!look) {
+          try {
+            var s = window.localStorage.getItem('arthur-fox-look');
+            if (valid.indexOf(s) !== -1) look = s;
+          } catch (e) {}
+        }
+        document.documentElement.setAttribute('data-look', look || 'current');
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

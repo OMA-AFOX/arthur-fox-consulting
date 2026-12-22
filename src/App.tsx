@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Nav } from './components/Nav';
+import { LookSwitcher } from './components/LookSwitcher';
 import { AiInPractice } from './components/AiInPractice';
 import {
   CALENDLY_URL,
@@ -67,6 +68,8 @@ export function App() {
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
+
+      <LookSwitcher />
 
       <Nav />
 

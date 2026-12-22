@@ -1,0 +1,141 @@
+@import './looks-editorial.css';
+@import './looks-bento.css';
+@import './looks-obsidian.css';
+/* =====================================================================
+   v7 · Design look switcher + alternative looks
+   Look 1 "current" = v6 styles untouched (only the slim switcher bar is added).
+   Looks 2-4 are scoped under html[data-look="..."] and never affect "current".
+   ===================================================================== */
+
+:root {
+  --switcher-h: 42px;
+}
+
+html {
+  scroll-padding-top: calc(84px + var(--switcher-h));
+}
+
+/* Sticky site nav sits directly under the sticky switcher bar */
+.nav {
+  top: var(--switcher-h);
+}
+
+.faq-intro {
+  top: calc(96px + var(--switcher-h));
+}
+
+.look-switcher {
+  position: sticky;
+  top: 0;
+  z-index: 70;
+  height: var(--switcher-h);
+  background: #0b0f0c;
+  color: #e7ece8;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.look-switcher-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.look-switcher-label {
+  color: rgba(231, 236, 232, 0.6);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.look-switcher-options {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  min-width: 0;
+}
+
+.look-switcher-options::-webkit-scrollbar {
+  display: none;
+}
+
+.look-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(231, 236, 232, 0.78);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.look-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.look-btn:focus-visible {
+  outline: 2px solid #40ed82;
+  outline-offset: 1px;
+}
+
+.look-btn.is-active,
+.look-btn.is-active:hover {
+  background: #f4f7f4;
+  color: #0b0f0c;
+}
+
+.look-btn-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+.look-btn-sep {
+  opacity: 0.55;
+}
+
+@media (max-width: 760px) {
+  .look-switcher-inner {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .look-switcher-label {
+    display: none;
+  }
+
+  .look-switcher-options {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .look-btn {
+    padding: 0 9px;
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 350px) {
+  .look-btn-sep {
+    display: none;
+  }
+}
