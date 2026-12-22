@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Nav } from './components/Nav';
-import { AiTransformSchematic } from './components/AiTransformSchematic';
+import { AiInPractice } from './components/AiInPractice';
 import {
   CALENDLY_URL,
-  CAREER_TIMELINE,
   CONTACT_EMAIL,
   ENGAGEMENT_FORMATS,
   FAQ_ITEMS,
@@ -13,6 +12,7 @@ import {
   PEDIGREE_ITEMS,
   PRACTICES,
   PROCESS_STEPS,
+  PUBLICATIONS,
   SOCIAL_LINKS,
   TESTIMONIALS,
   type WorkCategory,
@@ -20,14 +20,15 @@ import {
 
 const CATEGORIES: WorkCategory[] = ['All', 'AI & Agents', 'Software & Web3', 'Ventures'];
 
-export default function App() {
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+
+export function App() {
   const [activeCategory, setActiveCategory] = useState<WorkCategory>('All');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const headshotUrl = `${import.meta.env.BASE_URL}arthur-headshot.png`;
 
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
-    if (!('IntersectionObserver' in window)) {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       els.forEach((el) => el.classList.add('is-visible'));
       return;
     }
@@ -41,7 +42,7 @@ export default function App() {
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' },
+      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' },
     );
 
     els.forEach((el) => observer.observe(el));
@@ -53,49 +54,45 @@ export default function App() {
       ? FLAGSHIP_PROJECTS
       : FLAGSHIP_PROJECTS.filter((p) => p.category === activeCategory);
 
-  const filteredLedger =
+  const filteredSecondary =
     activeCategory === 'All'
       ? LEDGER_PROJECTS
       : LEDGER_PROJECTS.filter((p) => p.category === activeCategory);
 
-  const countFor = (cat: WorkCategory) => {
-    if (cat === 'All') return FLAGSHIP_PROJECTS.length + LEDGER_PROJECTS.length;
-    return (
-      FLAGSHIP_PROJECTS.filter((p) => p.category === cat).length +
-      LEDGER_PROJECTS.filter((p) => p.category === cat).length
-    );
-  };
-
   const featuredQuotes = TESTIMONIALS.filter((t) => t.featured);
-  const gridQuotes = TESTIMONIALS.filter((t) => !t.featured);
+  const secondaryQuotes = TESTIMONIALS.filter((t) => !t.featured);
 
   return (
-    <>
+    <div id="top">
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+
       <Nav />
 
       <main id="main-content">
-        {/* 1. HERO */}
-        <section id="top" className="hero">
+        {/* 1. HERO — Light Architectural Grid */}
+        <section className="hero">
           <div className="wrap">
             <div className="hero-grid">
-              <div>
-                <div className="mono eyebrow">
-                  Software Engineering · Internal AI Transformation
-                </div>
+              <div className="hero-copy">
+                <span className="eyebrow">Fractional CTO · Internal AI Transformation</span>
                 <h1 className="hero-title">
-                  Senior software engineering and practical internal AI systems.
+                  Fractional CTO and practical internal AI transformation.
                 </h1>
                 <p className="hero-sub">
-                  I’m Arthur Fox — Imperial CS graduate, former Sony PlayStation engineer,
-                  Employee #8 at Teya, and co-founder of TokenPage &amp; YieldSeeker. I work
-                  directly with founders and leadership teams to ship high-stakes software and
-                  build internal AI workflows that hold up in production.
+                  I’m Arthur Fox — software engineer and multi-time startup CEO behind YieldSeeker,
+                  TokenPage, and Teya’s first engineering team. Having run product, sales, and
+                  marketing in my own businesses, I work directly with founders and leadership teams
+                  to ship hard software and build internal AI workflows around real commercial
+                  bottlenecks — not tech for tech’s sake.
                 </p>
+
                 <div className="hero-actions">
                   <a
                     href={CALENDLY_URL}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="btn btn-primary"
                   >
                     <span>Book a discovery call</span>
@@ -105,36 +102,40 @@ export default function App() {
                     <span>Selected work</span>
                   </a>
                 </div>
-                <div className="hero-note">
+
+                <p className="hero-note">
                   Direct founder-to-founder engagements · Scoped on a first call
-                </div>
+                </p>
               </div>
 
               <div className="portrait-col">
                 <div className="portrait-frame brk">
                   <div className="portrait-img-wrap">
                     <img
-                      src={headshotUrl}
-                      alt="Arthur Fox — Software Engineer and AI Transformation Consultant"
+                      src={asset('arthur-headshot.png')}
+                      alt="Arthur Fox — Fractional CTO & Internal AI Transformation"
                       className="portrait-img"
                       width={800}
                       height={800}
                     />
                   </div>
-                  <div className="portrait-caption mono">
-                    <span>ARTHUR FOX · LONDON / REMOTE</span>
-                    <span className="status-dot">SELECTIVE AVAILABILITY</span>
+                  <div className="portrait-caption">
+                    <span className="mono">Arthur Fox · Remote · Global</span>
+                    <span className="portrait-status">
+                      <span className="status-dot" aria-hidden="true" />
+                      <span className="mono">Selective availability</span>
+                    </span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="proof-ledger">
-              {HERO_LEDGER.map((stat) => (
-                <div key={stat.label} className="proof-cell">
-                  <div className="proof-value">{stat.value}</div>
-                  <div className="proof-label">{stat.label}</div>
-                  <div className="proof-detail">{stat.detail}</div>
+            <div className="proof-ledger" aria-label="Key career proof points">
+              {HERO_LEDGER.map((item) => (
+                <div key={item.label} className="proof-cell">
+                  <div className="proof-value">{item.value}</div>
+                  <div className="proof-label">{item.label}</div>
+                  <div className="proof-detail">{item.detail}</div>
                 </div>
               ))}
             </div>
@@ -142,45 +143,43 @@ export default function App() {
         </section>
 
         {/* 2. PEDIGREE STRIP */}
-        <div className="pedigree" aria-label="Track record and affiliations">
+        <section className="pedigree" aria-label="Background and organisations">
           <div className="wrap pedigree-inner">
-            <span className="mono pedigree-label">BUILT &amp; SHIPPED WITH</span>
-            <div className="pedigree-list">
+            <span className="mono pedigree-label">Built &amp; shipped with</span>
+            <ul className="pedigree-list">
               {PEDIGREE_ITEMS.map((item) => (
-                <span key={item} className="pedigree-item">
+                <li key={item} className="pedigree-item">
                   {item}
-                </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
-        </div>
+        </section>
 
-        {/* 3. TWO CORE PRACTICES (DARK CONTRAST BAND) */}
-        <section id="services" className="band-dark">
+        {/* 3. TWO CORE PRACTICES + WHAT INTERNAL AI LOOKS LIKE IN PRACTICE (Deep Dark Band) */}
+        <section id="services" className="band band-dark">
           <div className="wrap">
             <div className="section-head reveal">
               <div>
-                <div className="mono eyebrow">Two Core Practices</div>
-                <h2 className="section-title">
-                  Hands-on engineering and real internal AI adoption.
-                </h2>
+                <span className="eyebrow eyebrow-dark">Services</span>
+                <h2 className="section-title">Two practices, one hands-on builder.</h2>
               </div>
               <p className="section-lead">
-                Whether you need a critical product shipped from scratch or an internal team
-                re-wired around grounded AI workflows, the bar is the same: working systems,
-                clean architecture, and zero theatre.
+                Whether you need a new product built from scratch or want your team getting real
+                day-to-day value out of AI, I work directly alongside you to get it built and
+                running.
               </p>
             </div>
 
             <div className="practices-grid reveal">
               {PRACTICES.map((practice) => (
-                <article key={practice.num} className="practice-card">
+                <article key={practice.num} className="practice-card brk brk-dark">
                   <div className="practice-top">
-                    <span className="mono eyebrow">{practice.eyebrow}</span>
-                    <span className="mono practice-num">{practice.num}</span>
+                    <span className="mono practice-num">{practice.num} / PRACTICE</span>
+                    <h3 className="practice-title">{practice.title}</h3>
+                    <p className="practice-summary">{practice.summary}</p>
                   </div>
-                  <h3 className="practice-title">{practice.title}</h3>
-                  <p className="practice-summary">{practice.summary}</p>
+
                   <ul className="cap-list">
                     {practice.capabilities.map((cap) => (
                       <li key={cap.heading} className="cap-item">
@@ -193,70 +192,90 @@ export default function App() {
               ))}
             </div>
 
-            <div className="reveal">
-              <AiTransformSchematic />
-            </div>
+            <AiInPractice />
           </div>
         </section>
 
-        {/* 4. SELECTED WORK & PROOF */}
-        <section id="work" className="band-light">
+        {/* 4. SELECTED WORK & PROOF (Light Band — All Visual!) */}
+        <section id="work" className="band band-light">
           <div className="wrap">
             <div className="section-head reveal">
               <div>
-                <div className="mono eyebrow">Selected Work &amp; Proof</div>
+                <span className="eyebrow">Selected work &amp; proof</span>
                 <h2 className="section-title">
-                  Production systems shipped across AI, fintech, games, and Web3.
+                  Real products shipped across AI, fintech, games, and Web3.
                 </h2>
               </div>
               <p className="section-lead">
-                A decade-plus of real launches — from PlayStation launch titles and early
-                fintech scaling at Teya to autonomous financial agents moving $470M+ onchain.
+                Over a decade of live launches — from PlayStation launch titles and Teya’s early
+                fintech scaling to autonomous financial agents moving $470M+ onchain.
               </p>
             </div>
 
             <div className="filter-bar reveal">
               <div className="filter-tabs" role="tablist" aria-label="Filter projects by category">
-                {CATEGORIES.map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    role="tab"
-                    aria-selected={activeCategory === cat}
-                    className={`filter-tab ${activeCategory === cat ? 'is-active' : ''}`}
-                    onClick={() => setActiveCategory(cat)}
-                  >
-                    <span>{cat}</span>
-                    <span className="filter-count">{countFor(cat)}</span>
-                  </button>
-                ))}
+                {CATEGORIES.map((cat) => {
+                  const count =
+                    cat === 'All'
+                      ? FLAGSHIP_PROJECTS.length + LEDGER_PROJECTS.length
+                      : FLAGSHIP_PROJECTS.filter((p) => p.category === cat).length +
+                        LEDGER_PROJECTS.filter((p) => p.category === cat).length;
+
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeCategory === cat}
+                      className={`filter-tab ${activeCategory === cat ? 'is-active' : ''}`}
+                      onClick={() => setActiveCategory(cat)}
+                    >
+                      <span>{cat}</span>
+                      <span className="filter-count">{count}</span>
+                    </button>
+                  );
+                })}
               </div>
-              <span className="mono" style={{ color: 'var(--muted-light)' }}>
-                SHOWING {filteredFlagship.length} FLAGSHIP · {filteredLedger.length} ADDITIONAL
+              <span className="mono filter-summary">
+                Showing {filteredFlagship.length} flagship · {filteredSecondary.length} additional
               </span>
             </div>
 
-            {filteredFlagship.length > 0 && (
-              <div className="work-grid reveal">
-                {filteredFlagship.map((project) => (
-                  <article key={project.id} className="work-card">
-                    <div className="work-meta">
-                      <span className="mono work-cat">{project.category}</span>
-                      {project.url && (
-                        <a
-                          href={project.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="work-ext"
-                        >
-                          VISIT ↗
-                        </a>
-                      )}
+            {/* Flagship Case Studies with Real Visual Banners */}
+            <div className="work-grid reveal">
+              {filteredFlagship.map((project) => (
+                <article key={project.id} className="work-card">
+                  <div className="work-visual-wrap">
+                    <img
+                      src={asset(project.image)}
+                      alt={project.imageAlt}
+                      className="work-visual"
+                      loading="lazy"
+                    />
+                  </div>
+
+                  <div className="work-body">
+                    <div>
+                      <div className="work-meta">
+                        <span className="mono work-cat">{project.category}</span>
+                        {project.url && (
+                          <a
+                            href={project.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mono work-ext"
+                          >
+                            Visit ↗
+                          </a>
+                        )}
+                      </div>
+
+                      <h3 className="work-name">{project.name}</h3>
+                      <div className="work-role">{project.role}</div>
+                      <div className="mono work-metric">{project.metric}</div>
+                      <p className="work-summary">{project.summary}</p>
                     </div>
-                    <h3 className="work-name">{project.name}</h3>
-                    <div className="work-role">{project.role}</div>
-                    <div className="work-metric">{project.metric}</div>
-                    <p className="work-summary">{project.summary}</p>
+
                     <div className="tag-row">
                       {project.tags.map((tag) => (
                         <span key={tag} className="tag">
@@ -264,66 +283,87 @@ export default function App() {
                         </span>
                       ))}
                     </div>
-                  </article>
-                ))}
-              </div>
-            )}
+                  </div>
+                </article>
+              ))}
+            </div>
 
-            {filteredLedger.length > 0 && (
-              <div className="ledger-block reveal">
-                <div className="ledger-head">
-                  <h3>Additional Shipped Work</h3>
-                  <span className="mono" style={{ color: 'var(--muted-light)' }}>
-                    CLIENT BUILDS, AUDITS &amp; IN-HOUSE TOOLS
-                  </span>
+            {/* Secondary Shipped Work Visual Grid */}
+            <div className="ledger-block reveal">
+              <div className="ledger-head">
+                <div>
+                  <span className="eyebrow">More shipped work</span>
+                  <h3 className="ledger-title">Client launches, tools &amp; ventures</h3>
                 </div>
-                <div className="ledger-table">
-                  {filteredLedger.map((item) => (
-                    <div key={item.name} className="ledger-row">
-                      <div className="ledger-row-top">
-                        {item.url ? (
-                          <a
-                            href={item.url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="ledger-name"
-                          >
-                            {item.name} ↗
-                          </a>
-                        ) : (
-                          <span className="ledger-name">{item.name}</span>
-                        )}
-                        <span className="ledger-outcome">{item.outcome}</span>
-                      </div>
-                      <div className="ledger-context">{item.context}</div>
-                    </div>
-                  ))}
-                </div>
+                <span className="mono ledger-count">
+                  {filteredSecondary.length} {filteredSecondary.length === 1 ? 'project' : 'projects'}
+                </span>
               </div>
-            )}
+
+              <div className="secondary-grid">
+                {filteredSecondary.map((item) => {
+                  const content = (
+                    <>
+                      <div className="sec-thumb-wrap">
+                        <img
+                          src={asset(item.image)}
+                          alt={item.name}
+                          className="sec-thumb"
+                          loading="lazy"
+                        />
+                      </div>
+                      <div className="sec-info">
+                        <div className="sec-top">
+                          <span className="sec-name">
+                            {item.name}
+                            {item.url ? <span className="sec-arrow"> ↗</span> : null}
+                          </span>
+                        </div>
+                        <p className="sec-desc">{item.description}</p>
+                        <div className="mono sec-outcome">{item.outcome}</div>
+                      </div>
+                    </>
+                  );
+
+                  return item.url ? (
+                    <a
+                      key={item.name}
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="sec-card sec-card-link"
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <div key={item.name} className="sec-card">
+                      {content}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* 5. HOW I WORK */}
-        <section id="process" className="band-light-alt">
+        {/* 5. HOW I WORK & TWO ENGAGEMENT FORMATS (Quiet Light Band) */}
+        <section className="band band-light-alt">
           <div className="wrap">
             <div className="section-head reveal">
               <div>
-                <div className="mono eyebrow">How I Work</div>
-                <h2 className="section-title">
-                  Clear scope, fast execution, clean handover.
-                </h2>
+                <span className="eyebrow">How I work</span>
+                <h2 className="section-title">Direct, fast, and easy to work with.</h2>
               </div>
               <p className="section-lead">
-                No bloated discovery phases or black-box retainers. We define the highest-leverage
-                outcome, ship working software early, and leave your team stronger than we found it.
+                No layers of account managers and no vague roadmaps. Clear scope up front, weekly
+                working builds, and clean handover so your team owns what we ship.
               </p>
             </div>
 
             <div className="process-grid reveal">
               {PROCESS_STEPS.map((step) => (
                 <div key={step.num} className="process-cell">
-                  <div className="mono process-num">{step.num}</div>
+                  <span className="mono process-num">{step.num}</span>
                   <h3 className="process-title">{step.title}</h3>
                   <p className="process-detail">{step.detail}</p>
                 </div>
@@ -331,72 +371,75 @@ export default function App() {
             </div>
 
             <div className="formats-block reveal">
-              <div className="ledger-head">
-                <h3>Engagement Formats</h3>
-                <span className="mono" style={{ color: 'var(--muted-light)' }}>
-                  SCOPED DIRECTLY ON A DISCOVERY CALL
-                </span>
+              <div className="formats-top">
+                <span className="eyebrow">Engagement formats</span>
+                <span className="mono formats-note">Scoped on a discovery call</span>
               </div>
+
               <div className="formats-grid">
                 {ENGAGEMENT_FORMATS.map((fmt) => (
-                  <div key={fmt.code} className="format-cell">
-                    <div className="mono" style={{ color: 'var(--muted-light)' }}>
-                      {fmt.code}
+                  <article key={fmt.num} className="format-cell brk">
+                    <div className="format-head">
+                      <span className="mono format-num">{fmt.num} / FORMAT</span>
+                      <span className="mono format-fit">{fmt.fit}</span>
                     </div>
-                    <h4 className="format-title">{fmt.title}</h4>
-                    <div className="format-fit">{fmt.fit}</div>
+                    <h3 className="format-title">{fmt.title}</h3>
                     <p className="format-desc">{fmt.description}</p>
-                  </div>
+                    <ul className="format-list">
+                      {fmt.highlights.map((h) => (
+                        <li key={h}>{h}</li>
+                      ))}
+                    </ul>
+                  </article>
                 ))}
-              </div>
-              <div className="formats-foot">
-                <span>
-                  Every project is scoped around leverage and timeline — reach out to discuss fit.
-                </span>
-                <a
-                  href={CALENDLY_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-primary btn-sm"
-                >
-                  <span>Book a discovery call</span>
-                  <span className="btn-arrow" aria-hidden="true">→</span>
-                </a>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 6. TESTIMONIALS (DARK CONTRAST BAND) */}
-        <section id="testimonials" className="band-dark">
+        {/* 6. TESTIMONIALS (Deep Dark Band — With Client Avatars!) */}
+        <section id="testimonials" className="band band-dark">
           <div className="wrap">
             <div className="section-head reveal">
               <div>
-                <div className="mono eyebrow">Testimonials</div>
-                <h2 className="section-title">
-                  In the words of founders and teams I’ve built with.
-                </h2>
+                <span className="eyebrow eyebrow-dark">Testimonials</span>
+                <h2 className="section-title">From founders and teams I’ve built with.</h2>
               </div>
               <p className="section-lead">
-                Direct quotes from clients and partners across YieldSeeker and TokenPage — from
+                Feedback from clients and partners across YieldSeeker and TokenPage — from
                 multi-million token launches to weekend MVPs and smart-contract audit reviews.
               </p>
             </div>
 
             <div className="testimonials-featured reveal">
               {featuredQuotes.map((t) => (
-                <blockquote key={t.author + t.context} className="quote-card quote-card-featured" style={{ margin: 0 }}>
+                <blockquote key={t.author + t.context} className="quote-card quote-card-featured">
                   <p className="quote-text">“{t.quote}”</p>
                   <footer className="quote-meta">
-                    <div>
-                      {t.url ? (
-                        <a href={t.url} target="_blank" rel="noreferrer" className="quote-author">
-                          {t.author}
-                        </a>
-                      ) : (
-                        <div className="quote-author">{t.author}</div>
-                      )}
-                      <div className="quote-role">{t.role}</div>
+                    <div className="quote-person">
+                      <img
+                        src={asset(t.avatar)}
+                        alt={t.author}
+                        className="quote-avatar"
+                        width={42}
+                        height={42}
+                        loading="lazy"
+                      />
+                      <div>
+                        {t.url ? (
+                          <a
+                            href={t.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="quote-author"
+                          >
+                            {t.author}
+                          </a>
+                        ) : (
+                          <div className="quote-author">{t.author}</div>
+                        )}
+                        <div className="quote-role">{t.role}</div>
+                      </div>
                     </div>
                     <span className="mono quote-context">{t.context}</span>
                   </footer>
@@ -405,19 +448,34 @@ export default function App() {
             </div>
 
             <div className="testimonials-grid reveal">
-              {gridQuotes.map((t) => (
-                <blockquote key={t.author + t.context} className="quote-card" style={{ margin: 0 }}>
+              {secondaryQuotes.map((t) => (
+                <blockquote key={t.author + t.context} className="quote-card">
                   <p className="quote-text">“{t.quote}”</p>
                   <footer className="quote-meta">
-                    <div>
-                      {t.url ? (
-                        <a href={t.url} target="_blank" rel="noreferrer" className="quote-author">
-                          {t.author}
-                        </a>
-                      ) : (
-                        <div className="quote-author">{t.author}</div>
-                      )}
-                      <div className="quote-role">{t.role}</div>
+                    <div className="quote-person">
+                      <img
+                        src={asset(t.avatar)}
+                        alt={t.author}
+                        className="quote-avatar"
+                        width={38}
+                        height={38}
+                        loading="lazy"
+                      />
+                      <div>
+                        {t.url ? (
+                          <a
+                            href={t.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="quote-author"
+                          >
+                            {t.author}
+                          </a>
+                        ) : (
+                          <div className="quote-author">{t.author}</div>
+                        )}
+                        <div className="quote-role">{t.role}</div>
+                      </div>
                     </div>
                     <span className="mono quote-context">{t.context}</span>
                   </footer>
@@ -427,43 +485,124 @@ export default function App() {
           </div>
         </section>
 
-        {/* 7. BACKGROUND & CAREER LEDGER */}
-        <section id="background" className="band-light">
+        {/* 7. WRITING & REACH — Dedicated Substack Spotlight (Light Band) */}
+        <section id="writing" className="band band-light">
           <div className="wrap">
             <div className="section-head reveal">
               <div>
-                <div className="mono eyebrow">Background</div>
-                <h2 className="section-title">
-                  13+ years across games, fintech, startups, and AI agents.
-                </h2>
+                <span className="eyebrow">Writing &amp; reach</span>
+                <h2 className="section-title">~40,000 readers across two newsletters.</h2>
               </div>
               <p className="section-lead">
-                Trained as a computer scientist at Imperial College London, shaped by shipping AAA
-                titles at Sony and scaling early engineering at Teya, and now building autonomous AI
-                systems in production.
+                I write regularly to explain complex technical and financial ideas clearly. Good
+                technical leadership is as much about clear communication as it is about code.
               </p>
             </div>
 
-            <div className="career-list reveal">
-              {CAREER_TIMELINE.map((entry) => (
-                <div key={entry.org + entry.period} className="career-row">
-                  <div className="mono career-period">{entry.period}</div>
-                  <div>
-                    <div className="career-org">{entry.org}</div>
-                    <div className="career-role">{entry.role}</div>
+            <div className="writing-grid reveal">
+              {PUBLICATIONS.map((pub) => (
+                <a
+                  key={pub.name}
+                  href={pub.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="writing-card brk"
+                >
+                  <div className="writing-visual-wrap">
+                    <img
+                      src={asset(pub.image)}
+                      alt={pub.name}
+                      className="writing-visual"
+                      loading="lazy"
+                    />
                   </div>
-                  <p className="career-detail">{entry.detail}</p>
-                </div>
+                  <div className="writing-body">
+                    <div className="writing-meta">
+                      <span className="mono writing-subs">{pub.subscribers}</span>
+                      <span className="mono writing-cadence">{pub.cadence}</span>
+                    </div>
+                    <h3 className="writing-name">
+                      {pub.name} <span className="writing-arrow" aria-hidden="true">↗</span>
+                    </h3>
+                    <p className="writing-desc">{pub.description}</p>
+                  </div>
+                </a>
               ))}
             </div>
+          </div>
+        </section>
 
-            <div className="social-strip reveal">
+        {/* 8. EDITORIAL FOUNDER NARRATIVE / ABOUT (Quiet Light Band) */}
+        <section id="about" className="band band-light-alt">
+          <div className="wrap">
+            <div className="about-grid reveal">
+              <div className="about-left">
+                <span className="eyebrow">About</span>
+                <h2 className="section-title">
+                  An engineer’s depth, with a founder’s view of the whole business.
+                </h2>
+
+                <blockquote className="about-quote brk">
+                  <p>
+                    “Most technical consultants either understand the code or understand the
+                    commercial pressure — rarely both. Having built engineering teams from scratch
+                    and run product, sales, and marketing as a CEO myself, I care about shipping
+                    what actually moves the business.”
+                  </p>
+                  <footer className="mono about-quote-sig">— Arthur Fox</footer>
+                </blockquote>
+
+                <div className="about-cv-link">
+                  <a
+                    href="https://www.linkedin.com/in/arthur-fox/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-secondary btn-sm"
+                  >
+                    <span>Full career history on LinkedIn</span>
+                    <span className="btn-arrow" aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="about-story">
+                <p>
+                  I studied Computing at <strong>Imperial College London</strong> (MEng, First Class
+                  Honours) and started my career at <strong>Sony PlayStation’s London Studio</strong>,
+                  where I worked on <em>Wonderbook: Book of Spells</em> and spent three years
+                  helping take <em>PlayStation VR Worlds</em> from early prototypes to a global
+                  launch title. Real-time console engineering taught me to care deeply about
+                  reliability, performance, and finishing what you start.
+                </p>
+                <p>
+                  From there I moved into startups — co-founding the 360° VR platform VReel,
+                  launching coinnodes.io in the 2018 crypto cycle, and joining <strong>Teya</strong>{' '}
+                  as Employee #8 to build its first engineering team as the payments fintech scaled
+                  from 5 to 500+ people.
+                </p>
+                <p>
+                  In 2021 I co-founded <strong>TokenPage</strong>, shipping high-stakes web apps,
+                  smart contracts, and MVPs for founders and brands including Sensay, Zen Academy,
+                  Cameo, Frontdoor, and SwapShop. Today I also co-founded and run{' '}
+                  <strong>YieldSeeker</strong> as CEO, where our autonomous AI agents have processed
+                  over $470M in onchain volume across 280,000+ transactions.
+                </p>
+                <p>
+                  Running my own companies means I have spent years doing the commercial side too —
+                  talking to customers, running sales and marketing, and feeling the friction of
+                  manual ops first-hand. That is what shapes how I work as a Fractional CTO and AI
+                  partner: practical systems, straight talk, and software built to last.
+                </p>
+              </div>
+            </div>
+
+            <div className="social-strip reveal" aria-label="Online profiles and newsletters">
               {SOCIAL_LINKS.map((s) => (
                 <a
                   key={s.label}
                   href={s.url}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="social-cell"
                 >
                   <div>
@@ -477,74 +616,89 @@ export default function App() {
           </div>
         </section>
 
-        {/* 8. FAQ */}
-        <section id="faq" className="band-light-alt">
+        {/* 9. FAQ — Clean 2-Column Editorial Layout on Desktop (Light Band) */}
+        <section id="faq" className="band band-light">
           <div className="wrap">
-            <div className="section-head reveal">
-              <div>
-                <div className="mono eyebrow">FAQ</div>
-                <h2 className="section-title">Common questions before we talk.</h2>
+            <div className="faq-layout reveal">
+              <div className="faq-intro">
+                <span className="eyebrow">FAQ</span>
+                <h2 className="section-title">Common questions.</h2>
+                <p className="faq-intro-copy">
+                  Straight answers on how engagements work, who you work with, and how we get
+                  started.
+                </p>
+                <a
+                  href={CALENDLY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary btn-sm faq-intro-cta"
+                >
+                  <span>Ask on a 30-min call</span>
+                  <span className="btn-arrow" aria-hidden="true">→</span>
+                </a>
               </div>
-              <p className="section-lead">
-                Straight answers on how engagements work. If something isn’t covered here, bring it
-                straight to a discovery call.
-              </p>
-            </div>
 
-            <div className="faq-list reveal">
-              {FAQ_ITEMS.map((item, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <div key={item.question} className="faq-item">
-                    <button
-                      type="button"
-                      className="faq-trigger"
-                      aria-expanded={isOpen}
-                      aria-controls={`faq-panel-${idx}`}
-                      onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    >
-                      <span>{item.question}</span>
-                      <span className="faq-plus" aria-hidden="true">
-                        {isOpen ? '−' : '+'}
-                      </span>
-                    </button>
-                    {isOpen && (
-                      <div id={`faq-panel-${idx}`} className="faq-panel">
+              <div className="faq-list">
+                {FAQ_ITEMS.map((item, idx) => {
+                  const isOpen = openFaq === idx;
+                  return (
+                    <div key={item.question} className={`faq-item ${isOpen ? 'is-open' : ''}`}>
+                      <button
+                        type="button"
+                        className="faq-trigger"
+                        aria-expanded={isOpen}
+                        aria-controls={`faq-panel-${idx}`}
+                        onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      >
+                        <span className="faq-trigger-left">
+                          <span className="mono faq-idx">0{idx + 1}</span>
+                          <span className="faq-q">{item.question}</span>
+                        </span>
+                        <span className="faq-plus" aria-hidden="true">
+                          {isOpen ? '−' : '+'}
+                        </span>
+                      </button>
+                      <div
+                        id={`faq-panel-${idx}`}
+                        className="faq-panel"
+                        hidden={!isOpen}
+                      >
                         <p>{item.answer}</p>
                       </div>
-                    )}
-                  </div>
-                );
-              })}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </section>
       </main>
 
-      {/* 9. CLOSING CTA & FOOTER (DARK CONTRAST BAND) */}
-      <footer className="band-dark footer-band">
+      {/* 10. CLOSING CTA & FOOTER (Deep Dark Band) */}
+      <footer className="band band-dark footer-band">
         <div className="wrap">
           <div className="closing-grid reveal">
             <div>
-              <div className="mono eyebrow">Start a Conversation</div>
+              <span className="eyebrow eyebrow-dark">Start a conversation</span>
               <h2 className="closing-title">
-                Have a product to ship or an internal team ready for AI leverage?
+                Building something important — or ready to put AI to work inside your team?
               </h2>
               <p className="closing-lead">
-                Book a 30-minute discovery call directly with me. We’ll talk through your goals,
-                stress-test the approach, and see whether it makes sense to work together.
+                Book a 30-minute discovery call directly with me. We’ll talk through what you’re
+                trying to ship, where your team is losing time, and whether I’m the right fit to
+                help.
               </p>
               <div className="hero-actions">
                 <a
                   href={CALENDLY_URL}
                   target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-accent"
+                  rel="noopener noreferrer"
+                  className="btn btn-mint"
                 >
                   <span>Book a discovery call</span>
                   <span className="btn-arrow" aria-hidden="true">→</span>
                 </a>
-                <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn-dark-outline">
+                <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn-ghost-dark">
                   <span>{CONTACT_EMAIL}</span>
                 </a>
               </div>
@@ -556,9 +710,9 @@ export default function App() {
                 <ul className="footer-col-list">
                   <li><a href="#services">Services</a></li>
                   <li><a href="#work">Selected Work</a></li>
-                  <li><a href="#process">How I Work</a></li>
                   <li><a href="#testimonials">Testimonials</a></li>
-                  <li><a href="#background">Background</a></li>
+                  <li><a href="#writing">Writing</a></li>
+                  <li><a href="#about">About</a></li>
                   <li><a href="#faq">FAQ</a></li>
                 </ul>
               </div>
@@ -567,21 +721,11 @@ export default function App() {
                 <ul className="footer-col-list">
                   {SOCIAL_LINKS.map((s) => (
                     <li key={s.label}>
-                      <a href={s.url} target="_blank" rel="noreferrer">
+                      <a href={s.url} target="_blank" rel="noopener noreferrer">
                         {s.label}
                       </a>
                     </li>
                   ))}
-                  <li>
-                    <a href="https://yieldseeker.xyz" target="_blank" rel="noreferrer">
-                      YieldSeeker
-                    </a>
-                  </li>
-                  <li>
-                    <a href="https://tokenpage-web.vercel.app/" target="_blank" rel="noreferrer">
-                      TokenPage
-                    </a>
-                  </li>
                 </ul>
               </div>
             </div>
@@ -592,11 +736,13 @@ export default function App() {
           </div>
 
           <div className="footer-bottom">
-            <span>© {new Date().getFullYear()} Arthur Fox</span>
-            <span>Software Development Consulting · Internal AI Transformation</span>
+            <span className="mono">© {new Date().getFullYear()} Arthur Fox</span>
+            <span className="mono">Fractional CTO · Internal AI Transformation</span>
           </div>
         </div>
       </footer>
-    </>
+    </div>
   );
 }
+
+export default App;

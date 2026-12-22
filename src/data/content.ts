@@ -1,3 +1,6 @@
+export const CALENDLY_URL = 'https://calendly.com/arthur-fox';
+export const CONTACT_EMAIL = 'arthur@yieldseeker.xyz';
+
 export type WorkCategory = 'All' | 'AI & Agents' | 'Software & Web3' | 'Ventures';
 
 export interface ProofStat {
@@ -8,7 +11,6 @@ export interface ProofStat {
 
 export interface Practice {
   num: string;
-  eyebrow: string;
   title: string;
   summary: string;
   capabilities: {
@@ -17,22 +19,33 @@ export interface Practice {
   }[];
 }
 
+export interface AiPracticeCard {
+  num: string;
+  title: string;
+  tag: string;
+  summary: string;
+  examples: string[];
+}
+
 export interface FlagshipProject {
   id: string;
   name: string;
-  role: string;
   category: Exclude<WorkCategory, 'All'>;
+  role: string;
   metric: string;
   summary: string;
   tags: string[];
+  image: string;
+  imageAlt: string;
   url?: string;
 }
 
-export interface LedgerProject {
+export interface SecondaryProject {
   name: string;
   category: Exclude<WorkCategory, 'All'>;
   outcome: string;
-  context: string;
+  description: string;
+  image: string;
   url?: string;
 }
 
@@ -43,10 +56,11 @@ export interface ProcessStep {
 }
 
 export interface EngagementFormat {
-  code: string;
+  num: string;
   title: string;
   fit: string;
   description: string;
+  highlights: string[];
 }
 
 export interface Testimonial {
@@ -54,15 +68,18 @@ export interface Testimonial {
   author: string;
   role: string;
   context: string;
+  avatar: string;
   featured?: boolean;
   url?: string;
 }
 
-export interface CareerEntry {
-  period: string;
-  role: string;
-  org: string;
-  detail: string;
+export interface Publication {
+  name: string;
+  subscribers: string;
+  cadence: string;
+  description: string;
+  image: string;
+  url: string;
 }
 
 export interface FaqItem {
@@ -70,21 +87,11 @@ export interface FaqItem {
   answer: string;
 }
 
-export const CALENDLY_URL = 'https://calendly.com/arthur-fox';
-export const CONTACT_EMAIL = 'arthur@yieldseeker.xyz';
-
-export const SOCIAL_LINKS = [
-  { label: 'X / Twitter', handle: '@afoxinweb3', url: 'https://x.com/afoxinweb3' },
-  { label: 'LinkedIn', handle: 'in/arthur-fox', url: 'https://www.linkedin.com/in/arthur-fox/' },
-  { label: 'GitHub', handle: 'arthur-fox', url: 'https://github.com/arthur-fox' },
-  { label: 'Substack', handle: 'A Fox in Web3', url: 'https://afoxinweb3.tokenpage.xyz' },
-] as const;
-
 export const HERO_LEDGER: ProofStat[] = [
   {
     value: '13+ yrs',
-    label: 'Production software',
-    detail: 'Games, payments, DeFi & AI',
+    label: 'Shipping software',
+    detail: 'Games, fintech, DeFi & AI',
   },
   {
     value: '$470M+',
@@ -111,21 +118,24 @@ export const PEDIGREE_ITEMS: string[] = [
   'Imperial College London',
   'ETHGlobal Winner',
   'Circle Alliance',
-  'Nethermind Audited',
 ];
 
 export const PRACTICES: Practice[] = [
   {
     num: '01',
-    eyebrow: 'PRACTICE 01 · ENGINEERING',
-    title: 'Software Development Consulting',
+    title: 'Fractional CTO & Software Delivery',
     summary:
-      'Hands-on product engineering and technical leadership for founders and teams who need to move from idea to production without accumulating fragile shortcuts.',
+      'Hands-on technical leadership and full-stack engineering for founders who need critical products built properly — from zero-to-one launches to unblocking stalled roadmaps.',
     capabilities: [
       {
-        heading: '0→1 product builds & MVPs',
+        heading: 'Fractional CTO & technical direction',
         detail:
-          'Scoping, questioning assumptions, designing clean architecture, and shipping working software in days or weeks rather than quarters.',
+          'Owning architecture, hiring bar, vendor calls, and engineering priorities alongside founders so technical decisions match commercial goals.',
+      },
+      {
+        heading: '0 → 1 product builds & MVPs',
+        detail:
+          'Scoping carefully, challenging unnecessary complexity, and shipping working production software in weeks rather than quarters.',
       },
       {
         heading: 'High-stakes systems & Web3',
@@ -133,44 +143,77 @@ export const PRACTICES: Practice[] = [
           'Full-stack web apps, smart contracts, cross-chain launches, and security-first execution paths where mistakes are expensive.',
       },
       {
-        heading: 'Architecture & technical diligence',
-        detail:
-          'Independent review of existing codebases, contract audits, vendor evaluations, and pragmatic roadmaps to pay down bottlenecks.',
-      },
-      {
         heading: 'Unblocking engineering teams',
         detail:
-          'Embedding directly with founders or in-house developers to ship stalled milestones and raise delivery velocity.',
+          'Stepping directly into existing codebases, auditing bottlenecks, and raising delivery speed alongside your in-house developers.',
       },
     ],
   },
   {
     num: '02',
-    eyebrow: 'PRACTICE 02 · AI OPERATIONS',
     title: 'Internal AI Transformation',
     summary:
-      'Turning scattered AI experiments into reliable, team-owned internal systems — built around real operational bottlenecks rather than slide decks.',
+      'Because I have run product, sales, marketing, and operations as a startup CEO myself, I know first-hand where teams lose hours — and build practical AI workflows that fit how they actually work.',
     capabilities: [
       {
-        heading: 'Practical AI workflow audits',
+        heading: 'Workflow audits rooted in real ops',
         detail:
-          'Mapping where your team actually loses hours across ops, sales, research, and reporting, then ranking high-ROI automations.',
+          'Finding where sales, research, marketing, and ops teams are burning time on manual work, then prioritising the automations with the clearest payback.',
       },
       {
         heading: 'Custom internal agents & automations',
         detail:
-          'Production agents wired into your real tools, CRMs, docs, and data pipelines — with human-in-the-loop checkpoints where judgement matters.',
+          'Reliable agents connected to your CRM, docs, Slack, and data — with clear human approval steps wherever judgement matters.',
       },
       {
-        heading: 'Agent architecture & guardrails',
+        heading: 'Production guardrails & safety',
         detail:
-          'Drawing on lessons from running autonomous financial agents 24/7: constrained permissions, audit trails, evals, and safe failure modes.',
+          'Drawing on lessons from running autonomous financial agents 24/7: scoped permissions, audit logs, evals, and predictable failure modes.',
       },
       {
-        heading: 'Executive & engineering enablement',
+        heading: 'Team enablement & handover',
         detail:
-          'Hands-on workshops, internal playbooks, and modern AI-assisted development practices so your team owns the leverage after handover.',
+          'Hands-on workshops, internal playbooks, and AI-assisted development practices so your team owns and extends everything after handover.',
       },
+    ],
+  },
+];
+
+export const AI_IN_PRACTICE: AiPracticeCard[] = [
+  {
+    num: '01',
+    title: 'Sales & Research Ops',
+    tag: 'COMMERCIAL WORKFLOWS',
+    summary:
+      'Cut hours of manual prep before every call and campaign. Agents research accounts, enrich your CRM, and surface the right context before your team opens their laptop.',
+    examples: [
+      'Automated prospect & account briefs before sales calls',
+      'CRM enrichment, lead scoring, and clean follow-up drafts',
+      'Competitor, market, and customer research compiled on a schedule',
+    ],
+  },
+  {
+    num: '02',
+    title: 'Internal Knowledge & Reporting',
+    tag: 'OPS & LEADERSHIP',
+    summary:
+      'Stop hunting through Slack threads, spreadsheets, and scattered Notion pages. Connect your internal tools so answers and weekly updates arrive automatically.',
+    examples: [
+      'Internal agents wired into Notion, Slack, email, and core metrics',
+      'Automated weekly leadership digests and KPI summaries',
+      'Structured approval checkpoints and full audit logs built in',
+    ],
+  },
+  {
+    num: '03',
+    title: 'Engineering Velocity',
+    tag: 'PRODUCT & TECH',
+    summary:
+      'Equip a small engineering team to ship like a much larger one — using modern AI-assisted coding workflows, automated QA, and bespoke internal tools.',
+    examples: [
+      'Repo-aware AI coding standards, review checks, and test generation',
+      'Automated Playwright visual & regression checks on every release',
+      'Fast internal dashboards and ops tools built in days, not sprints',
     ],
   },
 ];
@@ -179,174 +222,196 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
     id: 'yieldseeker',
     name: 'YieldSeeker',
-    role: 'Co-founder & CEO',
     category: 'AI & Agents',
+    role: 'Co-founder & CEO',
     metric: '$470M+ agent-led volume · 280k+ txs',
     summary:
-      'Autonomous AI agents that manage onchain yield and borrowing on Base inside isolated, non-custodial smart wallets. Started as an ETHGlobal Agentic Ethereum prize winner (Coinbase Developer Platform AgentKit), audited by Nethermind Security, and accepted into the Circle Alliance.',
-    tags: ['AI Agents', 'DeFi', 'Coinbase TEE', 'Nethermind Audited'],
+      'Autonomous AI agents managing onchain yield and borrowing on Base inside isolated, non-custodial smart wallets. Started as an ETHGlobal Agentic Ethereum prize winner (Coinbase Developer Platform AgentKit) and accepted into the Circle Alliance.',
+    tags: ['AI Agents', 'DeFi', 'Coinbase TEE', 'Base'],
+    image: 'projects/yieldseeker.png',
+    imageAlt: 'YieldSeeker live web application',
     url: 'https://yieldseeker.xyz',
   },
   {
     id: 'sensay',
     name: 'Sensay ($SNSY)',
-    role: 'Lead Delivery via TokenPage',
     category: 'Software & Web3',
+    role: 'Lead Delivery via TokenPage',
     metric: '$3M+ raised · 3 chains',
     summary:
-      'Partnered from pre-conception through launch to design, build, and deploy Sensay’s ecosystem token and extend it cross-chain across Ethereum, Base, and Arbitrum using LayerZero — with zero margin for error on launch day.',
+      'Partnered from pre-conception through launch to design, build, and deploy Sensay’s ecosystem token and extend it cross-chain across Ethereum, Base, and Arbitrum via LayerZero — with zero margin for error on launch day.',
     tags: ['Cross-Chain', 'LayerZero', 'Token Launch', 'Smart Contracts'],
-    url: 'https://www.snsy.ai/',
+    image: 'projects/sensay.jpg',
+    imageAlt: 'Sensay cross-chain token launch',
+    url: 'https://tokenpage-web.vercel.app/',
   },
   {
     id: 'everything-timeline',
     name: 'The Everything Timeline',
-    role: 'Creator & Architect',
     category: 'Ventures',
-    metric: '50+ country packs · 114+ daily AI-assisted builds',
+    role: 'Creator & Builder',
+    metric: '50+ country packs · 114+ daily builds',
     summary:
-      'Interactive visual history explorer spanning the Big Bang to modern AI, pairing a custom Vite + canvas timeline with a 3D historical globe. Built and iterated continuously using structured AI-assisted engineering workflows.',
-    tags: ['Vite + Canvas', '3D Globe', 'AI-Assisted Dev', 'Data Viz'],
-    url: 'https://theeverythingtimeline.com/',
+      'Interactive visual history explorer spanning the Big Bang to the age of AI. Built with Vite, a custom high-performance HTML5 canvas timeline, an interactive 3D historical globe, and an AI-assisted daily build loop.',
+    tags: ['Vite', 'Canvas', '3D Globe', 'AI-Assisted Dev'],
+    image: 'projects/everything-timeline.png',
+    imageAlt: 'The Everything Timeline interactive history explorer',
+    url: 'https://theeverythingtimeline.com',
   },
   {
     id: 'teya',
     name: 'Teya',
-    role: 'Employee #8 · First Tech Team',
     category: 'Ventures',
-    metric: 'Scaled 5 → 500+ employees · $1B+ raised',
+    role: 'Employee #8 · Engineering Leader',
+    metric: 'Scaled 5 → 500+ · $1B+ raised',
     summary:
-      'Joined the European payments and fintech company at its earliest stage, building the initial engineering team and foundational product systems during hyper-growth from a handful of people into a global organisation.',
-    tags: ['FinTech', 'Payments', 'Team Building', '0→Scale'],
-    url: 'https://teya.com/',
+      'Joined at the ground floor of the European payments fintech (formerly SaltPay) and built the company’s first engineering team across core product delivery and technical hiring during rapid international growth.',
+    tags: ['Fintech', 'Payments', '0 → 1 Team', 'Scale'],
+    image: 'projects/teya.png',
+    imageAlt: 'Teya — Employee #8, built the first engineering team',
   },
   {
-    id: 'playstation',
+    id: 'psvr-worlds',
     name: 'PlayStation VR Worlds',
-    role: 'Software Engineer · Sony London Studio',
     category: 'Software & Web3',
-    metric: 'Shipped launch title · PS4 / PSVR',
+    role: 'Software Engineer · Sony London Studio',
+    metric: 'PS VR launch title · 4 shipped games',
     summary:
-      'Engineered PlayStation VR Worlds from early concept through global release across The Deep, Street Luge, London Heist, and Scavengers Odyssey — following earlier work on Wonderbook: Book of Spells.',
-    tags: ['C++ / Real-Time', 'VR', 'AAA Launch', 'Sony London Studio'],
+      'Engineered PlayStation VR Worlds from early concept through global launch — contributing across The Deep, Street Luge, The London Heist, and Scavengers Odyssey, following earlier work on Wonderbook: Book of Spells.',
+    tags: ['C++', 'PlayStation VR', 'Real-Time Systems', 'Sony'],
+    image: 'projects/psvr.png',
+    imageAlt: 'PlayStation VR Worlds — Sony London Studio',
   },
   {
     id: 'zen-swap',
     name: 'Zen Swap & 30 Days of NFT Tech',
-    role: 'Co-creator via TokenPage',
     category: 'Software & Web3',
+    role: 'Lead Builder & Technical Educator',
     metric: 'Shipped in weeks · Zen Academy',
     summary:
-      'Designed and built the Denizen NFT swapping platform for Zeneca’s community in a matter of weeks, alongside co-authoring the 30 Days of NFT Tech educational programme for non-technical builders.',
-    tags: ['Full-Stack App', 'Smart Contracts', 'Technical Education'],
-    url: 'https://swap.zenacademy.com/',
+      'Designed and built a bespoke onchain token swap platform for Zeneca’s Zen Academy in a matter of weeks, alongside co-creating the 30 Days of NFT Tech curriculum for builders and operators.',
+    tags: ['Web3 App', 'Smart Contracts', 'Education', 'Zen Academy'],
+    image: 'projects/zenswap.jpg',
+    imageAlt: 'Zen Swap platform built for Zen Academy',
+    url: 'https://tokenpage-web.vercel.app/',
   },
 ];
 
-export const LEDGER_PROJECTS: LedgerProject[] = [
+export const LEDGER_PROJECTS: SecondaryProject[] = [
   {
     name: 'SwapShop',
     category: 'Software & Web3',
-    outcome: 'MVP shipped in a weekend',
-    context: 'GameFi app for Seedphrase; iterated to full launch within weeks',
-    url: 'https://swapshop.pro/',
+    outcome: 'MVP in a weekend · full launch in weeks',
+    description: 'Peer-to-peer NFT trading app built from concept to launchable product.',
+    image: 'projects/swapshop.jpg',
   },
   {
     name: 'Sprite Club',
     category: 'Software & Web3',
-    outcome: 'Sold out · $1.5M+ in ETH',
-    context: 'First onchain choose-your-own-adventure quiz mint, gas-optimised contract',
+    outcome: '$1.5M+ ETH raised',
+    description: 'Interactive choose-your-own-adventure onchain minting experience.',
+    image: 'projects/sprites.jpg',
   },
   {
     name: 'Cold Blooded Creepz',
     category: 'Software & Web3',
-    outcome: '5 successful launches',
-    context: 'Smart contracts, back end, and web experiences via TokenPage',
-    url: 'https://creepz.co/',
+    outcome: '5 high-traffic launches',
+    description: 'Multi-drop smart contracts and web apps for a major Web3 gaming brand.',
+    image: 'projects/creepz.jpg',
   },
   {
     name: 'Rude Boys',
     category: 'Software & Web3',
-    outcome: 'Fully self-owned collection',
-    context: 'Custom minting, collector hub, and holder rewards for Trym Ruud',
-    url: 'https://rudeboys.io/',
-  },
-  {
-    name: 'Cameo Pass',
-    category: 'Software & Web3',
-    outcome: 'Contract audit review',
-    context: 'Independent engineering review for Cameo’s web3 team',
-  },
-  {
-    name: 'Frontdoor',
-    category: 'Software & Web3',
-    outcome: 'MVP after $1M raise',
-    context: 'Rapid v1 build and extension delivered in weeks',
-  },
-  {
-    name: 'Fishy Fam',
-    category: 'Software & Web3',
-    outcome: 'Prototype in days',
-    context: 'Claimable holder token smart contract on a tight deadline',
-  },
-  {
-    name: 'Elixir',
-    category: 'Software & Web3',
-    outcome: 'Full product design & spec',
-    context: 'Took an early concept to a battle-tested MVP specification',
+    outcome: 'Multi-drop delivery',
+    description: 'Custom mint site, collector experience, and smart-contract releases.',
+    image: 'projects/rudeboys.jpg',
   },
   {
     name: 'Mint Media',
     category: 'Software & Web3',
-    outcome: 'Deployed in two weeks',
-    context: 'Custom contract and Discord token-gated community platform',
+    outcome: 'End-to-end Web3 build',
+    description: 'Custom web application and token infrastructure for a digital media studio.',
+    image: 'projects/mintmedia.jpg',
   },
   {
-    name: 'YieldSeeker Butler Skill',
-    category: 'AI & Agents',
-    outcome: 'Open-source agent skill',
-    context: 'Wallet-signed CLI & agent integration for YieldSeeker on Base',
-    url: 'https://github.com/alfred-agent-a/butler-skill-yieldseeker',
+    name: 'Cameo Pass',
+    category: 'Software & Web3',
+    outcome: 'Smart-contract audit review',
+    description: 'Independent security review and second pair of eyes for Cameo’s Web3 team.',
+    image: 'projects/cameo.jpg',
+  },
+  {
+    name: 'Frontdoor',
+    category: 'Software & Web3',
+    outcome: '$1M-backed MVP launch',
+    description: 'Zero-to-one product build to get a newly funded startup to market quickly.',
+    image: 'projects/frontdoor.jpg',
+  },
+  {
+    name: 'Fishy Fam',
+    category: 'Software & Web3',
+    outcome: 'Full-stack Web3 launch',
+    description: 'Custom smart contracts and community web app for an NFT collection.',
+    image: 'projects/fishyfam.jpg',
+  },
+  {
+    name: 'Elixir',
+    category: 'Software & Web3',
+    outcome: 'Product & smart contracts',
+    description: 'Technical delivery and smart-contract engineering for a Web3 client.',
+    image: 'projects/elixir.jpg',
   },
   {
     name: 'MillionDollarTokenPage',
     category: 'Ventures',
-    outcome: 'In-house flagship build',
-    context: 'Crypto-native reimagining of the Million Dollar Homepage',
-    url: 'https://milliondollartokenpage.com/',
+    outcome: 'Origin of TokenPage (2021)',
+    description: 'Viral onchain pixel-grid experiment that grew into the TokenPage studio.',
+    image: 'projects/mdtp.png',
   },
   {
     name: 'PFP Kit',
-    category: 'Ventures',
-    outcome: 'In-house creator tool',
-    context: 'Manage NFT profile pictures & community frames across X, Discord, ENS',
-    url: 'https://pfpkit.xyz/',
+    category: 'Software & Web3',
+    outcome: 'NFT community tooling',
+    description: 'Web tool letting collectors customise and download token-gated profile art.',
+    image: 'projects/pfpkit.png',
+  },
+  {
+    name: 'YieldSeeker Butler',
+    category: 'AI & Agents',
+    outcome: 'Autonomous agent skill',
+    description: 'Open-source agent skill enabling AI assistants to monitor and steer DeFi yield.',
+    image: 'projects/ys-butler.png',
+    url: 'https://yieldseeker.xyz',
   },
   {
     name: 'A Fox in Web3',
     category: 'Ventures',
-    outcome: '19,000+ subscribers',
-    context: 'Weekly Substack breaking down Web3 and AI for non-technical readers',
-    url: 'https://afoxinweb3.tokenpage.xyz/',
+    outcome: '~20,000 subscribers',
+    description: 'Flagship newsletter breaking down Web3 products, builder lessons, and markets.',
+    image: 'projects/substack-web3.png',
+    url: 'https://afoxinweb3.tokenpage.xyz',
   },
   {
-    name: 'A Fox’s DeFi Daily',
+    name: "A Fox's DeFi Daily",
     category: 'AI & Agents',
-    outcome: 'Daily market briefing',
-    context: 'AI-assisted DeFi research & daily Substack publication',
-    url: 'https://afoxsdefidaily.substack.com/',
+    outcome: '~20,000 subscribers',
+    description: 'Daily DeFi market and yield briefing produced with an AI-assisted editorial pipeline.',
+    image: 'projects/substack-defi.png',
+    url: 'https://afoxsdefidaily.substack.com',
   },
   {
     name: 'VReel',
     category: 'Ventures',
-    outcome: 'Co-founder (2016–2019)',
-    context: 'Social mobile-VR startup connecting users worldwide',
+    outcome: 'Co-founder & CTO (2016–2019)',
+    description: '360° virtual-reality video platform built from prototype to live product.',
+    image: 'projects/vreel.png',
   },
   {
     name: 'coinnodes.io',
-    category: 'Software & Web3',
-    outcome: 'Founder (2018–2019)',
-    context: 'Consensus & validator infrastructure across multiple crypto networks',
+    category: 'Ventures',
+    outcome: 'Founder · Crypto infra (2018)',
+    description: 'Managed masternode hosting service built during the early crypto cycle.',
+    image: 'projects/coinnodes.png',
   },
 ];
 
@@ -355,49 +420,52 @@ export const PROCESS_STEPS: ProcessStep[] = [
     num: '01',
     title: 'Discovery',
     detail:
-      'We start with a direct conversation about what you are trying to ship or automate, where the real bottlenecks sit, and what a good outcome looks like.',
+      'A direct 30-minute call to understand the business goal, technical reality, and where time or delivery is getting stuck.',
   },
   {
     num: '02',
     title: 'Scope & Architecture',
     detail:
-      'Before writing code, I challenge assumptions, cut unnecessary complexity, and lay out a concrete technical plan with clear deliverables and guardrails.',
+      'A clear written plan covering milestones, system design, trade-offs, and what we will deliberately leave out.',
   },
   {
     num: '03',
     title: 'Build & Ship',
     detail:
-      'Hands-on execution. Whether it is a production web app, smart contract, or internal AI workflow, you get working software early so we iterate on reality.',
+      'Short iterations with real working software in front of you every week — no black-box months or endless slide decks.',
   },
   {
     num: '04',
-    title: 'Handover & Leverage',
+    title: 'Handover & Ownership',
     detail:
-      'Clean code, clear documentation, and practical training so your team owns what we built — with optional ongoing advisory as your systems evolve.',
+      'Clean repositories, plain documentation, and team walkthroughs so your people own and run everything independently.',
   },
 ];
 
 export const ENGAGEMENT_FORMATS: EngagementFormat[] = [
   {
-    code: 'FORMAT A',
-    title: 'Focused Audit & Roadmap',
-    fit: '1–2 weeks · Clarity first',
+    num: '01',
+    title: 'Hands-on Build Sprint',
+    fit: 'Focused project delivery',
     description:
-      'Deep-dive review of your internal workflows, codebase, or AI readiness. You leave with a prioritized action plan and concrete technical specs.',
+      'A defined engagement to take a new MVP, critical software milestone, or live internal AI workflow from idea to production — built cleanly and handed over ready to run.',
+    highlights: [
+      '0 → 1 product builds, MVPs, or high-stakes launches',
+      'End-to-end internal AI agents & automated workflows',
+      'Clear scope, weekly demos, and full team handover',
+    ],
   },
   {
-    code: 'FORMAT B',
-    title: 'Hands-On Build Sprint',
-    fit: 'Defined scope · Idea to production',
+    num: '02',
+    title: 'Fractional CTO & Ongoing Partner',
+    fit: 'Typically 1–2 days per week',
     description:
-      'End-to-end delivery of a 0→1 product, critical feature, or internal AI agent system — built, tested, and launched with your team.',
-  },
-  {
-    code: 'FORMAT C',
-    title: 'Ongoing Advisory / Retainer',
-    fit: 'Embedded partner · Fractional cadence',
-    description:
-      'Direct senior engineering and AI transformation support alongside your leadership and in-house developers as priorities evolve.',
+      'Embedded technical and AI leadership alongside founders and leadership teams — covering architecture, hiring bar, hands-on shipping, and rolling out internal AI across the business.',
+    highlights: [
+      'Direct technical partner in founder & product decisions',
+      'Hands-on code review, architecture, and unblocking engineers',
+      'Ongoing rollout and tuning of internal AI systems as you grow',
+    ],
   },
 ];
 
@@ -408,17 +476,19 @@ export const TESTIMONIALS: Testimonial[] = [
     author: 'Dan Thomson',
     role: 'Founder, Sensay',
     context: 'TokenPage · $SNSY Launch',
+    avatar: 'clients/av-dan-thomson.jpg',
     featured: true,
-    url: 'https://twitter.com/vagrantcrypto',
+    url: 'https://tokenpage-web.vercel.app/',
   },
   {
     quote:
-      "I love YieldSeeker and I'm excited for the future of it - A Fox is one of the smartest and hardest working people I've met in crypto",
+      "I love YieldSeeker and I'm excited for the future of it – A Fox is one of the smartest and hardest working people I've met in crypto",
     author: 'Zeneca',
     role: 'Founder, Zen Academy',
     context: 'YieldSeeker',
+    avatar: 'clients/av-zeneca.jpg',
     featured: true,
-    url: 'https://twitter.com/Zeneca',
+    url: 'https://yieldseeker.xyz',
   },
   {
     quote:
@@ -426,6 +496,8 @@ export const TESTIMONIALS: Testimonial[] = [
     author: 'Seedphrase',
     role: 'Collector & Founder',
     context: 'YieldSeeker · SwapShop',
+    avatar: 'clients/av-seedphrase.jpg',
+    url: 'https://yieldseeker.xyz',
   },
   {
     quote:
@@ -433,6 +505,8 @@ export const TESTIMONIALS: Testimonial[] = [
     author: 'Condz',
     role: 'DeFi User & Investor',
     context: 'YieldSeeker',
+    avatar: 'clients/av-condz.jpg',
+    url: 'https://yieldseeker.xyz',
   },
   {
     quote:
@@ -440,83 +514,56 @@ export const TESTIMONIALS: Testimonial[] = [
     author: 'Zeneca',
     role: 'Founder, Zen Academy',
     context: 'TokenPage · Zen Swap',
-    url: 'https://twitter.com/Zeneca',
+    avatar: 'clients/av-zeneca.jpg',
+    url: 'https://tokenpage-web.vercel.app/',
   },
   {
     quote:
-      'We’d raised $1m and needed an MVP to bring to market quick. They had a great understanding of the product and a high bar for delivery.',
-    author: '@ashprabaker',
+      "We'd raised $1m and needed an MVP to bring to market quick. They had a great understanding of the product and a high bar for delivery.",
+    author: 'Ash',
     role: 'Founder, Frontdoor',
     context: 'TokenPage · MVP Build',
-    url: 'https://twitter.com/ashprabaker',
+    avatar: 'clients/av-ashfrontdoor.jpg',
+    url: 'https://tokenpage-web.vercel.app/',
   },
   {
     quote:
       'We worked with the talented engineers at Token Page to get an extra pair of eyes during our contract audits. They were quick and easy to work with.',
-    author: '@backuardo',
-    role: 'Cameo web3 team',
+    author: 'Web3 Team',
+    role: 'Cameo',
     context: 'TokenPage · Audit Review',
-    url: 'https://twitter.com/backuardo',
+    avatar: 'clients/av-cameo-backuardo.jpg',
+    url: 'https://tokenpage-web.vercel.app/',
   },
   {
     quote:
       'The team got together an MVP in a weekend so we could start iterating on it. We got SwapShop from just an idea to high-quality launchable product within a few weeks.',
-    author: '@GoldenPalm',
-    role: 'SwapShop by Seedphrase',
-    context: 'TokenPage · Rapid MVP',
-    url: 'https://twitter.com/GoldenPalm__',
+    author: 'Trym Ruud',
+    role: 'Co-founder, SwapShop',
+    context: 'TokenPage · Weekend MVP',
+    avatar: 'clients/av-trym-ruud.jpg',
+    url: 'https://tokenpage-web.vercel.app/',
   },
 ];
 
-export const CAREER_TIMELINE: CareerEntry[] = [
+export const PUBLICATIONS: Publication[] = [
   {
-    period: '2024 – Present',
-    role: 'Co-founder & CEO',
-    org: 'YieldSeeker',
-    detail:
-      'Building autonomous AI agents for onchain finance on Base. ETHGlobal AgentKit prize winner, Circle Alliance member, Nethermind audited, $470M+ in agent-led volume.',
+    name: 'A Fox in Web3',
+    subscribers: '~20,000 subscribers',
+    cadence: 'Long-form essays & deep dives',
+    description:
+      'Plain-English writing on Web3 products, startup building, and emerging technology — read by founders, engineers, and investors across the space.',
+    image: 'projects/substack-web3.png',
+    url: 'https://afoxinweb3.tokenpage.xyz',
   },
   {
-    period: '2021 – Present',
-    role: 'Co-founder',
-    org: 'TokenPage',
-    detail:
-      'Senior product and engineering studio shipping AI agents, web apps, smart contracts, and token launches for founders, global brands, and large communities.',
-  },
-  {
-    period: '2020 – 2021',
-    role: 'Entrepreneur',
-    org: 'Doutore',
-    detail:
-      'Built digital products and workflow solutions for medical professionals.',
-  },
-  {
-    period: '2019 – 2020',
-    role: 'Employee #8 · Early Engineering',
-    org: 'Teya',
-    detail:
-      'Built the first technology team at the European payments fintech during rapid growth from 5 to 500+ employees (subsequently raised over $1bn).',
-  },
-  {
-    period: '2016 – 2019',
-    role: 'Co-founder & Founder',
-    org: 'VReel · coinnodes.io',
-    detail:
-      'Co-founded VReel (social mobile-VR app) and founded coinnodes.io to run consensus infrastructure across multiple cryptocurrency networks.',
-  },
-  {
-    period: '2012 · 2013 – 2016',
-    role: 'Software Developer',
-    org: 'Sony Interactive Entertainment (London Studio)',
-    detail:
-      'Engineered PlayStation VR Worlds from concept to launch (The Deep, Street Luge, London Heist, Scavengers Odyssey), following Wonderbook: Book of Spells.',
-  },
-  {
-    period: '2009 – 2013',
-    role: 'MEng Computer Science (1st Class Honours)',
-    org: 'Imperial College London',
-    detail:
-      'Four-year Master of Engineering degree in Computer Science; met future co-founder Krishan Patel.',
+    name: "A Fox's DeFi Daily",
+    subscribers: '~20,000 subscribers',
+    cadence: 'Daily market & yield briefing',
+    description:
+      'A concise daily rundown of DeFi markets, protocols, and stablecoin yields — powered in part by the same AI-assisted research workflows I build for teams.',
+    image: 'projects/substack-defi.png',
+    url: 'https://afoxsdefidaily.substack.com',
   },
 ];
 
@@ -529,26 +576,33 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'What does “internal AI transformation” look like in practice?',
     answer:
-      'No hype decks. We audit where your team spends repetitive hours across operations, sales, research, or engineering, then build practical workflows and internal agents connected to your existing tools — complete with permissions, guardrails, and clear playbooks so your team can run and extend them independently.',
+      'Usually we start by looking at where your team loses the most hours across sales, research, operations, reporting, or engineering. From there I build and wire up practical agents and automations inside the tools you already use (CRM, Notion, Slack, email, codebases), add clear approval steps and safety checks, and train your team to run and extend them.',
   },
   {
     question: 'Do you only work with crypto or Web3 companies?',
     answer:
-      'No. My background spans AAA games at Sony PlayStation, payments fintech at Teya, healthtech, and production AI agents. I work with traditional businesses, B2B startups, and crypto-native teams alike — anywhere senior engineering judgement and practical AI leverage matter.',
+      'No. My background spans Sony PlayStation, payments fintech at Teya, consumer software, and AI systems alongside Web3. I work with founders and teams in any sector where solid engineering and practical internal AI make a measurable difference.',
   },
   {
     question: 'Can you work alongside our existing engineering or ops team?',
     answer:
-      'Yes — that is often the best setup. I regularly embed alongside in-house developers and operators to unblock architectural decisions, ship a high-leverage vertical fast, or introduce AI-assisted workflows without disrupting day-to-day delivery.',
+      'Yes — most engagements are collaborative. I am comfortable embedding with an in-house team as a Fractional CTO, partnering with a non-technical founder to build a v1, or working with department leads to roll out internal AI workflows without disrupting day-to-day operations.',
   },
   {
-    question: 'How are engagements scoped and structured?',
+    question: 'How are engagements scoped and priced?',
     answer:
-      'Every engagement is scoped after an initial discovery call — typically as a focused 1–2 week audit, a defined hands-on build sprint, or an ongoing advisory retainer. I don’t publish generic day rates because scope and leverage vary widely; book a call and we’ll agree on a clear structure upfront.',
+      'Every engagement is scoped after an initial discovery call — either as a focused Hands-on Build Sprint or a Fractional CTO & Ongoing Partner arrangement (typically 1–2 days per week). We agree clear deliverables and timelines upfront before writing a line of code.',
   },
   {
     question: 'How quickly can we get started?',
     answer:
-      'Book a 30-minute discovery call via Calendly (or send a short note to arthur@yieldseeker.xyz). We’ll walk through what you’re trying to build or automate, and if it’s a strong fit I’ll follow up with a concrete scope within a couple of days.',
+      'I take on a small number of engagements at a time alongside running YieldSeeker. Book a 30-minute discovery call via Calendly or email arthur@yieldseeker.xyz with a few lines on what you are building, and I will tell you straight away whether I can help and when I can start.',
   },
+];
+
+export const SOCIAL_LINKS = [
+  { label: 'X / Twitter', handle: '@afoxinweb3', url: 'https://x.com/afoxinweb3' },
+  { label: 'LinkedIn', handle: '/in/arthur-fox', url: 'https://www.linkedin.com/in/arthur-fox/' },
+  { label: 'A Fox in Web3', handle: '~20k subscribers', url: 'https://afoxinweb3.tokenpage.xyz' },
+  { label: "A Fox's DeFi Daily", handle: '~20k subscribers', url: 'https://afoxsdefidaily.substack.com' },
 ];
