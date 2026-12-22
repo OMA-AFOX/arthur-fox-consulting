@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "release": "npm run build && node scripts/pull-experiments.mjs",
+    "deploy": "bash scripts/deploy.sh",
     "preview": "vite preview"
   },
   "dependencies": {

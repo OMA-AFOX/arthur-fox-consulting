@@ -298,6 +298,8 @@ html:root .format-title { line-height: 1.2; }
 .exp-back:hover { text-decoration: underline; }
 .exp-title { margin: 14px 0 0; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05; font-weight: 600; letter-spacing: -0.035em; }
 .exp-note { margin: 0 0 22px; padding: 12px 16px; font-size: 14px; color: var(--text-light); background: #e9f0fe; border-left: 3px solid var(--accent-light); }
+.exp-group { margin-top: 36px; }
+.exp-group h2 { margin: 0 0 16px; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
 
 @media (max-width: 760px) {
   .practice-visual { margin: auto -22px -22px; padding: 18px 12px 14px; }

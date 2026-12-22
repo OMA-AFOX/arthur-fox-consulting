@@ -1,7 +1,7 @@
 import { Footer } from './components/Footer';
 import { Nav } from './components/Nav';
 import { ProjectCard } from './components/ProjectCard';
-import { EXPERIMENTS, HAS_PLACEHOLDERS } from './data/experiments';
+import { APPS, GAMES } from './data/experiments';
 import { useReveal } from './useReveal';
 
 const home = import.meta.env.BASE_URL;
@@ -34,15 +34,23 @@ export function ExperimentsPage() {
               </p>
             </div>
 
-            {HAS_PLACEHOLDERS && (
-              <p className="exp-note">This page is being filled in. The cards below are placeholders.</p>
-            )}
+            <p className="exp-note">
+              These are early versions. I’m still making them better, so expect them to change.
+            </p>
 
-            <div className="secondary-grid">
-              {EXPERIMENTS.map((item) => (
-                <ProjectCard key={item.name} item={item} />
-              ))}
-            </div>
+            {[
+              { title: 'Games', items: GAMES },
+              { title: 'Apps', items: APPS },
+            ].map(({ title, items }) => (
+              <section key={title} className="exp-group">
+                <h2>{title}</h2>
+                <div className="secondary-grid">
+                  {items.map((item) => (
+                    <ProjectCard key={item.name} item={item} />
+                  ))}
+                </div>
+              </section>
+            ))}
           </div>
         </section>
       </main>

@@ -13,7 +13,18 @@ npm run dev
 npm run build
 ```
 
-## Experiments page
+## Experiments
 
-`/experiments/` lists side projects. Edit `src/data/experiments.ts` to add one, and put its 3:2 picture in `public/experiments-art/`.
-The current entries are placeholders, so the page asks search engines not to list it. Instructions for removing that are in the same file.
+`/experiments/` lists side projects. Each one is its own repo under [OMA-AFOX](https://github.com/OMA-AFOX) and is served from `/experiments/<slug>/`.
+They have no websites of their own: deploying this site copies in the `main` branch of each. So after changing an experiment, deploy this site to put it live.
+
+To add one, follow the note at the top of `src/data/experiments.ts`.
+
+## Deploying
+
+```bash
+npm run release   # build everything into dist/, then `npm run preview` to look at it
+npm run deploy    # the same, then publish to the gh-pages branch
+```
+
+Commit and push to `main` first. `npm run dev` shows this site but not the experiments themselves.

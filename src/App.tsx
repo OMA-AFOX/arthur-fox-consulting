@@ -317,7 +317,7 @@ export function App() {
               <span>
                 <strong>Experiments</strong>
                 <span className="experiments-link-text">
-                  Things I build for myself, outside client work.
+                  Small games and apps I build for myself, outside client work.
                 </span>
               </span>
               <span className="experiments-link-cta">See experiments →</span>
