@@ -91,8 +91,8 @@ export function AiTransformSchematic() {
 
           {[
             { y: 78, code: 'A', title: 'Workflow & Bottleneck Audit', sub: 'Rank highest-ROI ops, sales & eng tasks' },
-            { y: 154, code: 'B', title: 'Grounded Agents + Guardrails', sub: 'Tool access, permissions, evals, logs' },
-            { y: 230, code: 'C', title: 'Playbooks & Team Handover', sub: 'Runbooks, workshops, internal ownership' },
+            { y: 154, code: 'B', title: 'Grounded Agents + Guardrails', sub: 'Tool access, permissions, evals' },
+            { y: 230, code: 'C', title: 'Playbooks & Team Handover', sub: 'Runbooks, workshops &amp; ownership' },
           ].map((step) => (
             <g key={step.code}>
               <rect
