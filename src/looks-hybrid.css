@@ -3,9 +3,10 @@
    Base: Current. Same hero, joined cells, dark bands and section order.
    Changed: blue and white palette, soft shadows around boxes, slightly
    eased corners, no background grid and no corner brackets.
+   Shared by looks 3 and 4: look 4 only restyles the dark sections.
    The palette works by overriding the colour variables from index.css.
    ===================================================================== */
-html[data-look="hybrid"] {
+html[data-look^="hybrid"] {
   --bg-light: #ffffff;
   --bg-light-alt: #f3f6fc;
   --text-light: #0b1220;
@@ -31,111 +32,111 @@ html[data-look="hybrid"] {
   --hy-shadow-dark: 0 18px 44px -20px rgba(0, 0, 0, 0.6);
 }
 
-html[data-look="hybrid"] .brk::before,
-html[data-look="hybrid"] .brk::after { display: none; }
+html[data-look^="hybrid"] .brk::before,
+html[data-look^="hybrid"] .brk::after { display: none; }
 
 /* Buttons: blue leads everywhere */
-html[data-look="hybrid"] .btn { border-radius: var(--hy-r); }
-html[data-look="hybrid"] :is(.btn-primary, .btn-mint) {
+html[data-look^="hybrid"] .btn { border-radius: var(--hy-r); }
+html[data-look^="hybrid"] :is(.btn-primary, .btn-mint) {
   background-color: var(--accent-light);
   border-color: var(--accent-light);
   color: #ffffff;
 }
-html[data-look="hybrid"] .btn-mint:hover { background-color: #3b76f0; border-color: #3b76f0; }
-html[data-look="hybrid"] :is(a, button):focus-visible { outline: 2px solid var(--accent-light); outline-offset: 2px; }
-html[data-look="hybrid"] :is(.band-dark, .engagement-showcase) :is(a, button):focus-visible { outline-color: var(--accent-dark); }
+html[data-look^="hybrid"] .btn-mint:hover { background-color: #3b76f0; border-color: #3b76f0; }
+html[data-look^="hybrid"] :is(a, button):focus-visible { outline: 2px solid var(--accent-light); outline-offset: 2px; }
+html[data-look^="hybrid"] :is(.band-dark, .engagement-showcase) :is(a, button):focus-visible { outline-color: var(--accent-dark); }
 
-html[data-look="hybrid"] .nav { background-color: rgba(255, 255, 255, 0.92); }
-html[data-look="hybrid"] .brand-mark { border-radius: 2px; }
-html[data-look="hybrid"] .nav-toggle { border-radius: var(--hy-r); }
+html[data-look^="hybrid"] .nav { background-color: rgba(255, 255, 255, 0.92); }
+html[data-look^="hybrid"] .brand-mark { border-radius: 2px; }
+html[data-look^="hybrid"] .nav-toggle { border-radius: var(--hy-r); }
 
 /* Boxes: single cards, and Current's joined cells treated as one box */
-html[data-look="hybrid"] :is(.portrait-frame, .proof-ledger, .ai-practice-card, .work-card, .sec-card,
+html[data-look^="hybrid"] :is(.portrait-frame, .proof-ledger, .ai-practice-card, .work-card, .sec-card,
   .process-grid, .writing-card, .about-callout, .social-strip, .faq-list, .filter-tabs) {
   background: var(--bg-light);
   border: 1px solid var(--border-light);
   border-radius: var(--hy-r);
   box-shadow: var(--hy-shadow);
 }
-html[data-look="hybrid"] :is(.proof-ledger, .process-grid, .social-strip, .faq-list, .work-card,
+html[data-look^="hybrid"] :is(.proof-ledger, .process-grid, .social-strip, .faq-list, .work-card,
   .writing-card, .filter-tabs, .practices-grid, .formats-grid) { overflow: hidden; }
 
 /* The outer box draws the edge, so the last cells don't double it */
-html[data-look="hybrid"] :is(.proof-cell, .process-cell, .social-cell) { margin: 0 -1px -1px 0; }
+html[data-look^="hybrid"] :is(.proof-cell, .process-cell, .social-cell) { margin: 0 -1px -1px 0; }
 
 /* Hero: Current's layout on plain white */
-html[data-look="hybrid"] .hero { background-image: none; }
-html[data-look="hybrid"] .portrait-img-wrap { border-radius: 2px; }
-html[data-look="hybrid"] .portrait-caption { flex-wrap: wrap; gap: 4px 12px; }
-html[data-look="hybrid"] .proof-detail { color: var(--muted-light); }
+html[data-look^="hybrid"] .hero { background-image: none; }
+html[data-look^="hybrid"] .portrait-img-wrap { border-radius: 2px; }
+html[data-look^="hybrid"] .portrait-caption { flex-wrap: wrap; gap: 4px 12px; }
+html[data-look^="hybrid"] .proof-detail { color: var(--muted-light); }
 
 /* Dark bands: navy */
-html[data-look="hybrid"] :is(.band-dark, .engagement-showcase) {
+html[data-look^="hybrid"] :is(.band-dark, .engagement-showcase) {
   background-image: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(59, 130, 246, 0.2), transparent 70%);
 }
-html[data-look="hybrid"] .band-dark::before {
+html[data-look^="hybrid"] .band-dark::before {
   background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.55), transparent);
 }
-html[data-look="hybrid"] :is(.practices-grid, .formats-grid) {
+html[data-look^="hybrid"] :is(.practices-grid, .formats-grid) {
   border-radius: var(--hy-r);
   box-shadow: var(--hy-shadow-dark);
 }
 
 /* Projects: the same two columns, spaced so each box carries its own shadow */
-html[data-look="hybrid"] .work-grid {
+html[data-look^="hybrid"] .work-grid {
   gap: 24px;
   border: none;
   background: transparent;
 }
-html[data-look="hybrid"] .work-card { transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease; }
-html[data-look="hybrid"] :is(.work-card, .sec-card, .writing-card, .ai-practice-card):hover {
+html[data-look^="hybrid"] .work-card { transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease; }
+html[data-look^="hybrid"] :is(.work-card, .sec-card, .writing-card, .ai-practice-card):hover {
   background: var(--bg-light);
   border-color: rgba(37, 99, 235, 0.4);
   box-shadow: var(--hy-shadow-hover);
   transform: translateY(-3px);
 }
-html[data-look="hybrid"] :is(.work-visual-wrap, .sec-thumb-wrap) { background: var(--bg-light-alt); }
-html[data-look="hybrid"] :is(.work-metric, .tag) { border-radius: 3px; }
-html[data-look="hybrid"] .work-metric {
+html[data-look^="hybrid"] :is(.work-visual-wrap, .sec-thumb-wrap) { background: var(--bg-light-alt); }
+html[data-look^="hybrid"] :is(.work-metric, .tag) { border-radius: 3px; }
+html[data-look^="hybrid"] .work-metric {
   background: rgba(37, 99, 235, 0.07);
   border-color: rgba(37, 99, 235, 0.18);
   color: var(--accent-light-deep);
 }
-html[data-look="hybrid"] .sec-sheen {
+html[data-look^="hybrid"] .sec-sheen {
   background: linear-gradient(120deg, transparent 25%, rgba(37, 99, 235, 0.14) 50%, transparent 75%);
 }
 
 /* Engagement */
-html[data-look="hybrid"] .engagement-showcase {
+html[data-look^="hybrid"] .engagement-showcase {
   border-radius: var(--hy-r);
   box-shadow: 0 24px 56px -24px rgba(11, 26, 58, 0.55);
 }
-html[data-look="hybrid"] .format-cell::before { background: linear-gradient(90deg, #3b82f6, rgba(59, 130, 246, 0.25)); }
-html[data-look="hybrid"] .format-cell:hover { background: #152b59; }
+html[data-look^="hybrid"] .format-cell::before { background: linear-gradient(90deg, #3b82f6, rgba(59, 130, 246, 0.25)); }
+html[data-look^="hybrid"] .format-cell:hover { background: #152b59; }
 
 /* Testimonials: joined cells, names kept on one line */
-html[data-look="hybrid"] .testimonials-featured { border-radius: var(--hy-r) var(--hy-r) 0 0; overflow: hidden; }
-html[data-look="hybrid"] .testimonials-grid { border-radius: 0 0 var(--hy-r) var(--hy-r); overflow: hidden; box-shadow: var(--hy-shadow-dark); }
-html[data-look="hybrid"] .quote-card:hover { background: #152b59; }
-html[data-look="hybrid"] .quote-card-featured { background: #16305f; }
-html[data-look="hybrid"] .quote-card-featured:hover { background: #1a386e; }
-html[data-look="hybrid"] .quote-avatar { border-color: rgba(138, 184, 255, 0.45); border-radius: 3px; }
-html[data-look="hybrid"] .testimonials-grid .quote-meta { flex-direction: column; align-items: flex-start; }
-html[data-look="hybrid"] .testimonials-grid .quote-context { text-align: left; }
+html[data-look^="hybrid"] .testimonials-featured { border-radius: var(--hy-r) var(--hy-r) 0 0; overflow: hidden; }
+html[data-look^="hybrid"] .testimonials-grid { border-radius: 0 0 var(--hy-r) var(--hy-r); overflow: hidden; box-shadow: var(--hy-shadow-dark); }
+html[data-look^="hybrid"] .quote-card:hover { background: #152b59; }
+html[data-look^="hybrid"] .quote-card-featured { background: #16305f; }
+html[data-look^="hybrid"] .quote-card-featured:hover { background: #1a386e; }
+html[data-look^="hybrid"] .quote-avatar { border-color: rgba(138, 184, 255, 0.45); border-radius: 3px; }
+html[data-look^="hybrid"] .testimonials-grid .quote-meta { flex-direction: column; align-items: flex-start; }
+html[data-look^="hybrid"] .testimonials-grid .quote-context { text-align: left; }
 
 /* About and FAQ */
-html[data-look="hybrid"] .social-cell:hover { background: #eaf0fd; }
-html[data-look="hybrid"] .faq-item:last-child { border-bottom: none; }
-html[data-look="hybrid"] .faq-item.is-open { background: #f7f9fe; }
+html[data-look^="hybrid"] .social-cell:hover { background: #eaf0fd; }
+html[data-look^="hybrid"] .faq-item:last-child { border-bottom: none; }
+html[data-look^="hybrid"] .faq-item.is-open { background: #f7f9fe; }
 
 @media (max-width: 760px) {
-  html[data-look="hybrid"] .work-grid { gap: 16px; }
-  html[data-look="hybrid"] .proof-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  html[data-look="hybrid"] .proof-cell { padding: 16px; }
-  html[data-look="hybrid"] .proof-value { font-size: 22px; }
-  html[data-look="hybrid"] .secondary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  html[data-look="hybrid"] .sec-info { padding: 12px; }
-  html[data-look="hybrid"] .sec-name { font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
-  html[data-look="hybrid"] .testimonials-featured .quote-meta { flex-direction: column; align-items: flex-start; }
-  html[data-look="hybrid"] .testimonials-featured .quote-context { text-align: left; }
+  html[data-look^="hybrid"] .work-grid { gap: 16px; }
+  html[data-look^="hybrid"] .proof-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-look^="hybrid"] .proof-cell { padding: 16px; }
+  html[data-look^="hybrid"] .proof-value { font-size: 22px; }
+  html[data-look^="hybrid"] .secondary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  html[data-look^="hybrid"] .sec-info { padding: 12px; }
+  html[data-look^="hybrid"] .sec-name { font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+  html[data-look^="hybrid"] .testimonials-featured .quote-meta { flex-direction: column; align-items: flex-start; }
+  html[data-look^="hybrid"] .testimonials-featured .quote-context { text-align: left; }
 }
