@@ -452,7 +452,7 @@ export function App() {
               </div>
               <p className="section-lead">
                 Feedback from clients and partners across YieldSeeker and TokenPage, from
-                multi-million token launches to weekend MVPs and smart-contract audit reviews.
+                multi-million token launches to weekend MVPs and first-of-their-kind mints.
               </p>
             </div>
 

@@ -537,19 +537,19 @@ export const TESTIMONIALS: Testimonial[] = [
     quote:
       "I'm using YieldSeeker and it's already been great! I trust A Fox is building something safe and for the long term, that will help me generate yield in the best way possible.",
     author: 'Condz',
-    role: 'DeFi User & Investor',
+    role: 'Marketer & Founder',
     context: 'YieldSeeker',
     avatar: 'clients/av-condz.jpg',
     url: 'https://yieldseeker.xyz',
   },
   {
     quote:
-      'We had 5 incredibly successful launches, loved by our large community and the web3 community as a whole. We’d be happy to recommend the best teams to work with TokenPage and expect great outcomes.',
-    author: 'Joe (@jo3car)',
-    role: 'Founder, Overlord & Creepz',
-    context: 'TokenPage · 5 Launches',
-    avatar: 'clients/av-joe-creepz.jpg',
-    url: 'https://tokenpage-web.vercel.app/',
+      'We worked with the Token Page team to create the token-gating for our community. We had the whole thing deployed in a couple of weeks. We would happily work with them again!',
+    author: 'Wilson (@mintcalwilson)',
+    role: 'Founder, Mint Media',
+    context: 'TokenPage · Token-Gating',
+    avatar: 'clients/av-mintmedia-wilson.jpg',
+    url: 'https://twitter.com/mintcalwilson',
   },
   {
     quote:
@@ -562,12 +562,12 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      'We worked with the talented engineers at Token Page to get an extra pair of eyes during our contract audits. They were quick and easy to work with.',
-    author: 'Web3 Team',
-    role: 'Cameo',
-    context: 'TokenPage · Audit Review',
-    avatar: 'clients/av-cameo-backuardo.jpg',
-    url: 'https://tokenpage-web.vercel.app/',
+      "The team at Token Page were essential in helping us build a minting experience that had never been seen before… They've always been a huge help toward Sprite Club, and they will always be the first team we approach when exploring future developments of the project.",
+    author: 'Don (@NonFungibleDon)',
+    role: 'Founder, Sprite Club',
+    context: 'TokenPage · $1.5M+ Mint',
+    avatar: 'clients/av-spriteclub-don.jpg',
+    url: 'https://twitter.com/NonFungibleDon',
   },
   {
     quote:
