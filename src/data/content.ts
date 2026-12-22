@@ -335,7 +335,7 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     category: 'Software & Web3',
     outcome: '$1.5M+ ETH raised',
     description: 'Interactive choose-your-own-adventure onchain minting experience.',
-    image: 'projects/sprites.jpg',
+    image: 'projects/sprite-club.jpg',
     url: 'https://opensea.io/collection/spriteclub',
   },
   {
@@ -343,7 +343,7 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     category: 'Software & Web3',
     outcome: '5 high-traffic launches',
     description: 'Multi-drop smart contracts and web apps for a major Web3 gaming brand.',
-    image: 'projects/creepz.jpg',
+    image: 'projects/creepz-site.jpg',
     url: 'https://creepz.co/',
   },
   {
