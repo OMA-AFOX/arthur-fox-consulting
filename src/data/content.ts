@@ -57,10 +57,13 @@ export interface ProcessStep {
 
 export interface EngagementFormat {
   num: string;
+  tag: string;
   title: string;
+  headline: string;
   fit: string;
   description: string;
   highlights: string[];
+  ctaLabel: string;
 }
 
 export interface Testimonial {
@@ -100,13 +103,13 @@ export const HERO_LEDGER: ProofStat[] = [
   },
   {
     value: 'Employee #8',
-    label: 'Teya (5 → 500+)',
+    label: 'Teya · Multi-billion $ valuation',
     detail: 'Built the first engineering team',
   },
   {
-    value: 'MEng CS',
-    label: '1st Class Honours',
-    detail: 'Imperial College London',
+    value: 'Masters',
+    label: 'Masters in Computer Science',
+    detail: '1st Class · Imperial College London',
   },
 ];
 
@@ -125,17 +128,17 @@ export const PRACTICES: Practice[] = [
     num: '01',
     title: 'Fractional CTO & Software Delivery',
     summary:
-      'Hands-on technical leadership and full-stack engineering for founders who need critical products built properly — from zero-to-one launches to unblocking stalled roadmaps.',
+      'Hands-on technical leadership and full-stack engineering for founders who need critical products built properly, from early launches to unblocking stalled roadmaps.',
     capabilities: [
       {
         heading: 'Fractional CTO & technical direction',
         detail:
-          'Owning architecture, hiring bar, vendor calls, and engineering priorities alongside founders so technical decisions match commercial goals.',
+          'Owning architecture, hiring standards, vendor calls, and engineering priorities alongside founders so technical decisions match commercial goals.',
       },
       {
         heading: '0 → 1 product builds & MVPs',
         detail:
-          'Scoping carefully, challenging unnecessary complexity, and shipping working production software in weeks rather than quarters.',
+          'Scoping carefully, cutting unnecessary complexity, and shipping working production software in weeks rather than quarters.',
       },
       {
         heading: 'High-stakes systems & Web3',
@@ -153,17 +156,17 @@ export const PRACTICES: Practice[] = [
     num: '02',
     title: 'Internal AI Transformation',
     summary:
-      'Because I have run product, sales, marketing, and operations as a startup CEO myself, I know first-hand where teams lose hours — and build practical AI workflows that fit how they actually work.',
+      'Because I have run product, sales, marketing, and operations as a startup CEO myself, I know first-hand where teams lose hours and build practical AI workflows that fit how they actually work.',
     capabilities: [
       {
         heading: 'Workflow audits rooted in real ops',
         detail:
-          'Finding where sales, research, marketing, and ops teams are burning time on manual work, then prioritising the automations with the clearest payback.',
+          'Finding where sales, research, marketing, and ops teams burn time on manual work, then prioritising the automations with the clearest payback.',
       },
       {
         heading: 'Custom internal agents & automations',
         detail:
-          'Reliable agents connected to your CRM, docs, Slack, and data — with clear human approval steps wherever judgement matters.',
+          'Reliable agents connected to your CRM, docs, Slack, and data, with clear human approval steps wherever judgement matters.',
       },
       {
         heading: 'Production guardrails & safety',
@@ -209,7 +212,7 @@ export const AI_IN_PRACTICE: AiPracticeCard[] = [
     title: 'Engineering Velocity',
     tag: 'PRODUCT & TECH',
     summary:
-      'Equip a small engineering team to ship like a much larger one — using modern AI-assisted coding workflows, automated QA, and bespoke internal tools.',
+      'Equip a small engineering team to ship like a much larger one, using modern AI-assisted coding workflows, automated QA, and bespoke internal tools.',
     examples: [
       'Repo-aware AI coding standards, review checks, and test generation',
       'Automated Playwright visual & regression checks on every release',
@@ -233,17 +236,41 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     url: 'https://yieldseeker.xyz',
   },
   {
-    id: 'sensay',
-    name: 'Sensay ($SNSY)',
-    category: 'Software & Web3',
-    role: 'Lead Delivery via TokenPage',
-    metric: '$3M+ raised · 3 chains',
+    id: 'tokenpage',
+    name: 'TokenPage',
+    category: 'Ventures',
+    role: 'Co-founder',
+    metric: '20+ shipped products · Studio behind YieldSeeker',
     summary:
-      'Partnered from pre-conception through launch to design, build, and deploy Sensay’s ecosystem token and extend it cross-chain across Ethereum, Base, and Arbitrum via LayerZero — with zero margin for error on launch day.',
-    tags: ['Cross-Chain', 'LayerZero', 'Token Launch', 'Smart Contracts'],
-    image: 'projects/sensay.jpg',
-    imageAlt: 'Sensay cross-chain token launch',
+      'Senior product and engineering studio building AI and crypto software for founders, brands, and institutions. Partnered with teams including Sensay, Zen Academy, Cameo, Frontdoor, and SwapShop from spec through launch day.',
+    tags: ['Product Studio', 'AI & Web3', 'Smart Contracts', 'Full-Stack'],
+    image: 'projects/tokenpage.png',
+    imageAlt: 'TokenPage product and engineering studio',
     url: 'https://tokenpage-web.vercel.app/',
+  },
+  {
+    id: 'teya',
+    name: 'Teya',
+    category: 'Ventures',
+    role: 'Employee #8 · Engineering Leader',
+    metric: 'Multi-billion dollar valuation · $1B+ raised',
+    summary:
+      'Joined at the ground floor of the European payments and point-of-sale fintech (formerly SaltPay) and built the company’s first engineering team across core product delivery and technical hiring during rapid international growth.',
+    tags: ['Fintech', 'Payments & POS', '0 → 1 Team', 'Scale'],
+    image: 'projects/teya.png',
+    imageAlt: 'Teya logo and point-of-sale card terminal',
+  },
+  {
+    id: 'psvr-worlds',
+    name: 'Sony PlayStation · VR Worlds',
+    category: 'Software & Web3',
+    role: 'Software Engineer · Sony London Studio',
+    metric: 'PS VR launch title · 4 shipped games',
+    summary:
+      'Engineered PlayStation VR Worlds from early concept through global launch, contributing across The Deep, Street Luge, The London Heist, and Scavengers Odyssey, following earlier work on Wonderbook: Book of Spells.',
+    tags: ['C++', 'PlayStation VR', 'Real-Time Systems', 'Sony'],
+    image: 'projects/psvr.png',
+    imageAlt: 'Sony PlayStation VR Worlds official game artwork',
   },
   {
     id: 'everything-timeline',
@@ -253,51 +280,35 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     metric: '50+ country packs · 114+ daily builds',
     summary:
       'Interactive visual history explorer spanning the Big Bang to the age of AI. Built with Vite, a custom high-performance HTML5 canvas timeline, an interactive 3D historical globe, and an AI-assisted daily build loop.',
-    tags: ['Vite', 'Canvas', '3D Globe', 'AI-Assisted Dev'],
-    image: 'projects/everything-timeline.png',
-    imageAlt: 'The Everything Timeline interactive history explorer',
+    tags: ['Vite', '3D Globe', 'Canvas', 'AI-Assisted Dev'],
+    image: 'projects/everything-timeline-globe.png',
+    imageAlt: 'The Everything Timeline 3D historical globe view',
     url: 'https://theeverythingtimeline.com',
   },
   {
-    id: 'teya',
-    name: 'Teya',
-    category: 'Ventures',
-    role: 'Employee #8 · Engineering Leader',
-    metric: 'Scaled 5 → 500+ · $1B+ raised',
-    summary:
-      'Joined at the ground floor of the European payments fintech (formerly SaltPay) and built the company’s first engineering team across core product delivery and technical hiring during rapid international growth.',
-    tags: ['Fintech', 'Payments', '0 → 1 Team', 'Scale'],
-    image: 'projects/teya.png',
-    imageAlt: 'Teya — Employee #8, built the first engineering team',
-  },
-  {
-    id: 'psvr-worlds',
-    name: 'PlayStation VR Worlds',
+    id: 'sensay',
+    name: 'Sensay ($SNSY)',
     category: 'Software & Web3',
-    role: 'Software Engineer · Sony London Studio',
-    metric: 'PS VR launch title · 4 shipped games',
+    role: 'Lead Delivery via TokenPage',
+    metric: '$3M+ raised · 3 chains',
     summary:
-      'Engineered PlayStation VR Worlds from early concept through global launch — contributing across The Deep, Street Luge, The London Heist, and Scavengers Odyssey, following earlier work on Wonderbook: Book of Spells.',
-    tags: ['C++', 'PlayStation VR', 'Real-Time Systems', 'Sony'],
-    image: 'projects/psvr.png',
-    imageAlt: 'PlayStation VR Worlds — Sony London Studio',
-  },
-  {
-    id: 'zen-swap',
-    name: 'Zen Swap & 30 Days of NFT Tech',
-    category: 'Software & Web3',
-    role: 'Lead Builder & Technical Educator',
-    metric: 'Shipped in weeks · Zen Academy',
-    summary:
-      'Designed and built a bespoke onchain token swap platform for Zeneca’s Zen Academy in a matter of weeks, alongside co-creating the 30 Days of NFT Tech curriculum for builders and operators.',
-    tags: ['Web3 App', 'Smart Contracts', 'Education', 'Zen Academy'],
-    image: 'projects/zenswap.jpg',
-    imageAlt: 'Zen Swap platform built for Zen Academy',
+      'Partnered from pre-conception through launch to design, build, and deploy Sensay’s ecosystem token and extend it cross-chain across Ethereum, Base, and Arbitrum via LayerZero, with zero margin for error on launch day.',
+    tags: ['Cross-Chain', 'LayerZero', 'Token Launch', 'Smart Contracts'],
+    image: 'projects/sensay.jpg',
+    imageAlt: 'Sensay cross-chain token launch',
     url: 'https://tokenpage-web.vercel.app/',
   },
 ];
 
 export const LEDGER_PROJECTS: SecondaryProject[] = [
+  {
+    name: 'Zen Swap & 30 Days of NFT Tech',
+    category: 'Software & Web3',
+    outcome: 'Shipped in weeks · Zen Academy',
+    description: 'Bespoke onchain swap platform and technical education programme with Zeneca.',
+    image: 'projects/zenswap.jpg',
+    url: 'https://tokenpage-web.vercel.app/',
+  },
   {
     name: 'SwapShop',
     category: 'Software & Web3',
@@ -432,7 +443,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     num: '03',
     title: 'Build & Ship',
     detail:
-      'Short iterations with real working software in front of you every week — no black-box months or endless slide decks.',
+      'Short iterations with real working software in front of you every week, instead of black-box months or endless slide decks.',
   },
   {
     num: '04',
@@ -445,27 +456,35 @@ export const PROCESS_STEPS: ProcessStep[] = [
 export const ENGAGEMENT_FORMATS: EngagementFormat[] = [
   {
     num: '01',
+    tag: 'Project build',
     title: 'Hands-on Build Sprint',
-    fit: 'Focused project delivery',
+    headline: 'A defined product or internal AI system, from idea to live.',
+    fit: 'Focused delivery',
     description:
-      'A defined engagement to take a new MVP, critical software milestone, or live internal AI workflow from idea to production — built cleanly and handed over ready to run.',
+      'We scope it tightly, build it properly, and get it running in production with clean handover so your team owns it from day one.',
     highlights: [
       '0 → 1 product builds, MVPs, or high-stakes launches',
-      'End-to-end internal AI agents & automated workflows',
-      'Clear scope, weekly demos, and full team handover',
+      'End-to-end internal AI agents and automated team workflows',
+      'Weekly working builds, clear milestones, and launch support',
+      'Full documentation and handover to your team',
     ],
+    ctaLabel: 'Discuss a build sprint',
   },
   {
     num: '02',
+    tag: 'Ongoing partner',
     title: 'Fractional CTO & Ongoing Partner',
-    fit: 'Typically 1–2 days per week',
+    headline: 'Embedded technical and AI leadership alongside your team.',
+    fit: 'Typically 1–2 days / week',
     description:
-      'Embedded technical and AI leadership alongside founders and leadership teams — covering architecture, hiring bar, hands-on shipping, and rolling out internal AI across the business.',
+      'I join your leadership rhythm to own architecture, unblock engineers, and steadily roll out internal AI workflows across the business.',
     highlights: [
-      'Direct technical partner in founder & product decisions',
-      'Hands-on code review, architecture, and unblocking engineers',
-      'Ongoing rollout and tuning of internal AI systems as you grow',
+      'Direct technical partner in founder, product, and hiring decisions',
+      'Hands-on architecture, code review, and unblocking delivery',
+      'Continuous rollout and tuning of internal AI systems as you grow',
+      'Flexible cadence that scales with your roadmap',
     ],
+    ctaLabel: 'Explore an ongoing partnership',
   },
 ];
 
@@ -552,7 +571,7 @@ export const PUBLICATIONS: Publication[] = [
     subscribers: '~20,000 subscribers',
     cadence: 'Long-form essays & deep dives',
     description:
-      'Plain-English writing on Web3 products, startup building, and emerging technology — read by founders, engineers, and investors across the space.',
+      'Plain-English writing on Web3 products, startup building, and emerging technology, read by founders, engineers, and investors across the space.',
     image: 'projects/substack-web3.png',
     url: 'https://afoxinweb3.tokenpage.xyz',
   },
@@ -561,7 +580,7 @@ export const PUBLICATIONS: Publication[] = [
     subscribers: '~20,000 subscribers',
     cadence: 'Daily market & yield briefing',
     description:
-      'A concise daily rundown of DeFi markets, protocols, and stablecoin yields — powered in part by the same AI-assisted research workflows I build for teams.',
+      'A concise daily rundown of DeFi markets, protocols, and stablecoin yields, powered in part by the same AI-assisted research workflows I build for teams.',
     image: 'projects/substack-defi.png',
     url: 'https://afoxsdefidaily.substack.com',
   },
@@ -571,7 +590,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Do I work with you directly, or get handed off to junior contractors?',
     answer:
-      'You work directly with me from the first call through delivery. On larger full-stack or smart-contract builds where extra engineering bandwidth makes sense, I can also bring in my co-founder and trusted senior collaborators through TokenPage — always transparently and with me accountable for the outcome.',
+      'You work directly with me from the first call through delivery. On larger full-stack or smart-contract builds where extra engineering bandwidth makes sense, I can also bring in my co-founder and trusted senior collaborators through TokenPage, always transparently and with me accountable for the outcome.',
   },
   {
     question: 'What does “internal AI transformation” look like in practice?',
@@ -586,12 +605,12 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Can you work alongside our existing engineering or ops team?',
     answer:
-      'Yes — most engagements are collaborative. I am comfortable embedding with an in-house team as a Fractional CTO, partnering with a non-technical founder to build a v1, or working with department leads to roll out internal AI workflows without disrupting day-to-day operations.',
+      'Yes, most engagements are collaborative. I am comfortable embedding with an in-house team as a Fractional CTO, partnering with a non-technical founder to build a v1, or working with department leads to roll out internal AI workflows without disrupting day-to-day operations.',
   },
   {
     question: 'How are engagements scoped and priced?',
     answer:
-      'Every engagement is scoped after an initial discovery call — either as a focused Hands-on Build Sprint or a Fractional CTO & Ongoing Partner arrangement (typically 1–2 days per week). We agree clear deliverables and timelines upfront before writing a line of code.',
+      'Every engagement is scoped after an initial discovery call, either as a focused Hands-on Build Sprint or a Fractional CTO & Ongoing Partner arrangement (typically 1–2 days per week). We agree clear deliverables and timelines upfront before writing a line of code.',
   },
   {
     question: 'How quickly can we get started?',

@@ -71,7 +71,7 @@ export function App() {
       <Nav />
 
       <main id="main-content">
-        {/* 1. HERO — Light Architectural Grid */}
+        {/* 1. HERO - Light Architectural Grid */}
         <section className="hero">
           <div className="wrap">
             <div className="hero-grid">
@@ -81,11 +81,10 @@ export function App() {
                   Fractional CTO and practical internal AI transformation.
                 </h1>
                 <p className="hero-sub">
-                  I’m Arthur Fox — software engineer and multi-time startup CEO behind YieldSeeker,
+                  I’m Arthur Fox, a software engineer and multi-time startup CEO behind YieldSeeker,
                   TokenPage, and Teya’s first engineering team. Having run product, sales, and
-                  marketing in my own businesses, I work directly with founders and leadership teams
-                  to ship hard software and build internal AI workflows around real commercial
-                  bottlenecks — not tech for tech’s sake.
+                  marketing in my own businesses, I help founders ship hard software and build
+                  internal AI workflows around real commercial bottlenecks.
                 </p>
 
                 <div className="hero-actions">
@@ -113,7 +112,7 @@ export function App() {
                   <div className="portrait-img-wrap">
                     <img
                       src={asset('arthur-headshot.png')}
-                      alt="Arthur Fox — Fractional CTO & Internal AI Transformation"
+                      alt="Arthur Fox, Fractional CTO and Internal AI Transformation"
                       className="portrait-img"
                       width={800}
                       height={800}
@@ -156,7 +155,7 @@ export function App() {
           </div>
         </section>
 
-        {/* 3. TWO CORE PRACTICES + WHAT INTERNAL AI LOOKS LIKE IN PRACTICE (Deep Dark Band) */}
+        {/* 3. TWO CORE PRACTICES (Deep Dark Band - Stands Cleanly on Its Own) */}
         <section id="services" className="band band-dark">
           <div className="wrap">
             <div className="section-head reveal">
@@ -191,12 +190,13 @@ export function App() {
                 </article>
               ))}
             </div>
-
-            <AiInPractice />
           </div>
         </section>
 
-        {/* 4. SELECTED WORK & PROOF (Light Band — All Visual!) */}
+        {/* 4. STANDALONE SECTION: WHAT INTERNAL AI LOOKS LIKE IN PRACTICE */}
+        <AiInPractice />
+
+        {/* 5. SELECTED WORK & PROOF (Light Band - Ventures & Marquee Proof First!) */}
         <section id="work" className="band band-light">
           <div className="wrap">
             <div className="section-head reveal">
@@ -207,7 +207,7 @@ export function App() {
                 </h2>
               </div>
               <p className="section-lead">
-                Over a decade of live launches — from PlayStation launch titles and Teya’s early
+                Over a decade of live launches, from PlayStation launch titles and Teya’s early
                 fintech scaling to autonomous financial agents moving $470M+ onchain.
               </p>
             </div>
@@ -241,7 +241,7 @@ export function App() {
               </span>
             </div>
 
-            {/* Flagship Case Studies with Real Visual Banners */}
+            {/* Flagship Case Studies */}
             <div className="work-grid reveal">
               {filteredFlagship.map((project) => (
                 <article key={project.id} className="work-card">
@@ -288,7 +288,7 @@ export function App() {
               ))}
             </div>
 
-            {/* Secondary Shipped Work Visual Grid */}
+            {/* Secondary Shipped Work Visual Grid with Lively Hover Motion */}
             <div className="ledger-block reveal">
               <div className="ledger-head">
                 <div>
@@ -311,6 +311,7 @@ export function App() {
                           className="sec-thumb"
                           loading="lazy"
                         />
+                        <span className="sec-sheen" aria-hidden="true" />
                       </div>
                       <div className="sec-info">
                         <div className="sec-top">
@@ -346,8 +347,8 @@ export function App() {
           </div>
         </section>
 
-        {/* 5. HOW I WORK & TWO ENGAGEMENT FORMATS (Quiet Light Band) */}
-        <section className="band band-light-alt">
+        {/* 6. HOW I WORK + STANDOUT ENGAGEMENT FORMATS (TokenPage-inspired Focal Conversion Block) */}
+        <section id="engagement" className="band band-light-alt">
           <div className="wrap">
             <div className="section-head reveal">
               <div>
@@ -370,26 +371,50 @@ export function App() {
               ))}
             </div>
 
-            <div className="formats-block reveal">
-              <div className="formats-top">
-                <span className="eyebrow">Engagement formats</span>
-                <span className="mono formats-note">Scoped on a discovery call</span>
+            {/* Standout Dark Contrast Engagement Formats Block */}
+            <div className="engagement-showcase brk brk-dark reveal">
+              <div className="engagement-head">
+                <div>
+                  <span className="eyebrow eyebrow-dark">Engagement</span>
+                  <h3 className="engagement-title">Two ways to work together.</h3>
+                </div>
+                <p className="engagement-sub">
+                  Every engagement is scoped directly with you on a first call.
+                </p>
               </div>
 
               <div className="formats-grid">
                 {ENGAGEMENT_FORMATS.map((fmt) => (
-                  <article key={fmt.num} className="format-cell brk">
-                    <div className="format-head">
-                      <span className="mono format-num">{fmt.num} / FORMAT</span>
-                      <span className="mono format-fit">{fmt.fit}</span>
+                  <article key={fmt.num} className="format-cell">
+                    <div>
+                      <div className="format-head">
+                        <span className="format-tag">{fmt.tag}</span>
+                        <span className="mono format-fit">{fmt.fit}</span>
+                      </div>
+                      <h4 className="format-title">{fmt.title}</h4>
+                      <div className="format-headline">{fmt.headline}</div>
+                      <p className="format-desc">{fmt.description}</p>
+                      <ul className="format-list">
+                        {fmt.highlights.map((h) => (
+                          <li key={h}>
+                            <span className="format-check" aria-hidden="true">✓</span>
+                            <span>{h}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <h3 className="format-title">{fmt.title}</h3>
-                    <p className="format-desc">{fmt.description}</p>
-                    <ul className="format-list">
-                      {fmt.highlights.map((h) => (
-                        <li key={h}>{h}</li>
-                      ))}
-                    </ul>
+
+                    <div className="format-cta-wrap">
+                      <a
+                        href={CALENDLY_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-mint"
+                      >
+                        <span>{fmt.ctaLabel}</span>
+                        <span className="btn-arrow" aria-hidden="true">→</span>
+                      </a>
+                    </div>
                   </article>
                 ))}
               </div>
@@ -397,7 +422,7 @@ export function App() {
           </div>
         </section>
 
-        {/* 6. TESTIMONIALS (Deep Dark Band — With Client Avatars!) */}
+        {/* 7. TESTIMONIALS (Deep Dark Band - With Client Avatars) */}
         <section id="testimonials" className="band band-dark">
           <div className="wrap">
             <div className="section-head reveal">
@@ -406,7 +431,7 @@ export function App() {
                 <h2 className="section-title">From founders and teams I’ve built with.</h2>
               </div>
               <p className="section-lead">
-                Feedback from clients and partners across YieldSeeker and TokenPage — from
+                Feedback from clients and partners across YieldSeeker and TokenPage, from
                 multi-million token launches to weekend MVPs and smart-contract audit reviews.
               </p>
             </div>
@@ -485,7 +510,7 @@ export function App() {
           </div>
         </section>
 
-        {/* 7. WRITING & REACH — Dedicated Substack Spotlight (Light Band) */}
+        {/* 8. WRITING & REACH - Dedicated Substack Spotlight (Light Band) */}
         <section id="writing" className="band band-light">
           <div className="wrap">
             <div className="section-head reveal">
@@ -532,7 +557,7 @@ export function App() {
           </div>
         </section>
 
-        {/* 8. EDITORIAL FOUNDER NARRATIVE / ABOUT (Quiet Light Band) */}
+        {/* 9. EDITORIAL FOUNDER NARRATIVE / ABOUT (Quiet Light Band - No Self-Quote, Zero Em-Dashes) */}
         <section id="about" className="band band-light-alt">
           <div className="wrap">
             <div className="about-grid reveal">
@@ -542,15 +567,15 @@ export function App() {
                   An engineer’s depth, with a founder’s view of the whole business.
                 </h2>
 
-                <blockquote className="about-quote brk">
+                <div className="about-callout brk">
+                  <div className="mono about-callout-label">How I approach work</div>
                   <p>
-                    “Most technical consultants either understand the code or understand the
-                    commercial pressure — rarely both. Having built engineering teams from scratch
-                    and run product, sales, and marketing as a CEO myself, I care about shipping
-                    what actually moves the business.”
+                    Most technical consultants understand the code or understand the commercial
+                    pressure, rarely both. Having built engineering teams from scratch and run
+                    product, sales, and marketing as a CEO myself, I focus on shipping what actually
+                    moves the business forward.
                   </p>
-                  <footer className="mono about-quote-sig">— Arthur Fox</footer>
-                </blockquote>
+                </div>
 
                 <div className="about-cv-link">
                   <a
@@ -567,31 +592,32 @@ export function App() {
 
               <div className="about-story">
                 <p>
-                  I studied Computing at <strong>Imperial College London</strong> (MEng, First Class
-                  Honours) and started my career at <strong>Sony PlayStation’s London Studio</strong>,
-                  where I worked on <em>Wonderbook: Book of Spells</em> and spent three years
-                  helping take <em>PlayStation VR Worlds</em> from early prototypes to a global
-                  launch title. Real-time console engineering taught me to care deeply about
-                  reliability, performance, and finishing what you start.
+                  I studied Computing at <strong>Imperial College London</strong> (Masters in
+                  Computer Science, First Class Honours) and started my career at{' '}
+                  <strong>Sony PlayStation’s London Studio</strong>. I worked on{' '}
+                  <em>Wonderbook: Book of Spells</em> and then spent three years helping take{' '}
+                  <em>PlayStation VR Worlds</em> from early prototypes to a global launch title.
+                  Working on real-time console games taught me to care deeply about reliability,
+                  performance, and finishing what you start.
                 </p>
                 <p>
-                  From there I moved into startups — co-founding the 360° VR platform VReel,
-                  launching coinnodes.io in the 2018 crypto cycle, and joining <strong>Teya</strong>{' '}
-                  as Employee #8 to build its first engineering team as the payments fintech scaled
-                  from 5 to 500+ people.
+                  From Sony I moved into startups. I co-founded the 360° VR video platform VReel,
+                  built coinnodes.io during the 2018 crypto cycle, and joined <strong>Teya</strong>{' '}
+                  as Employee #8 to build its first engineering team as the payments company grew into
+                  a multi-billion dollar business.
                 </p>
                 <p>
-                  In 2021 I co-founded <strong>TokenPage</strong>, shipping high-stakes web apps,
-                  smart contracts, and MVPs for founders and brands including Sensay, Zen Academy,
-                  Cameo, Frontdoor, and SwapShop. Today I also co-founded and run{' '}
-                  <strong>YieldSeeker</strong> as CEO, where our autonomous AI agents have processed
-                  over $470M in onchain volume across 280,000+ transactions.
+                  In 2021 I co-founded <strong>TokenPage</strong>, building web apps, smart
+                  contracts, and MVPs for teams including Sensay, Zen Academy, Cameo, Frontdoor, and
+                  SwapShop. Today I also run <strong>YieldSeeker</strong> as co-founder and CEO,
+                  where our autonomous AI agents have processed over $470M in onchain volume across
+                  280,000+ transactions.
                 </p>
                 <p>
-                  Running my own companies means I have spent years doing the commercial side too —
-                  talking to customers, running sales and marketing, and feeling the friction of
-                  manual ops first-hand. That is what shapes how I work as a Fractional CTO and AI
-                  partner: practical systems, straight talk, and software built to last.
+                  Running my own companies has meant spending just as much time on the commercial
+                  side: talking to customers, running sales and marketing, and dealing with messy
+                  day-to-day operations. That mix is what I bring into every Fractional CTO and AI
+                  engagement: straight talk, practical systems, and software built to hold up.
                 </p>
               </div>
             </div>
@@ -616,7 +642,7 @@ export function App() {
           </div>
         </section>
 
-        {/* 9. FAQ — Clean 2-Column Editorial Layout on Desktop (Light Band) */}
+        {/* 10. FAQ - Clean 2-Column Editorial Layout on Desktop (Light Band) */}
         <section id="faq" className="band band-light">
           <div className="wrap">
             <div className="faq-layout reveal">
@@ -674,14 +700,14 @@ export function App() {
         </section>
       </main>
 
-      {/* 10. CLOSING CTA & FOOTER (Deep Dark Band) */}
+      {/* 11. CLOSING CTA & FOOTER (Deep Dark Band) */}
       <footer className="band band-dark footer-band">
         <div className="wrap">
           <div className="closing-grid reveal">
             <div>
               <span className="eyebrow eyebrow-dark">Start a conversation</span>
               <h2 className="closing-title">
-                Building something important — or ready to put AI to work inside your team?
+                Building something important, or ready to put AI to work inside your team?
               </h2>
               <p className="closing-lead">
                 Book a 30-minute discovery call directly with me. We’ll talk through what you’re
@@ -709,6 +735,7 @@ export function App() {
                 <div className="mono footer-col-title">Navigation</div>
                 <ul className="footer-col-list">
                   <li><a href="#services">Services</a></li>
+                  <li><a href="#ai-in-practice">AI in Practice</a></li>
                   <li><a href="#work">Selected Work</a></li>
                   <li><a href="#testimonials">Testimonials</a></li>
                   <li><a href="#writing">Writing</a></li>

@@ -381,7 +381,7 @@ button {
   width: 100%;
 }
 
-/* 1. Hero — Light Architectural Grid */
+/* 1. Hero - Light Architectural Grid */
 .hero {
   position: relative;
   padding: 52px 0 52px;
@@ -412,9 +412,9 @@ button {
 
 .hero-sub {
   margin: 0 0 28px;
-  max-width: 60ch;
+  max-width: 56ch;
   font-size: 17px;
-  line-height: 1.62;
+  line-height: 1.6;
   color: var(--muted-light);
 }
 
@@ -500,7 +500,7 @@ button {
 }
 
 .proof-value {
-  font-size: 25px;
+  font-size: 24px;
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.15;
@@ -508,7 +508,7 @@ button {
 }
 
 .proof-label {
-  margin-top: 4px;
+  margin-top: 5px;
   font-size: 13.5px;
   font-weight: 600;
   color: var(--accent-light-deep);
@@ -705,53 +705,26 @@ button {
   color: var(--muted-dark);
 }
 
-/* Concrete "What Internal AI Looks Like in Practice" Module */
-.ai-practice-panel {
-  margin-top: 32px;
-  padding: 32px;
-  background-color: #041706;
-  border: 1px solid var(--border-dark);
-}
-
-.ai-practice-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.ai-practice-title {
-  margin: 10px 0 0;
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--text-dark);
-}
-
-.ai-practice-badge {
-  padding: 6px 10px;
-  border: 1px solid rgba(64, 237, 130, 0.32);
-  color: var(--accent-dark);
-  background: rgba(64, 237, 130, 0.06);
-}
-
+/* 4. Standalone "What Internal AI Looks Like in Practice" Band */
 .ai-practice-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--border-dark);
-  border-left: 1px solid var(--border-dark);
+  gap: 24px;
 }
 
 .ai-practice-card {
-  padding: 26px;
-  background: var(--bg-dark-alt);
-  border-right: 1px solid var(--border-dark);
-  border-bottom: 1px solid var(--border-dark);
+  padding: 30px;
+  background: var(--bg-light);
+  border: 1px solid var(--border-light);
   display: flex;
   flex-direction: column;
   gap: 12px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+
+.ai-practice-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-light-strong);
 }
 
 .ai-practice-card-top {
@@ -762,57 +735,58 @@ button {
 }
 
 .ai-practice-num {
-  color: var(--accent-dark);
+  color: var(--accent-light-deep);
+  font-weight: 500;
 }
 
 .ai-practice-tag {
-  color: var(--muted-dark-soft);
+  color: var(--muted-light);
   font-size: 10.5px;
 }
 
 .ai-practice-card-title {
-  margin: 2px 0 0;
-  font-size: 19px;
+  margin: 4px 0 0;
+  font-size: 21px;
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: var(--text-dark);
+  color: var(--text-light);
 }
 
 .ai-practice-card-summary {
   margin: 0;
   font-size: 14.5px;
-  line-height: 1.58;
-  color: var(--muted-dark);
+  line-height: 1.6;
+  color: var(--muted-light);
 }
 
 .ai-practice-list {
   list-style: none;
   margin: 8px 0 0;
-  padding: 14px 0 0;
-  border-top: 1px solid var(--border-dark);
+  padding: 16px 0 0;
+  border-top: 1px solid var(--border-light);
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 10px;
 }
 
 .ai-practice-list li {
   position: relative;
-  padding-left: 14px;
+  padding-left: 16px;
   font-size: 13.5px;
   line-height: 1.5;
-  color: rgba(245, 248, 245, 0.88);
+  color: var(--text-light);
 }
 
 .ai-practice-list li::before {
   content: '→';
   position: absolute;
   left: 0;
-  color: var(--accent-dark);
+  color: var(--accent-light-deep);
   font-family: var(--font-mono);
   font-size: 11px;
 }
 
-/* 4. Selected Work & Visual Cards */
+/* 5. Selected Work & Lively Visual Cards */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -873,11 +847,30 @@ button {
 }
 
 .work-card {
+  position: relative;
   border-right: 1px solid var(--border-light);
   border-bottom: 1px solid var(--border-light);
   display: flex;
   flex-direction: column;
-  transition: background-color 0.25s ease;
+  transition: background-color 0.28s ease;
+}
+
+.work-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent-light);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 3;
+}
+
+.work-card:hover::after {
+  transform: scaleX(1);
 }
 
 .work-card:hover {
@@ -899,11 +892,11 @@ button {
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
 }
 
 .work-card:hover .work-visual {
-  transform: scale(1.025);
+  transform: scale(1.04);
 }
 
 .work-body {
@@ -983,9 +976,9 @@ button {
   background: var(--bg-light);
 }
 
-/* Secondary Shipped Work — Visual Grid */
+/* Secondary Shipped Work - Lively Visual Grid */
 .ledger-block {
-  margin-top: 56px;
+  margin-top: 60px;
 }
 
 .ledger-head {
@@ -993,7 +986,7 @@ button {
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .ledger-title {
@@ -1010,25 +1003,28 @@ button {
 .secondary-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--border-light);
-  border-left: 1px solid var(--border-light);
-  background: var(--bg-light);
+  gap: 18px;
 }
 
 .sec-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  border-right: 1px solid var(--border-light);
-  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-light);
+  border: 1px solid var(--border-light);
   text-decoration: none;
-  transition: background-color 0.22s ease;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s ease;
 }
 
 .sec-card:hover {
-  background: var(--bg-light-alt);
+  transform: translateY(-4px);
+  border-color: var(--accent-light);
+  box-shadow: 0 12px 28px rgba(0, 19, 1, 0.08);
 }
 
 .sec-thumb-wrap {
+  position: relative;
   width: 100%;
   aspect-ratio: 3 / 2;
   overflow: hidden;
@@ -1042,11 +1038,24 @@ button {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transition: transform 0.35s ease;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .sec-card:hover .sec-thumb {
-  transform: scale(1.03);
+  transform: scale(1.065);
+}
+
+.sec-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 25%, rgba(64, 237, 130, 0.14) 50%, transparent 75%);
+  transform: translateX(-110%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.sec-card:hover .sec-sheen {
+  transform: translateX(110%);
 }
 
 .sec-info {
@@ -1092,7 +1101,7 @@ button {
   letter-spacing: 0.03em;
 }
 
-/* 5. How I Work + Two Engagement Formats */
+/* 6. How I Work + Standout TokenPage-Inspired Engagement Showcase */
 .process-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1125,36 +1134,73 @@ button {
   color: var(--muted-light);
 }
 
-.formats-block {
-  margin-top: 48px;
+.engagement-showcase {
+  margin-top: 56px;
+  padding: 44px;
+  background-color: var(--bg-dark);
+  background-image:
+    radial-gradient(ellipse 65% 50% at 50% 0%, rgba(64, 237, 130, 0.11), transparent 70%);
+  border: 1px solid var(--border-dark);
+  color: var(--text-dark);
 }
 
-.formats-top {
+.engagement-head {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 18px;
+  gap: 20px;
+  margin-bottom: 32px;
 }
 
-.formats-note {
-  color: var(--muted-light);
+.engagement-title {
+  margin: 12px 0 0;
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--text-dark);
+}
+
+.engagement-sub {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--muted-dark);
+  max-width: 38ch;
 }
 
 .formats-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  border-top: 1px solid var(--border-dark);
+  border-left: 1px solid var(--border-dark);
 }
 
 .format-cell {
-  padding: 32px;
-  background: var(--bg-light);
-  border: 1px solid var(--border-light);
+  position: relative;
+  padding: 36px 38px 40px;
+  background: var(--bg-dark-alt);
+  border-right: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  justify-content: space-between;
+  gap: 28px;
+  transition: background-color 0.25s ease;
+}
+
+.format-cell::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-dark), rgba(64, 237, 130, 0.25));
+}
+
+.format-cell:hover {
+  background: #08240b;
 }
 
 .format-head {
@@ -1164,57 +1210,69 @@ button {
   gap: 12px;
 }
 
-.format-num {
-  color: var(--accent-light-deep);
+.format-tag {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-dark);
+  letter-spacing: 0.01em;
 }
 
 .format-fit {
-  color: var(--muted-light);
+  color: var(--muted-dark-soft);
 }
 
 .format-title {
-  margin: 2px 0 0;
-  font-size: 24px;
+  margin: 12px 0 0;
+  font-size: 25px;
   font-weight: 600;
   letter-spacing: -0.025em;
-  color: var(--text-light);
+  color: var(--text-dark);
+}
+
+.format-headline {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(245, 248, 245, 0.92);
 }
 
 .format-desc {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--muted-light);
+  margin: 10px 0 0;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--muted-dark);
 }
 
 .format-list {
   list-style: none;
-  margin: 6px 0 0;
-  padding: 16px 0 0;
-  border-top: 1px solid var(--border-light);
+  margin: 22px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--border-dark);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 11px;
 }
 
 .format-list li {
-  position: relative;
-  padding-left: 16px;
-  font-size: 14px;
-  color: var(--text-light);
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: rgba(245, 248, 245, 0.9);
 }
 
-.format-list li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 8px;
-  width: 5px;
-  height: 5px;
-  background: var(--accent-light);
+.format-check {
+  color: var(--accent-dark);
+  font-weight: 700;
+  flex-shrink: 0;
 }
 
-/* 6. Testimonials (Dark Band + Avatars) */
+.format-cta-wrap {
+  padding-top: 4px;
+}
+
+/* 7. Testimonials (Dark Band + Avatars) */
 .testimonials-featured {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1312,7 +1370,7 @@ a.quote-author:hover {
   font-size: 10.5px;
 }
 
-/* 7. Writing & Reach Spotlight */
+/* 8. Writing & Reach Spotlight */
 .writing-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1325,12 +1383,13 @@ a.quote-author:hover {
   text-decoration: none;
   background: var(--bg-light);
   border: 1px solid var(--border-light);
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.28s ease;
 }
 
 .writing-card:hover {
   background: #f7faf7;
   border-color: var(--border-light-strong);
+  transform: translateY(-3px);
 }
 
 .writing-visual-wrap {
@@ -1347,11 +1406,11 @@ a.quote-author:hover {
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  transition: transform 0.4s ease;
+  transition: transform 0.45s ease;
 }
 
 .writing-card:hover .writing-visual {
-  transform: scale(1.02);
+  transform: scale(1.025);
 }
 
 .writing-body {
@@ -1397,7 +1456,7 @@ a.quote-author:hover {
   color: var(--muted-light);
 }
 
-/* 8. Editorial Founder Narrative / About */
+/* 9. Editorial Founder Narrative / About (Unquoted Perspective Card) */
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
@@ -1405,25 +1464,25 @@ a.quote-author:hover {
   align-items: start;
 }
 
-.about-quote {
+.about-callout {
   margin: 28px 0 0;
   padding: 26px 28px;
   background: var(--bg-light);
   border: 1px solid var(--border-light);
 }
 
-.about-quote p {
+.about-callout-label {
+  color: var(--accent-light-deep);
+  margin-bottom: 10px;
+}
+
+.about-callout p {
   margin: 0;
-  font-size: 16.5px;
-  line-height: 1.58;
+  font-size: 16px;
+  line-height: 1.6;
   font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--text-light);
-}
-
-.about-quote-sig {
-  margin-top: 14px;
-  color: var(--accent-light-deep);
 }
 
 .about-cv-link {
@@ -1489,7 +1548,7 @@ a.quote-author:hover {
   margin-top: 2px;
 }
 
-/* 9. FAQ — 2-Column Editorial Desktop Layout */
+/* 10. FAQ - 2-Column Editorial Desktop Layout */
 .faq-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
@@ -1585,7 +1644,7 @@ a.quote-author:hover {
   color: var(--muted-light);
 }
 
-/* 10. Closing CTA & Footer */
+/* 11. Closing CTA & Footer */
 .footer-band {
   padding-bottom: 36px;
 }
@@ -1697,8 +1756,13 @@ a.quote-author:hover {
   .btn::before,
   .btn-arrow,
   .work-visual,
+  .work-card::after,
+  .sec-card,
   .sec-thumb,
-  .writing-visual {
+  .sec-sheen,
+  .writing-card,
+  .writing-visual,
+  .ai-practice-card {
     transition: none;
   }
 }
@@ -1737,10 +1801,7 @@ a.quote-author:hover {
   }
 
   .ai-practice-grid,
-  .testimonials-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
+  .testimonials-grid,
   .secondary-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1772,7 +1833,8 @@ a.quote-author:hover {
   .quote-card,
   .quote-card-featured,
   .format-cell,
-  .ai-practice-panel {
+  .engagement-showcase,
+  .ai-practice-card {
     padding: 22px;
   }
 
@@ -1793,7 +1855,8 @@ a.quote-author:hover {
     padding: 0 16px 18px 46px;
   }
 
-  .hero-actions .btn {
+  .hero-actions .btn,
+  .format-cta-wrap .btn {
     width: 100%;
   }
 }
