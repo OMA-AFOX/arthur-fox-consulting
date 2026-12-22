@@ -312,14 +312,6 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
 
 export const LEDGER_PROJECTS: SecondaryProject[] = [
   {
-    name: 'Wonderbook: Book of Spells',
-    category: 'Software & Web3',
-    outcome: 'Sony London Studio · 2012',
-    description: 'Augmented-reality storybook game for PlayStation 3, the launch title for Sony’s Wonderbook.',
-    image: 'projects/wonderbook.svg',
-    url: 'https://blog.playstation.com/archive/2012/09/06/the-making-of-wonderbook-book-of-spells',
-  },
-  {
     name: 'Zen Swap',
     category: 'Software & Web3',
     outcome: 'Shipped in weeks · Zen Academy',
@@ -438,6 +430,14 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     description: '360° virtual-reality video platform built from prototype to live product.',
     image: 'projects/vreel.png',
     url: 'https://www.meta.com/en-gb/experiences/vreel/1313032878744430/',
+  },
+  {
+    name: 'Wonderbook: Book of Spells',
+    category: 'Software & Web3',
+    outcome: 'Sony London Studio · 2012',
+    description: 'Augmented-reality storybook game for PlayStation 3, the launch title for Sony’s Wonderbook.',
+    image: 'projects/wonderbook.jpg',
+    url: 'https://blog.playstation.com/archive/2012/09/06/the-making-of-wonderbook-book-of-spells',
   },
 ];
 
