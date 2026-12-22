@@ -378,6 +378,7 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     outcome: 'Origin of TokenPage (2021)',
     description: 'Viral onchain pixel-grid experiment that grew into the TokenPage studio.',
     image: 'projects/mdtp.png',
+    url: 'https://milliondollartokenpage.com',
   },
   {
     name: 'PFP Kit',
@@ -387,12 +388,12 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     image: 'projects/pfpkit.png',
   },
   {
-    name: 'YieldSeeker Butler',
-    category: 'AI & Agents',
-    outcome: 'Autonomous agent skill',
-    description: 'Open-source agent skill enabling AI assistants to monitor and steer DeFi yield.',
-    image: 'projects/ys-butler.png',
-    url: 'https://yieldseeker.xyz',
+    name: 'Community Hub',
+    category: 'Software & Web3',
+    outcome: 'TokenPage in-house product',
+    description: 'Branded, customisable hubs for NFT communities, with galleries, member tools, and rankings.',
+    image: 'projects/community-hub.png',
+    url: 'https://www.tokenpage.xyz/hub',
   },
   {
     name: 'A Fox in Web3',
@@ -416,6 +417,7 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     outcome: 'Co-founder & CTO (2016–2019)',
     description: '360° virtual-reality video platform built from prototype to live product.',
     image: 'projects/vreel.png',
+    url: 'https://www.meta.com/en-gb/experiences/vreel/1313032878744430/',
   },
 ];
 
