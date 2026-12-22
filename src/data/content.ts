@@ -31,12 +31,16 @@ export interface FlagshipProject {
   id: string;
   name: string;
   category: Exclude<WorkCategory, 'All'>;
+  /** Other filters this project also belongs under */
+  alsoIn?: Exclude<WorkCategory, 'All'>[];
   role: string;
   metric: string;
   summary: string;
   tags: string[];
   image: string;
   imageAlt: string;
+  /** CSS object-position, when the default crop cuts something off */
+  imagePosition?: string;
   url?: string;
 }
 
@@ -226,6 +230,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     id: 'yieldseeker',
     name: 'YieldSeeker',
     category: 'AI & Agents',
+    alsoIn: ['Ventures'],
     role: 'Co-founder & CEO',
     metric: '$470M+ agent-led volume · 280k+ txs',
     summary:
@@ -239,6 +244,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     id: 'tokenpage',
     name: 'TokenPage',
     category: 'Ventures',
+    alsoIn: ['AI & Agents', 'Software & Web3'],
     role: 'Co-founder',
     metric: '20+ shipped products · Studio behind YieldSeeker',
     summary:
@@ -251,7 +257,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
     id: 'teya',
     name: 'Teya',
-    category: 'Ventures',
+    category: 'Software & Web3',
     role: 'Employee #8 · Engineering Leader',
     metric: 'Decacorn · Multi-billion dollar valuation',
     summary:
@@ -278,6 +284,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     id: 'everything-timeline',
     name: 'The Everything Timeline',
     category: 'Ventures',
+    alsoIn: ['AI & Agents'],
     role: 'Creator & Builder',
     metric: '50+ country packs · 114+ daily builds',
     summary:
@@ -298,16 +305,25 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     tags: ['Cross-Chain', 'LayerZero', 'Token Launch', 'Smart Contracts'],
     image: 'projects/sensay.jpg',
     imageAlt: 'Sensay cross-chain token launch',
+    imagePosition: 'left top',
     url: 'https://snsy.ai',
   },
 ];
 
 export const LEDGER_PROJECTS: SecondaryProject[] = [
   {
-    name: 'Zen Swap & 30 Days of NFT Tech',
+    name: 'Wonderbook: Book of Spells',
+    category: 'Software & Web3',
+    outcome: 'Sony London Studio · 2012',
+    description: 'Augmented-reality storybook game for PlayStation 3, the launch title for Sony’s Wonderbook.',
+    image: 'projects/wonderbook.svg',
+    url: 'https://blog.playstation.com/archive/2012/09/06/the-making-of-wonderbook-book-of-spells',
+  },
+  {
+    name: 'Zen Swap',
     category: 'Software & Web3',
     outcome: 'Shipped in weeks · Zen Academy',
-    description: 'Bespoke onchain swap platform and technical education programme with Zeneca.',
+    description: 'Bespoke onchain swap platform for the Zen Academy community, built with Zeneca.',
     image: 'projects/zenswap.jpg',
     url: 'https://swap.zenacademy.com/',
   },
@@ -408,20 +424,11 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     url: 'https://www.tokenpage.xyz/hub',
   },
   {
-    name: 'A Fox in Web3',
-    category: 'Ventures',
-    outcome: '~20,000 subscribers',
-    description: 'Flagship newsletter breaking down Web3 products, builder lessons, and markets.',
-    image: 'projects/substack-web3.png',
-    url: 'https://afoxinweb3.tokenpage.xyz',
-  },
-  {
-    name: "A Fox's DeFi Daily",
-    category: 'AI & Agents',
-    outcome: '~20,000 subscribers',
-    description: 'Daily DeFi market and yield briefing produced with an AI-assisted editorial pipeline.',
-    image: 'projects/substack-defi.png',
-    url: 'https://afoxsdefidaily.substack.com',
+    name: '30 Days of NFT Tech',
+    category: 'Software & Web3',
+    outcome: 'Zen Academy collaboration',
+    description: 'Technical education programme created with Zeneca for the Zen Academy community.',
+    image: 'projects/nft-tech-30.svg',
   },
   {
     name: 'VReel',

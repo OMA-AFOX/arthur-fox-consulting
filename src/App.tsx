@@ -25,6 +25,7 @@ const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 
 export function App() {
   const [activeCategory, setActiveCategory] = useState<WorkCategory>('All');
+  const [showAllWork, setShowAllWork] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useEffect(() => {
@@ -50,10 +51,12 @@ export function App() {
     return () => observer.disconnect();
   }, []);
 
-  const filteredFlagship =
-    activeCategory === 'All'
-      ? FLAGSHIP_PROJECTS
-      : FLAGSHIP_PROJECTS.filter((p) => p.category === activeCategory);
+  const flagshipIn = (cat: WorkCategory) =>
+    FLAGSHIP_PROJECTS.filter(
+      (p) => cat === 'All' || p.category === cat || p.alsoIn?.some((c) => c === cat),
+    );
+
+  const filteredFlagship = flagshipIn(activeCategory);
 
   const filteredSecondary =
     activeCategory === 'All'
@@ -79,7 +82,6 @@ export function App() {
           <div className="wrap">
             <div className="hero-grid">
               <div className="hero-copy">
-                <span className="eyebrow">Fractional CTO · Internal AI Transformation</span>
                 <h1 className="hero-title">
                   Fractional CTO & practical internal AI transformation.
                 </h1>
@@ -147,7 +149,7 @@ export function App() {
         {/* 2. PEDIGREE STRIP */}
         <section className="pedigree" aria-label="Background and organisations">
           <div className="wrap pedigree-inner">
-            <span className="mono pedigree-label">Built &amp; shipped with</span>
+            <span className="mono pedigree-label">Background &amp; recognition</span>
             <ul className="pedigree-list">
               {PEDIGREE_ITEMS.map((item) => (
                 <li key={item} className="pedigree-item">
@@ -221,7 +223,7 @@ export function App() {
                   const count =
                     cat === 'All'
                       ? FLAGSHIP_PROJECTS.length + LEDGER_PROJECTS.length
-                      : FLAGSHIP_PROJECTS.filter((p) => p.category === cat).length +
+                      : flagshipIn(cat).length +
                         LEDGER_PROJECTS.filter((p) => p.category === cat).length;
 
                   return (
@@ -240,7 +242,8 @@ export function App() {
                 })}
               </div>
               <span className="mono filter-summary">
-                Showing {filteredFlagship.length} flagship · {filteredSecondary.length} additional
+                Showing {filteredFlagship.length} flagship
+                {filteredSecondary.length > 0 && ` · ${filteredSecondary.length} additional`}
               </span>
             </div>
 
@@ -253,6 +256,7 @@ export function App() {
                       src={asset(project.image)}
                       alt={project.imageAlt}
                       className="work-visual"
+                      style={project.imagePosition ? { objectPosition: project.imagePosition } : undefined}
                       loading="lazy"
                     />
                   </div>
@@ -292,7 +296,8 @@ export function App() {
             </div>
 
             {/* Secondary Shipped Work Visual Grid with Lively Hover Motion */}
-            <div className="ledger-block reveal">
+            {filteredSecondary.length > 0 && (
+            <div className="ledger-block is-visible">
               <div className="ledger-head">
                 <div>
                   <span className="eyebrow">More shipped work</span>
@@ -303,7 +308,7 @@ export function App() {
                 </span>
               </div>
 
-              <div className="secondary-grid">
+              <div className={`secondary-grid ${showAllWork ? '' : 'is-collapsed'}`}>
                 {filteredSecondary.map((item) => {
                   const content = (
                     <>
@@ -346,7 +351,19 @@ export function App() {
                   );
                 })}
               </div>
+
+              {/* Phones only: the first six show until this is pressed */}
+              {filteredSecondary.length > 6 && !showAllWork && (
+                <button
+                  type="button"
+                  className="btn btn-secondary show-all-work"
+                  onClick={() => setShowAllWork(true)}
+                >
+                  Show all {filteredSecondary.length} projects
+                </button>
+              )}
             </div>
+            )}
           </div>
         </section>
 
