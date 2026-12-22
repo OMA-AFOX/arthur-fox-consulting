@@ -375,7 +375,7 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     category: 'Software & Web3',
     outcome: '$1M-backed MVP launch',
     description: 'Zero-to-one product build to get a newly funded startup to market quickly.',
-    image: 'projects/frontdoor.png',
+    image: 'projects/frontdoor-site.jpg',
     url: 'https://frontdoor.xyz',
   },
   {
