@@ -500,24 +500,26 @@ button {
 }
 
 .proof-value {
-  font-size: 24px;
-  font-weight: 600;
+  font-size: 26px;
+  font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1.15;
+  line-height: 1.12;
   color: var(--text-light);
 }
 
 .proof-label {
-  margin-top: 5px;
-  font-size: 13.5px;
+  margin-top: 6px;
+  font-size: 15.5px;
   font-weight: 600;
+  line-height: 1.28;
   color: var(--accent-light-deep);
 }
 
 .proof-detail {
-  margin-top: 2px;
-  font-size: 13px;
-  color: var(--muted-light);
+  margin-top: 4px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: #3D5242;
 }
 
 /* 2. Pedigree Strip */

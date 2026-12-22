@@ -92,24 +92,24 @@ export interface FaqItem {
 
 export const HERO_LEDGER: ProofStat[] = [
   {
-    value: '13+ yrs',
+    value: '15+ yrs',
     label: 'Shipping software',
     detail: 'Games, fintech, DeFi & AI',
   },
   {
     value: '$470M+',
     label: 'Agentic volume',
-    detail: '280k+ autonomous txs at YieldSeeker',
+    detail: 'YieldSeeker, my own AI agent app',
   },
   {
     value: 'Employee #8',
-    label: 'Teya · Multi-billion $ valuation',
+    label: 'Teya (decacorn)',
     detail: 'Built the first engineering team',
   },
   {
-    value: 'Masters',
-    label: 'Masters in Computer Science',
-    detail: '1st Class · Imperial College London',
+    value: 'Masters in CS',
+    label: 'Imperial College London',
+    detail: '1st Class Honours in Computer Science',
   },
 ];
 
@@ -253,7 +253,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     name: 'Teya',
     category: 'Ventures',
     role: 'Employee #8 · Engineering Leader',
-    metric: 'Multi-billion dollar valuation · $1B+ raised',
+    metric: 'Decacorn · Multi-billion dollar valuation',
     summary:
       'Joined at the ground floor of the European payments and point-of-sale fintech (formerly SaltPay) and built the company’s first engineering team across core product delivery and technical hiring during rapid international growth.',
     tags: ['Fintech', 'Payments & POS', '0 → 1 Team', 'Scale'],
@@ -417,13 +417,6 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     description: '360° virtual-reality video platform built from prototype to live product.',
     image: 'projects/vreel.png',
   },
-  {
-    name: 'coinnodes.io',
-    category: 'Ventures',
-    outcome: 'Founder · Crypto infra (2018)',
-    description: 'Managed masternode hosting service built during the early crypto cycle.',
-    image: 'projects/coinnodes.png',
-  },
 ];
 
 export const PROCESS_STEPS: ProcessStep[] = [
@@ -529,11 +522,11 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      'The Token Page team designed and developed the app in a matter of weeks creating something that both I and the community were really impressed with. I would highly recommend Arthur and his team.',
-    author: 'Zeneca',
-    role: 'Founder, Zen Academy',
-    context: 'TokenPage · Zen Swap',
-    avatar: 'clients/av-zeneca.jpg',
+      'We had 5 incredibly successful launches, loved by our large community and the web3 community as a whole. We’d be happy to recommend the best teams to work with TokenPage and expect great outcomes.',
+    author: 'Joe (@jo3car)',
+    role: 'Founder, Overlord & Creepz',
+    context: 'TokenPage · 5 Launches',
+    avatar: 'clients/av-joe-creepz.jpg',
     url: 'https://tokenpage-web.vercel.app/',
   },
   {

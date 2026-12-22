@@ -78,7 +78,7 @@ export function App() {
               <div className="hero-copy">
                 <span className="eyebrow">Fractional CTO · Internal AI Transformation</span>
                 <h1 className="hero-title">
-                  Fractional CTO and practical internal AI transformation.
+                  Fractional CTO & practical internal AI transformation.
                 </h1>
                 <p className="hero-sub">
                   I’m Arthur Fox, a software engineer and multi-time startup CEO behind YieldSeeker,
