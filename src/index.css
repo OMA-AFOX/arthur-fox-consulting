@@ -1709,23 +1709,8 @@ a.quote-author:hover {
   color: var(--accent-dark);
 }
 
-.footer-wordmark {
-  margin-top: 44px;
-  font-size: clamp(56px, 13vw, 178px);
-  font-weight: 700;
-  line-height: 0.88;
-  letter-spacing: -0.045em;
-  color: rgba(245, 248, 245, 0.08);
-  user-select: none;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-}
-
 .footer-bottom {
-  margin-top: 28px;
   padding-top: 20px;
-  border-top: 1px solid var(--border-dark);
   display: flex;
   align-items: center;
   justify-content: space-between;

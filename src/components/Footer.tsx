@@ -61,10 +61,6 @@ export function Footer({ home = '' }: { home?: string }) {
           </div>
         </div>
 
-        <div className="footer-wordmark" aria-hidden="true">
-          ARTHUR FOX
-        </div>
-
         <div className="footer-bottom">
           <span className="mono">© {new Date().getFullYear()} Arthur Fox</span>
           <span className="mono">Fractional CTO · Internal AI Transformation</span>

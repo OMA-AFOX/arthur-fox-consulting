@@ -218,7 +218,6 @@ html:root .quote-avatar { border-color: rgba(15, 23, 42, 0.14); }
 /* Footer: no cards here, so the main button turns white to stand out */
 html:root .footer-band .btn-mint { background: #ffffff; border-color: #ffffff; color: #12306e; }
 html:root .footer-band .btn-mint:hover { background: #dbe8ff; border-color: #dbe8ff; }
-html:root .footer-wordmark { color: rgba(255, 255, 255, 0.1); }
 html:root :is(.practice-card, .format-cell, .quote-card) :is(a, button):focus-visible { outline-color: var(--accent-light); }
 
 /* Internal AI in practice: ticks, like the services and engagement cards */
