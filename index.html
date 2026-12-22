@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-look="current">
+<html lang="en" data-look="hybrid">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,7 +17,7 @@
     />
     <script>
       (function () {
-        var valid = ['current', 'obsidian', 'editorial', 'bento'];
+        var valid = ['current', 'bento', 'hybrid'];
         var look = null;
         try {
           var q = new URLSearchParams(window.location.search).get('look');
@@ -29,11 +29,11 @@
             if (valid.indexOf(s) !== -1) look = s;
           } catch (e) {}
         }
-        document.documentElement.setAttribute('data-look', look || 'current');
+        document.documentElement.setAttribute('data-look', look || 'hybrid');
       })();
     </script>
-    <script type="module" crossorigin src="/arthur-fox-consulting/assets/index-CKNbKYj4.js"></script>
-    <link rel="stylesheet" crossorigin href="/arthur-fox-consulting/assets/index-B0MvsdQH.css">
+    <script type="module" crossorigin src="/arthur-fox-consulting/assets/index-wySewwYP.js"></script>
+    <link rel="stylesheet" crossorigin href="/arthur-fox-consulting/assets/index-v8hybrid.css">
   </head>
   <body>
     <div id="root"></div>
