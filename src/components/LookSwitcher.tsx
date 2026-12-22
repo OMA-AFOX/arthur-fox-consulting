@@ -2,9 +2,8 @@ import { useEffect, useState } from 'react';
 
 export const LOOKS = [
   { id: 'current', label: 'Current' },
-  { id: 'obsidian', label: 'Obsidian' },
-  { id: 'editorial', label: 'Editorial' },
   { id: 'bento', label: 'Bento' },
+  { id: 'hybrid', label: 'Hybrid' },
 ] as const;
 
 export type LookId = (typeof LOOKS)[number]['id'];
@@ -27,7 +26,7 @@ function readInitialLook(): LookId {
   } catch {
     /* ignore */
   }
-  return 'current';
+  return 'hybrid';
 }
 
 function applyLook(look: LookId) {
@@ -37,7 +36,7 @@ function applyLook(look: LookId) {
 function syncUrl(look: LookId) {
   try {
     const url = new URL(window.location.href);
-    if (look === 'current') url.searchParams.delete('look');
+    if (look === 'hybrid') url.searchParams.delete('look');
     else url.searchParams.set('look', look);
     window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
   } catch {
