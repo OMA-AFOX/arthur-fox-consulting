@@ -90,9 +90,9 @@ export function AiTransformSchematic() {
           <path d="M408 72V58H422 M698 58H712V72 M712 300V314H698 M422 314H408V300" stroke="#40ED82" strokeWidth="2.5" />
 
           {[
-            { y: 78, code: 'A', title: 'Workflow & Bottleneck Audit', sub: 'Rank highest-ROI ops, sales & eng tasks' },
-            { y: 154, code: 'B', title: 'Grounded Agents + Guardrails', sub: 'Tool access, permissions, evals' },
-            { y: 230, code: 'C', title: 'Playbooks & Team Handover', sub: 'Runbooks, workshops &amp; ownership' },
+            { y: 78, code: 'A', title: 'Workflow & Bottleneck Audit', sub: 'Rank high-ROI ops, sales & eng' },
+            { y: 154, code: 'B', title: 'Grounded Agents + Guardrails', sub: 'Tool access, permissions & evals' },
+            { y: 230, code: 'C', title: 'Playbooks & Team Handover', sub: 'Runbooks, workshops & ownership' },
           ].map((step) => (
             <g key={step.code}>
               <rect
