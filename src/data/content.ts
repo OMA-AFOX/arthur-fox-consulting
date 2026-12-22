@@ -521,7 +521,7 @@ export const TESTIMONIALS: Testimonial[] = [
       "I love YieldSeeker and I'm excited for the future of it – A Fox is one of the smartest and hardest working people I've met in crypto",
     author: 'Zeneca',
     role: 'Founder, Zen Academy',
-    context: 'YieldSeeker',
+    context: 'YieldSeeker · Zen Swap',
     avatar: 'clients/av-zeneca.jpg',
     featured: true,
     url: 'https://yieldseeker.xyz',
