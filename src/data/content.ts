@@ -108,7 +108,7 @@ export const HERO_LEDGER: ProofStat[] = [
   },
   {
     value: 'Employee #8',
-    label: 'Teya (decacorn)',
+    label: 'Teya · $10B+ valuation',
     detail: 'Built the first engineering team',
   },
   {
