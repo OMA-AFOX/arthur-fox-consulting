@@ -246,7 +246,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     tags: ['Product Studio', 'AI & Web3', 'Smart Contracts', 'Full-Stack'],
     image: 'projects/tokenpage.png',
     imageAlt: 'TokenPage product and engineering studio',
-    url: 'https://tokenpage-web.vercel.app/',
+    url: 'https://tokenpage.xyz',
   },
   {
     id: 'teya',
@@ -259,6 +259,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     tags: ['Fintech', 'Payments & POS', '0 → 1 Team', 'Scale'],
     image: 'projects/teya.png',
     imageAlt: 'Teya logo and point-of-sale card terminal',
+    url: 'https://www.teya.com',
   },
   {
     id: 'psvr-worlds',
@@ -271,6 +272,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     tags: ['C++', 'PlayStation VR', 'Real-Time Systems', 'Sony'],
     image: 'projects/psvr.png',
     imageAlt: 'Sony PlayStation VR Worlds official game artwork',
+    url: 'https://www.playstation.com/en-gb/games/playstation-vr-worlds/',
   },
   {
     id: 'everything-timeline',
@@ -296,7 +298,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     tags: ['Cross-Chain', 'LayerZero', 'Token Launch', 'Smart Contracts'],
     image: 'projects/sensay.jpg',
     imageAlt: 'Sensay cross-chain token launch',
-    url: 'https://tokenpage-web.vercel.app/',
+    url: 'https://snsy.ai',
   },
 ];
 
@@ -307,7 +309,7 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     outcome: 'Shipped in weeks · Zen Academy',
     description: 'Bespoke onchain swap platform and technical education programme with Zeneca.',
     image: 'projects/zenswap.jpg',
-    url: 'https://tokenpage-web.vercel.app/',
+    url: 'https://swap.zenacademy.com/',
   },
   {
     name: 'SwapShop',
@@ -315,6 +317,7 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     outcome: 'MVP in a weekend · full launch in weeks',
     description: 'Peer-to-peer NFT trading app built from concept to launchable product.',
     image: 'projects/swapshop.jpg',
+    url: 'https://swapshop.pro/',
   },
   {
     name: 'Sprite Club',
@@ -322,6 +325,7 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     outcome: '$1.5M+ ETH raised',
     description: 'Interactive choose-your-own-adventure onchain minting experience.',
     image: 'projects/sprites.jpg',
+    url: 'https://opensea.io/collection/spriteclub',
   },
   {
     name: 'Cold Blooded Creepz',
@@ -329,6 +333,7 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     outcome: '5 high-traffic launches',
     description: 'Multi-drop smart contracts and web apps for a major Web3 gaming brand.',
     image: 'projects/creepz.jpg',
+    url: 'https://creepz.co/',
   },
   {
     name: 'Rude Boys',
@@ -336,6 +341,7 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     outcome: 'Multi-drop delivery',
     description: 'Custom mint site, collector experience, and smart-contract releases.',
     image: 'projects/rudeboys.jpg',
+    url: 'https://rudeboys.io/',
   },
   {
     name: 'Mint Media',
@@ -343,6 +349,7 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     outcome: 'End-to-end Web3 build',
     description: 'Custom web application and token infrastructure for a digital media studio.',
     image: 'projects/mintmedia.jpg',
+    url: 'https://opensea.io/collection/mint-media-pass',
   },
   {
     name: 'Cameo Pass',
@@ -350,6 +357,7 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     outcome: 'Smart-contract audit review',
     description: 'Independent security review and second pair of eyes for Cameo’s Web3 team.',
     image: 'projects/cameo.jpg',
+    url: 'https://www.cameo.com',
   },
   {
     name: 'Frontdoor',
@@ -357,6 +365,7 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     outcome: '$1M-backed MVP launch',
     description: 'Zero-to-one product build to get a newly funded startup to market quickly.',
     image: 'projects/frontdoor.png',
+    url: 'https://frontdoor.xyz',
   },
   {
     name: 'Fishy Fam',
@@ -364,6 +373,7 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     outcome: 'Full-stack Web3 launch',
     description: 'Custom smart contracts and community web app for an NFT collection.',
     image: 'projects/fishyfam.jpg',
+    url: 'https://opensea.io/collection/fishyfam',
   },
   {
     name: 'Elixir',
@@ -371,6 +381,7 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     outcome: 'Product & smart contracts',
     description: 'Technical delivery and smart-contract engineering for a Web3 client.',
     image: 'projects/elixir.jpg',
+    url: 'https://tokenpage.xyz',
   },
   {
     name: 'MillionDollarTokenPage',
@@ -386,6 +397,7 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     outcome: 'NFT community tooling',
     description: 'Web tool letting collectors customise and download token-gated profile art.',
     image: 'projects/pfpkit.png',
+    url: 'https://pfpkit.xyz',
   },
   {
     name: 'Community Hub',
