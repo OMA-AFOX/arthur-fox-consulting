@@ -326,7 +326,7 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     name: 'SwapShop',
     category: 'Software & Web3',
     outcome: 'MVP in a weekend · full launch in weeks',
-    description: 'Peer-to-peer NFT trading app built from concept to launchable product.',
+    description: 'Peer-to-peer NFT trading app built from concept to launch, now rolled into Wolf Game.',
     image: 'projects/swapshop.jpg',
     url: 'https://wolf.game/',
   },
