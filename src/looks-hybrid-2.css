@@ -19,7 +19,7 @@ html[data-look="hybrid-2"] .band-dark::before { display: none; }
 
 /* White cards. Redefining the "on dark" colours here turns all card text dark */
 html[data-look="hybrid-2"] :is(.practice-card, .format-cell, .quote-card) {
-  --text-dark: #0b1220;
+  --text-dark: #142c63;
   --muted-dark: #475569;
   --muted-dark-soft: #52607a;
   --accent-dark: #1d4ed8;
@@ -41,16 +41,26 @@ html[data-look="hybrid-2"] :is(.practices-grid, .formats-grid, .testimonials-fea
 }
 html[data-look="hybrid-2"] .testimonials-featured { margin-bottom: 20px; }
 
-/* Services */
+/* Services: same treatment as the engagement cards, with blue headings and ticks */
+html[data-look="hybrid-2"] .practice-title { font-size: 27px; line-height: 1.2; }
 html[data-look="hybrid-2"] .practice-summary { font-size: 16px; }
 html[data-look="hybrid-2"] .cap-item { border-bottom-color: rgba(15, 23, 42, 0.08); }
-html[data-look="hybrid-2"] .cap-heading { font-size: 15.5px; }
-html[data-look="hybrid-2"] .cap-detail { font-size: 14.5px; }
+html[data-look="hybrid-2"] .cap-heading { font-size: 16px; gap: 11px; color: var(--accent-light-deep); }
+html[data-look="hybrid-2"] .cap-heading::before {
+  content: '✓';
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--accent-light);
+  font-weight: 700;
+  font-size: 14.5px;
+}
+html[data-look="hybrid-2"] .cap-detail { margin-left: 24px; font-size: 14.5px; }
 
 /* Ways to work together */
 html[data-look="hybrid-2"] .format-cell::before { display: none; }
 html[data-look="hybrid-2"] .format-headline { color: var(--accent-light-deep); }
-html[data-look="hybrid-2"] .format-list li { color: #1e293b; }
+html[data-look="hybrid-2"] .format-list li { color: #2b3b5e; }
 
 /* Testimonials */
 html[data-look="hybrid-2"] .quote-avatar { border-color: rgba(15, 23, 42, 0.14); }
