@@ -389,10 +389,9 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
   {
     name: 'Elixir',
     category: 'Software & Web3',
-    outcome: 'Product & smart contracts',
-    description: 'Technical delivery and smart-contract engineering for a Web3 client.',
-    image: 'projects/elixir.jpg',
-    url: 'https://tokenpage.xyz',
+    outcome: 'Product design & development',
+    description: 'Took a startup’s idea to a fully designed product, with hands-on development along the way.',
+    image: 'projects/elixir-app.jpg',
   },
   {
     name: 'MillionDollarTokenPage',
