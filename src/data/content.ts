@@ -427,8 +427,9 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
     name: '30 Days of NFT Tech',
     category: 'Software & Web3',
     outcome: 'Zen Academy collaboration',
-    description: 'Technical education programme created with Zeneca for the Zen Academy community.',
-    image: 'projects/nft-tech-30.svg',
+    description: 'Free 30-day email course I wrote on smart contracts, blockchains, and consensus.',
+    image: 'projects/nft-tech-30.jpg',
+    url: 'https://courses.tokenpage.xyz/30daysofnfttech',
   },
   {
     name: 'VReel',
@@ -570,12 +571,12 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      'The team got together an MVP in a weekend so we could start iterating on it. We got SwapShop from just an idea to high-quality launchable product within a few weeks.',
-    author: 'Trym Ruud',
-    role: 'Co-founder, SwapShop',
+      'The team got together an MVP in a weekend so we could start iterating on it. We worked on it together and got SwapShop from just an idea to high-quality launchable product within a few weeks.',
+    author: 'GoldenPalm',
+    role: 'SwapShop by Seedphrase',
     context: 'TokenPage · Weekend MVP',
-    avatar: 'clients/av-trym-ruud.jpg',
-    url: 'https://tokenpage-web.vercel.app/',
+    avatar: 'clients/av-goldenpalm.jpg',
+    url: 'https://twitter.com/GoldenPalm__',
   },
 ];
 
