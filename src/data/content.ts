@@ -503,13 +503,13 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      "I love YieldSeeker and I'm excited for the future of it – A Fox is one of the smartest and hardest working people I've met in crypto",
+      'The Token Page team designed and developed the app in a matter of weeks creating something that both I and the community were really impressed with. I would highly recommend Arthur and his team to other entrepreneurs in the space.',
     author: 'Zeneca',
     role: 'Founder, Zen Academy',
-    context: 'YieldSeeker · Zen Swap',
+    context: 'TokenPage · Zen Swap',
     avatar: 'clients/av-zeneca.jpg',
     featured: true,
-    url: 'https://yieldseeker.xyz',
+    url: 'https://twitter.com/Zeneca',
   },
   {
     quote:
