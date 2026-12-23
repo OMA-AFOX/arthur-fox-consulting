@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Compare the wording | Arthur Fox</title>
-    <meta name="robots" content="noindex" />
+    <title>Homepage split test</title>
+    <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/svg+xml" href="/fox-icon.svg" />
     <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
@@ -26,16 +26,16 @@
       body:not([data-view='both']) main { grid-template-columns: 1fr; }
       @media (max-width: 760px) { h1, [data-to='both'] { display: none; } header { padding: 8px; } button { padding: 8px 9px; } #jump { max-width: 34vw; } }
     </style>
-    <script type="module" crossorigin src="/assets/compare-Ds4dUOjV.js"></script>
+    <script type="module" crossorigin src="/assets/splitTest-BxsW_fyd.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   </head>
   <body data-view="both">
     <header>
-      <h1>Compare the wording</h1>
+      <h1>Homepage split test</h1>
       <div class="views" role="group" aria-label="Which version to show">
+        <button type="button" data-to="v1">v1</button>
+        <button type="button" data-to="v1.1">v1.1</button>
         <button type="button" data-to="current">Current</button>
-        <button type="button" data-to="new">New</button>
-        <button type="button" data-to="latest">Latest</button>
         <button type="button" data-to="both">Side by side</button>
       </div>
       <select id="jump" aria-label="Go to a section">
@@ -43,8 +43,8 @@
       </select>
     </header>
     <main>
-      <section id="a"><p><select aria-label="Version on the left"><option value="current" selected>Current</option><option value="new">New</option><option value="latest">Latest</option></select><span></span></p><iframe title="Version on the left"></iframe></section>
-      <section id="b"><p><select aria-label="Version on the right"><option value="current">Current</option><option value="new">New</option><option value="latest" selected>Latest</option></select><span></span></p><iframe title="Version on the right"></iframe></section>
+      <section id="a"><p><select aria-label="Version on the left"><option value="v1" selected>v1</option><option value="v1.1">v1.1</option><option value="current">Current</option></select><span></span></p><iframe title="Version on the left"></iframe></section>
+      <section id="b"><p><select aria-label="Version on the right"><option value="v1">v1</option><option value="v1.1">v1.1</option><option value="current" selected>Current</option></select><span></span></p><iframe title="Version on the right"></iframe></section>
     </main>
   </body>
 </html>
