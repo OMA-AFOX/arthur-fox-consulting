@@ -33,7 +33,7 @@ const extra = ({ path, picture, ...rest }: Omit<Entry, 'slug'> & { path: string;
 });
 
 export const MUSIC = [
-  { path: 'tailwind/soundtrack', picture: 'tailwind-soundtrack', name: 'Tailwind: the soundtrack', outcome: 'Album, 10 tracks', description: 'One tune for each level, plus the map and the boss. A small program wrote and played every note.' },
+  { path: 'tailwind/soundtrack', picture: 'tailwind-soundtrack', name: 'Tailwind: the soundtrack', outcome: 'Album, 10 tracks', description: 'A different style for every level, from calypso to surf guitar to a spooky tango. A small program plays every note.' },
 ].map(extra);
 
 export const VIDEO = [
@@ -58,7 +58,7 @@ export const HIGHLIGHTS: Highlight[] = [
   { path: 'ping', focus: '48%', kind: 'Game', name: 'Ping', line: 'It’s pitch black, you can only see by sonar, and something can hear you.', cta: 'Play' },
   { path: 'overlap', focus: '88%', kind: 'App', name: 'Overlap', line: 'Find a meeting time that’s kind to every city.', cta: 'Open' },
   { path: 'henhouse', focus: '36%', kind: 'Game', name: 'Henhouse', line: 'Creep when the farmer looks away. Freeze when he doesn’t.', cta: 'Play' },
-  { path: 'tailwind/soundtrack', picture: 'tailwind-soundtrack', focus: '32%', kind: 'Music', name: 'The Tailwind soundtrack', line: 'Ten tracks, one for every corner of the island.', cta: 'Listen' },
+  { path: 'tailwind/soundtrack', picture: 'tailwind-soundtrack', focus: '32%', kind: 'Music', name: 'The Tailwind soundtrack', line: 'Calypso, swing, surf guitar and a tango for a crow.', cta: 'Listen' },
   { path: 'one-more-orbit', focus: '60%', kind: 'Game', name: 'One More Orbit', line: 'Let go at the right moment and sail to the next planet.', cta: 'Play' },
 ].map(({ path, picture = path, ...rest }) => ({ ...rest, image: `highlights/${picture}.jpg`, url: `${import.meta.env.BASE_URL}experiments/${path}/` }));
 
