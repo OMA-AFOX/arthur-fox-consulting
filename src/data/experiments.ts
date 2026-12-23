@@ -47,17 +47,19 @@ export interface Highlight {
   cta: string;
   image: string;
   url: string;
+  /** The part to keep in view when a narrow screen crops the sides */
+  focus: string;
 }
 
 /** The big pictures at the top of the page, in order. Pictures are 1600 × 782, at public/highlights/<picture>.jpg */
 export const HIGHLIGHTS: Highlight[] = [
-  { path: 'tailwind', kind: 'New game', name: 'Tailwind', line: 'A fox, an island and a crow who stole the wind.', cta: 'Play' },
-  { path: 'tailwind/video', picture: 'tailwind-video', kind: 'Video', name: 'Watch the Tailwind trailer', line: 'Thirty seconds, eight levels, one very cross crow.', cta: 'Watch' },
-  { path: 'ping', kind: 'Game', name: 'Ping', line: 'It’s pitch black, you can only see by sonar, and something can hear you.', cta: 'Play' },
-  { path: 'overlap', kind: 'App', name: 'Overlap', line: 'Find a meeting time that’s kind to every city.', cta: 'Open' },
-  { path: 'henhouse', kind: 'Game', name: 'Henhouse', line: 'Creep when the farmer looks away. Freeze when he doesn’t.', cta: 'Play' },
-  { path: 'tailwind/soundtrack', picture: 'tailwind-soundtrack', kind: 'Music', name: 'The Tailwind soundtrack', line: 'Ten tracks, one for every corner of the island.', cta: 'Listen' },
-  { path: 'one-more-orbit', kind: 'Game', name: 'One More Orbit', line: 'Let go at the right moment and sail to the next planet.', cta: 'Play' },
+  { path: 'tailwind', focus: '78%', kind: 'New game', name: 'Tailwind', line: 'A fox, an island and a crow who stole the wind.', cta: 'Play' },
+  { path: 'tailwind/video', picture: 'tailwind-video', focus: '63%', kind: 'Video', name: 'Watch the Tailwind trailer', line: 'Thirty seconds, eight levels, one very cross crow.', cta: 'Watch' },
+  { path: 'ping', focus: '48%', kind: 'Game', name: 'Ping', line: 'It’s pitch black, you can only see by sonar, and something can hear you.', cta: 'Play' },
+  { path: 'overlap', focus: '88%', kind: 'App', name: 'Overlap', line: 'Find a meeting time that’s kind to every city.', cta: 'Open' },
+  { path: 'henhouse', focus: '36%', kind: 'Game', name: 'Henhouse', line: 'Creep when the farmer looks away. Freeze when he doesn’t.', cta: 'Play' },
+  { path: 'tailwind/soundtrack', picture: 'tailwind-soundtrack', focus: '32%', kind: 'Music', name: 'The Tailwind soundtrack', line: 'Ten tracks, one for every corner of the island.', cta: 'Listen' },
+  { path: 'one-more-orbit', focus: '60%', kind: 'Game', name: 'One More Orbit', line: 'Let go at the right moment and sail to the next planet.', cta: 'Play' },
 ].map(({ path, picture = path, ...rest }) => ({ ...rest, image: `highlights/${picture}.jpg`, url: `${import.meta.env.BASE_URL}experiments/${path}/` }));
 
 export const GAMES = [

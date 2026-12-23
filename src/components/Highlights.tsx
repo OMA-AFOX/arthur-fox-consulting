@@ -42,7 +42,7 @@ export function Highlights({ items }: { items: Highlight[] }) {
         {items.map((item, i) => (
           <li key={item.url} className={i === at ? 'is-at' : ''}>
             <a href={item.url} className="hl-card" tabIndex={i === at ? 0 : -1} onClick={(e) => { if (i !== at) { e.preventDefault(); go(i); } }}>
-              <img src={`${import.meta.env.BASE_URL}${item.image}`} alt="" width={1600} height={782} loading={i < 2 ? 'eager' : 'lazy'} draggable={false} />
+              <img src={`${import.meta.env.BASE_URL}${item.image}`} alt="" width={1600} height={782} loading={i < 2 ? 'eager' : 'lazy'} draggable={false} style={{ objectPosition: `${item.focus} 50%` }} />
               <span className="hl-words">
                 <span className="hl-kind">{item.kind}</span>
                 <strong>{item.name}</strong>
