@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { CALENDLY_URL } from '../data/content';
 
-const NAV_LINKS = [
-  { label: 'Services', href: '#services' },
-  { label: 'Work', href: '#work' },
-  { label: 'Testimonials', href: '#testimonials' },
-  { label: 'Writing', href: '#writing' },
-  { label: 'About', href: '#about' },
-  { label: 'FAQ', href: '#faq' },
+const NAV_LINKS: Array<{ label: string; href: string; isHash?: boolean }> = [
+  { label: 'Services', href: '#services', isHash: true },
+  { label: 'Work', href: '#work', isHash: true },
+  { label: 'Experiments', href: `${import.meta.env.BASE_URL}experiments/` },
+  { label: 'Testimonials', href: '#testimonials', isHash: true },
+  { label: 'Writing', href: '#writing', isHash: true },
+  { label: 'About', href: '#about', isHash: true },
+  { label: 'FAQ', href: '#faq', isHash: true },
 ];
 
 /** `home` is the main page's address, needed when the nav is shown on another page */
@@ -22,6 +23,9 @@ export function Nav({ home = '' }: { home?: string }) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  const resolveHref = (item: (typeof NAV_LINKS)[number]) =>
+    item.isHash ? home + item.href : item.href;
+
   return (
     <header className="nav">
       <div className="wrap nav-inner">
@@ -32,7 +36,7 @@ export function Nav({ home = '' }: { home?: string }) {
 
         <nav className="nav-links" aria-label="Primary">
           {NAV_LINKS.map((item) => (
-            <a key={item.href} href={home + item.href} className="nav-link">
+            <a key={item.label} href={resolveHref(item)} className="nav-link">
               {item.label}
             </a>
           ))}
@@ -69,8 +73,8 @@ export function Nav({ home = '' }: { home?: string }) {
         <div className="wrap mobile-drawer-inner">
           {NAV_LINKS.map((item) => (
             <a
-              key={item.href}
-              href={home + item.href}
+              key={item.label}
+              href={resolveHref(item)}
               className="mobile-drawer-link"
               onClick={() => setOpen(false)}
             >
