@@ -50,7 +50,7 @@ export const GAMES = [
     outcome: 'Sonar survival',
     description: 'A pitch-black sea cave. You can only see by sonar, and something else can hear it.',
   },
-  { slug: 'dead-reckoning', name: 'Dead Reckoning', outcome: 'Map memory', description: 'Remember the pin. The map turns and zooms. Can you put it back in the right spot?' },
+  { slug: 'dead-reckoning', name: 'Dead Reckoning', outcome: 'Map memory', description: 'Remember the pin. The chart turns and zooms. Can you put it back in the right spot?' },
   { slug: 'skyline', name: 'Skyline', outcome: 'Timing game', description: 'Tap to drop each floor. Every overhang falls away, leaving a narrower target for the next one.' },
 ].map(card);
 
