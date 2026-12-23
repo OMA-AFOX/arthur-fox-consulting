@@ -137,7 +137,7 @@ export const COPY = {
   story: [
     'I studied Computing at **Imperial College London** and started out at **Sony PlayStation’s London Studio**. I worked on *Wonderbook: Book of Spells*, then spent three years taking *PlayStation VR Worlds* from early prototypes to a global launch. Console games taught me to care about performance and to finish what I start.',
     'Then I moved into startups. I co-founded VReel, a 360° VR video platform, and built coinnodes.io during the 2018 crypto cycle. I joined **Teya** as employee number eight and built its first engineering team. It’s now a decacorn.',
-    'In 2021 I co-founded **TokenPage**, which has shipped more than 20 products, for clients including Sensay, Cameo and Zen Academy. Today I also run **YieldSeeker**, whose AI agents have moved over $470M across more than 280,000 transactions, all on their own.',
+    'In 2021 I co-founded **TokenPage**, where we’ve shipped 20+ products, and our clients’ launches have brought in $10M+. We’ve worked with teams including Creepz, Sensay and Cameo. Today I also run **YieldSeeker**, whose AI agents have moved over $470M across 280,000+ transactions, all on their own.',
     'Running my own companies means I’ve spent as much time with customers and day-to-day operations as I have with code. I bring both to every project.',
   ],
   faqLead: 'How I work, who you’ll work with, and how to get started.',
