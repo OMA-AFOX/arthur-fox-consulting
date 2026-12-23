@@ -1,20 +1,16 @@
-import { AI_IN_PRACTICE } from '../data/content';
+import { useContent } from '../useContent';
 
 export function AiInPractice() {
+  const { AI_IN_PRACTICE, COPY } = useContent();
   return (
     <section id="ai-in-practice" className="band band-light-alt">
       <div className="wrap">
         <div className="section-head reveal">
           <div>
             <span className="eyebrow">Internal AI in practice</span>
-            <h2 className="section-title">
-              What internal AI actually looks like inside a team.
-            </h2>
+            <h2 className="section-title">{COPY.aiTitle}</h2>
           </div>
-          <p className="section-lead">
-            Instead of another chat window nobody opens, we wire focused agents and automations
-            into the tools your team already lives in every day.
-          </p>
+          <p className="section-lead">{COPY.aiLead}</p>
         </div>
 
         <div className="ai-practice-grid reveal">

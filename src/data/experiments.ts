@@ -25,6 +25,41 @@ const card = ({ slug, ...rest }: Entry): SecondaryProject => ({
   url: `${import.meta.env.BASE_URL}experiments/${slug}/`,
 });
 
+/** Things that live inside an experiment's own folder, such as a game's soundtrack */
+const extra = ({ path, picture, ...rest }: Omit<Entry, 'slug'> & { path: string; picture: string }): SecondaryProject => ({
+  ...rest,
+  image: `experiments-art/${picture}.jpg`,
+  url: `${import.meta.env.BASE_URL}experiments/${path}/`,
+});
+
+export const MUSIC = [
+  { path: 'tailwind/soundtrack', picture: 'tailwind-soundtrack', name: 'Tailwind: the soundtrack', outcome: 'Album, 10 tracks', description: 'One tune for each level, plus the map and the boss. A small program wrote and played every note.' },
+].map(extra);
+
+export const VIDEO = [
+  { path: 'tailwind/video', picture: 'tailwind-video', name: 'Tailwind: the launch video', outcome: 'Trailer, 30 seconds', description: 'Eight levels and one very cross crow, filmed in the game and cut to its own music.' },
+].map(extra);
+
+export interface Highlight {
+  kind: string;
+  name: string;
+  line: string;
+  cta: string;
+  image: string;
+  url: string;
+}
+
+/** The big pictures at the top of the page, in order. Pictures are 1600 × 782, at public/highlights/<picture>.jpg */
+export const HIGHLIGHTS: Highlight[] = [
+  { path: 'tailwind', kind: 'New game', name: 'Tailwind', line: 'A fox, an island and a crow who stole the wind.', cta: 'Play' },
+  { path: 'tailwind/video', picture: 'tailwind-video', kind: 'Video', name: 'Watch the Tailwind trailer', line: 'Thirty seconds, eight levels, one very cross crow.', cta: 'Watch' },
+  { path: 'ping', kind: 'Game', name: 'Ping', line: 'It’s pitch black, you can only see by sonar, and something can hear you.', cta: 'Play' },
+  { path: 'overlap', kind: 'App', name: 'Overlap', line: 'Find a meeting time that’s kind to every city.', cta: 'Open' },
+  { path: 'henhouse', kind: 'Game', name: 'Henhouse', line: 'Creep when the farmer looks away. Freeze when he doesn’t.', cta: 'Play' },
+  { path: 'tailwind/soundtrack', picture: 'tailwind-soundtrack', kind: 'Music', name: 'The Tailwind soundtrack', line: 'Ten tracks, one for every corner of the island.', cta: 'Listen' },
+  { path: 'one-more-orbit', kind: 'Game', name: 'One More Orbit', line: 'Let go at the right moment and sail to the next planet.', cta: 'Play' },
+].map(({ path, picture = path, ...rest }) => ({ ...rest, image: `highlights/${picture}.jpg`, url: `${import.meta.env.BASE_URL}experiments/${path}/` }));
+
 export const GAMES = [
   { slug: 'tailwind', name: 'Tailwind', outcome: 'Platform game', description: 'Eight levels and an island map. Run, jump and glide on a fox’s tail to win back the stolen winds.' },
   {
@@ -49,9 +84,9 @@ export const GAMES = [
     slug: 'ping',
     name: 'Ping',
     outcome: 'Sonar survival',
-    description: 'A pitch-black sea cave. You can only see by sonar, and something else can hear it.',
+    description: 'A pitch-black sea cave. You’re a fox who can only see by sonar, and something else can hear it.',
   },
-  { slug: 'one-more-orbit', name: 'One More Orbit', outcome: 'Timing game', description: 'Swing a rocket from planet to planet. Let go at the right moment, before the planet pulls you in.' },
+  { slug: 'one-more-orbit', name: 'One More Orbit', outcome: 'Timing game', description: 'Swing a fox’s rocket from planet to planet. Let go at the right moment, before the planet pulls you in.' },
   { slug: 'dead-reckoning', name: 'Dead Reckoning', outcome: 'Map memory', description: 'Remember the pin. The chart turns and zooms. Can you put it back in the right spot?' },
   { slug: 'skyline', name: 'Skyline', outcome: 'Timing game', description: 'Tap to drop each floor. Every overhang falls away, leaving a narrower target for the next one.' },
 ].map(card);

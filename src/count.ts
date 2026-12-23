@@ -5,7 +5,7 @@ import { SCORES_URL } from './data/scores';
  * One visit per tab. The numbers are at SCORES_URL/stats.
  */
 const send = (what: Record<string, string>) => {
-  if (SCORES_URL && location.hostname.endsWith('afox.im')) navigator.sendBeacon(`${SCORES_URL}/count`, JSON.stringify(what));
+  if (SCORES_URL && window.top === window && location.hostname.endsWith('afox.im')) navigator.sendBeacon(`${SCORES_URL}/count`, JSON.stringify(what));
 };
 
 export function countVisit(page: 'home' | 'experiments') {
@@ -24,7 +24,7 @@ export function countVisit(page: 'home' | 'experiments') {
   document.addEventListener('click', (e) => {
     const link = (e.target as Element).closest?.('a');
     if (!link) return;
-    const experiment = /\/experiments\/([a-z-]+)\/$/.exec(link.pathname)?.[1];
+    const experiment = /\/experiments\/([a-z/-]+)\/$/.exec(link.pathname)?.[1];
     if (link.hostname === 'calendly.com') send({ event: 'book-a-call' });
     else if (link.protocol === 'mailto:') send({ event: 'email' });
     else if (experiment) send({ event: `open:${experiment}` });

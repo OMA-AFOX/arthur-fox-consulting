@@ -1,10 +1,17 @@
 import { Footer } from './components/Footer';
 import { Nav } from './components/Nav';
+import { Highlights } from './components/Highlights';
 import { ProjectCard } from './components/ProjectCard';
-import { APPS, GAMES } from './data/experiments';
+import { APPS, GAMES, HIGHLIGHTS, MUSIC, VIDEO } from './data/experiments';
 import { useReveal } from './useReveal';
 
 const home = import.meta.env.BASE_URL;
+const GROUPS = [
+  { title: 'Apps', items: APPS },
+  { title: 'Games', items: GAMES },
+  { title: 'Music', items: MUSIC },
+  { title: 'Video', items: VIDEO },
+];
 
 export function ExperimentsPage() {
   useReveal();
@@ -19,30 +26,23 @@ export function ExperimentsPage() {
 
       <main id="main-content">
         <section className="band band-light exp-page">
-          <div className="wrap">
-            <a href={`${home}#work`} className="exp-back">
-              ← Back to selected work
-            </a>
-            <div className="section-head">
-              <div>
-                <span className="eyebrow">Experiments</span>
-                <h1 className="exp-title">Things I build for myself.</h1>
-              </div>
-              <p className="section-lead">
-                No client and no brief. Side projects, tools, and ideas I wanted to try out, some
-                useful and some just for fun.
-              </p>
+          <div className="wrap exp-head">
+            <div>
+              <h1 className="exp-title">Experiments</h1>
+              <p className="exp-lead">Apps, games, music and video I make in my own time, to try out ideas.</p>
             </div>
+            <nav className="exp-jump" aria-label="Kinds of experiment">
+              {GROUPS.map(({ title }) => (
+                <a key={title} href={`#${title.toLowerCase()}`}>{title}</a>
+              ))}
+            </nav>
+          </div>
 
-            <p className="exp-note">
-              These are early versions. I’m still making them better, so expect them to change.
-            </p>
+          <Highlights items={HIGHLIGHTS} />
 
-            {[
-              { title: 'Apps', items: APPS },
-              { title: 'Games', items: GAMES },
-            ].map(({ title, items }) => (
-              <section key={title} className="exp-group">
+          <div className="wrap">
+            {GROUPS.map(({ title, items }) => (
+              <section key={title} id={title.toLowerCase()} className="exp-group">
                 <h2>{title}</h2>
                 <div className="secondary-grid">
                   {items.map((item) => (

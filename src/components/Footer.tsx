@@ -1,21 +1,16 @@
-import { CALENDLY_URL, CONTACT_EMAIL, SOCIAL_LINKS } from '../data/content';
+import { useContent } from '../useContent';
 
 /** Closing call to action and footer. `home` is the main page's address, for use on other pages */
 export function Footer({ home = '' }: { home?: string }) {
+  const { CALENDLY_URL, CONTACT_EMAIL, COPY, SOCIAL_LINKS } = useContent();
   return (
     <footer className="band band-dark footer-band">
       <div className="wrap">
         <div className="closing-grid reveal">
           <div>
             <span className="eyebrow eyebrow-dark">Start a conversation</span>
-            <h2 className="closing-title">
-              Building something important, or ready to put AI to work inside your team?
-            </h2>
-            <p className="closing-lead">
-              Book a 30-minute discovery call directly with me. We’ll talk through what you’re
-              trying to ship, where your team is losing time, and whether I’m the right fit to
-              help.
-            </p>
+            <h2 className="closing-title">{COPY.closingTitle}</h2>
+            <p className="closing-lead">{COPY.closingLead}</p>
             <div className="hero-actions">
               <a
                 href={CALENDLY_URL}

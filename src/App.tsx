@@ -5,24 +5,26 @@ import { Footer } from './components/Footer';
 import { PracticeVisual } from './components/PracticeVisual';
 import { ProjectCard } from './components/ProjectCard';
 import { AiInPractice } from './components/AiInPractice';
-import {
-  CALENDLY_URL,
-  ENGAGEMENT_FORMATS,
-  FAQ_ITEMS,
-  FLAGSHIP_PROJECTS,
-  HERO_LEDGER,
-  LEDGER_PROJECTS,
-  PEDIGREE_ITEMS,
-  PRACTICES,
-  PROCESS_STEPS,
-  PUBLICATIONS,
-  SOCIAL_LINKS,
-  TESTIMONIALS,
-} from './data/content';
+import { Rich, useContent } from './useContent';
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 
 export function App() {
+  const {
+    CALENDLY_URL,
+    COPY,
+    ENGAGEMENT_FORMATS,
+    FAQ_ITEMS,
+    FLAGSHIP_PROJECTS,
+    HERO_LEDGER,
+    LEDGER_PROJECTS,
+    PEDIGREE_ITEMS,
+    PRACTICES,
+    PROCESS_STEPS,
+    PUBLICATIONS,
+    SOCIAL_LINKS,
+    TESTIMONIALS,
+  } = useContent();
   const [showAllWork, setShowAllWork] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -51,15 +53,8 @@ export function App() {
           <div className="wrap">
             <div className="hero-grid">
               <div className="hero-copy">
-                <h1 className="hero-title">
-                  Fractional CTO & practical internal AI transformation.
-                </h1>
-                <p className="hero-sub">
-                  I’m Arthur Fox, a software engineer and multi-time startup CEO behind YieldSeeker,
-                  TokenPage, and Teya’s first engineering team. Having run product, sales, and
-                  marketing in my own businesses, I help founders ship hard software and build
-                  internal AI workflows around real commercial bottlenecks.
-                </p>
+                <h1 className="hero-title">{COPY.heroTitle}</h1>
+                <p className="hero-sub">{COPY.heroLead}</p>
 
                 <div className="hero-actions">
                   <a
@@ -76,9 +71,7 @@ export function App() {
                   </a>
                 </div>
 
-                <p className="hero-note">
-                  Direct founder-to-founder engagements · Scoped on a first call
-                </p>
+                <p className="hero-note">{COPY.heroNote}</p>
               </div>
 
               <div className="portrait-col">
@@ -135,13 +128,9 @@ export function App() {
             <div className="section-head reveal">
               <div>
                 <span className="eyebrow eyebrow-dark">Services</span>
-                <h2 className="section-title">Two practices, one hands-on builder.</h2>
+                <h2 className="section-title">{COPY.servicesTitle}</h2>
               </div>
-              <p className="section-lead">
-                Whether you need a new product built from scratch or want your team getting real
-                day-to-day value out of AI, I work directly alongside you to get it built and
-                running.
-              </p>
+              <p className="section-lead">{COPY.servicesLead}</p>
             </div>
 
             <div className="practices-grid reveal">
@@ -177,14 +166,9 @@ export function App() {
             <div className="section-head reveal">
               <div>
                 <span className="eyebrow">Selected work &amp; proof</span>
-                <h2 className="section-title">
-                  Real products shipped across AI, fintech, games, and Web3.
-                </h2>
+                <h2 className="section-title">{COPY.workTitle}</h2>
               </div>
-              <p className="section-lead">
-                Over a decade of live launches, from PlayStation launch titles and Teya’s early
-                fintech scaling to autonomous financial agents moving $470M+ onchain.
-              </p>
+              <p className="section-lead">{COPY.workLead}</p>
             </div>
 
             {/* Flagship Case Studies */}
@@ -268,9 +252,7 @@ export function App() {
             <a href={asset('experiments/')} className="experiments-link">
               <span>
                 <strong>Experiments</strong>
-                <span className="experiments-link-text">
-                  Small apps and games I build for myself, outside client work.
-                </span>
+                <span className="experiments-link-text">{COPY.experimentsLead}</span>
               </span>
               <span className="experiments-link-cta">See experiments →</span>
             </a>
@@ -283,12 +265,9 @@ export function App() {
             <div className="section-head reveal">
               <div>
                 <span className="eyebrow">How I work</span>
-                <h2 className="section-title">Direct, fast, and easy to work with.</h2>
+                <h2 className="section-title">{COPY.processTitle}</h2>
               </div>
-              <p className="section-lead">
-                No layers of account managers and no vague roadmaps. Clear scope up front, weekly
-                working builds, and clean handover so your team owns what we ship.
-              </p>
+              <p className="section-lead">{COPY.processLead}</p>
             </div>
 
             <div className="process-grid reveal">
@@ -308,9 +287,7 @@ export function App() {
                   <span className="eyebrow eyebrow-dark">Engagement</span>
                   <h3 className="engagement-title">Two ways to work together.</h3>
                 </div>
-                <p className="engagement-sub">
-                  Every engagement is scoped directly with you on a first call.
-                </p>
+                <p className="engagement-sub">{COPY.engagementLead}</p>
               </div>
 
               <div className="formats-grid">
@@ -358,12 +335,9 @@ export function App() {
             <div className="section-head reveal">
               <div>
                 <span className="eyebrow eyebrow-dark">Testimonials</span>
-                <h2 className="section-title">From founders and teams I’ve built with.</h2>
+                <h2 className="section-title">{COPY.testimonialsTitle}</h2>
               </div>
-              <p className="section-lead">
-                Feedback from clients and partners across YieldSeeker and TokenPage, from
-                multi-million token launches to weekend MVPs and first-of-their-kind mints.
-              </p>
+              <p className="section-lead">{COPY.testimonialsLead}</p>
             </div>
 
             <div className="testimonials-featured reveal">
@@ -446,12 +420,9 @@ export function App() {
             <div className="section-head reveal">
               <div>
                 <span className="eyebrow">Writing &amp; reach</span>
-                <h2 className="section-title">~40,000 readers across two newsletters.</h2>
+                <h2 className="section-title">{COPY.writingTitle}</h2>
               </div>
-              <p className="section-lead">
-                I write regularly to explain complex technical and financial ideas clearly. Good
-                technical leadership is as much about clear communication as it is about code.
-              </p>
+              <p className="section-lead">{COPY.writingLead}</p>
             </div>
 
             <div className="writing-grid reveal">
@@ -493,18 +464,11 @@ export function App() {
             <div className="about-grid reveal">
               <div className="about-left">
                 <span className="eyebrow">About</span>
-                <h2 className="section-title">
-                  An engineer’s depth, with a founder’s view of the whole business.
-                </h2>
+                <h2 className="section-title">{COPY.aboutTitle}</h2>
 
                 <div className="about-callout brk">
                   <div className="mono about-callout-label">How I approach work</div>
-                  <p>
-                    Most technical consultants understand the code or understand the commercial
-                    pressure, rarely both. Having built engineering teams from scratch and run
-                    product, sales, and marketing as a CEO myself, I focus on shipping what actually
-                    moves the business forward.
-                  </p>
+                  <p>{COPY.approach}</p>
                 </div>
 
                 <div className="about-cv-link">
@@ -521,34 +485,11 @@ export function App() {
               </div>
 
               <div className="about-story">
-                <p>
-                  I studied Computing at <strong>Imperial College London</strong> (Masters in
-                  Computer Science, First Class Honours) and started my career at{' '}
-                  <strong>Sony PlayStation’s London Studio</strong>. I worked on{' '}
-                  <em>Wonderbook: Book of Spells</em> and then spent three years helping take{' '}
-                  <em>PlayStation VR Worlds</em> from early prototypes to a global launch title.
-                  Working on real-time console games taught me to care deeply about reliability,
-                  performance, and finishing what you start.
-                </p>
-                <p>
-                  From Sony I moved into startups. I co-founded the 360° VR video platform VReel,
-                  built coinnodes.io during the 2018 crypto cycle, and joined <strong>Teya</strong>{' '}
-                  as Employee #8 to build its first engineering team as the payments company grew into
-                  a multi-billion dollar business.
-                </p>
-                <p>
-                  In 2021 I co-founded <strong>TokenPage</strong>, building web apps, smart
-                  contracts, and MVPs for teams including Sensay, Zen Academy, Cameo, Frontdoor, and
-                  SwapShop. Today I also run <strong>YieldSeeker</strong> as co-founder and CEO,
-                  where our autonomous AI agents have processed over $470M in onchain volume across
-                  280,000+ transactions.
-                </p>
-                <p>
-                  Running my own companies has meant spending just as much time on the commercial
-                  side: talking to customers, running sales and marketing, and dealing with messy
-                  day-to-day operations. That mix is what I bring into every Fractional CTO and AI
-                  engagement: straight talk, practical systems, and software built to hold up.
-                </p>
+                {COPY.story.map((text) => (
+                  <p key={text}>
+                    <Rich text={text} />
+                  </p>
+                ))}
               </div>
             </div>
 
@@ -579,10 +520,7 @@ export function App() {
               <div className="faq-intro">
                 <span className="eyebrow">FAQ</span>
                 <h2 className="section-title">Common questions.</h2>
-                <p className="faq-intro-copy">
-                  Straight answers on how engagements work, who you work with, and how we get
-                  started.
-                </p>
+                <p className="faq-intro-copy">{COPY.faqLead}</p>
                 <a
                   href={CALENDLY_URL}
                   target="_blank"

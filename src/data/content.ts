@@ -98,6 +98,47 @@ export interface FaqItem {
   answer: string;
 }
 
+/** Headings and paragraphs. In `story`, **two stars** make bold and *one star* makes italics */
+export const COPY = {
+  heroTitle: 'Fractional CTO & practical internal AI transformation.',
+  heroLead:
+    'I’m Arthur Fox, a software engineer and multi-time startup CEO behind YieldSeeker, TokenPage, and Teya’s first engineering team. Having run product, sales, and marketing in my own businesses, I help founders ship hard software and build internal AI workflows around real commercial bottlenecks.',
+  heroNote: 'Direct founder-to-founder engagements · Scoped on a first call',
+  servicesTitle: 'Two practices, one hands-on builder.',
+  servicesLead:
+    'Whether you need a new product built from scratch or want your team getting real day-to-day value out of AI, I work directly alongside you to get it built and running.',
+  aiTitle: 'What internal AI actually looks like inside a team.',
+  aiLead:
+    'Instead of another chat window nobody opens, we wire focused agents and automations into the tools your team already lives in every day.',
+  workTitle: 'Real products shipped across AI, fintech, games, and Web3.',
+  workLead:
+    'Over a decade of live launches, from PlayStation launch titles and Teya’s early fintech scaling to autonomous financial agents moving $470M+ onchain.',
+  experimentsLead: 'Games, apps, music and video I make for myself, outside client work.',
+  processTitle: 'Direct, fast, and easy to work with.',
+  processLead:
+    'No layers of account managers and no vague roadmaps. Clear scope up front, weekly working builds, and clean handover so your team owns what we ship.',
+  engagementLead: 'Every engagement is scoped directly with you on a first call.',
+  testimonialsTitle: 'From founders and teams I’ve built with.',
+  testimonialsLead:
+    'Feedback from clients and partners across YieldSeeker and TokenPage, from multi-million token launches to weekend MVPs and first-of-their-kind mints.',
+  writingTitle: '~40,000 readers across two newsletters.',
+  writingLead:
+    'I write regularly to explain complex technical and financial ideas clearly. Good technical leadership is as much about clear communication as it is about code.',
+  aboutTitle: 'An engineer’s depth, with a founder’s view of the whole business.',
+  approach:
+    'Most technical consultants understand the code or understand the commercial pressure, rarely both. Having built engineering teams from scratch and run product, sales, and marketing as a CEO myself, I focus on shipping what actually moves the business forward.',
+  story: [
+    'I studied Computing at **Imperial College London** (Masters in Computer Science, First Class Honours) and started my career at **Sony PlayStation’s London Studio**. I worked on *Wonderbook: Book of Spells* and then spent three years helping take *PlayStation VR Worlds* from early prototypes to a global launch title. Working on real-time console games taught me to care deeply about reliability, performance, and finishing what you start.',
+    'From Sony I moved into startups. I co-founded the 360° VR video platform VReel, built coinnodes.io during the 2018 crypto cycle, and joined **Teya** as Employee #8 to build its first engineering team as the payments company grew into a multi-billion dollar business.',
+    'In 2021 I co-founded **TokenPage**, building web apps, smart contracts, and MVPs for teams including Sensay, Zen Academy, Cameo, Frontdoor, and SwapShop. Today I also run **YieldSeeker** as co-founder and CEO, where our autonomous AI agents have processed over $470M in onchain volume across 280,000+ transactions.',
+    'Running my own companies has meant spending just as much time on the commercial side: talking to customers, running sales and marketing, and dealing with messy day-to-day operations. That mix is what I bring into every Fractional CTO and AI engagement: straight talk, practical systems, and software built to hold up.',
+  ],
+  faqLead: 'Straight answers on how engagements work, who you work with, and how we get started.',
+  closingTitle: 'Building something important, or ready to put AI to work inside your team?',
+  closingLead:
+    'Book a 30-minute discovery call directly with me. We’ll talk through what you’re trying to ship, where your team is losing time, and whether I’m the right fit to help.',
+};
+
 export const HERO_LEDGER: ProofStat[] = [
   {
     value: '15+ yrs',
