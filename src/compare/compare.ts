@@ -1,6 +1,8 @@
-// Shows two versions of the main page, keeping both at the same place as you scroll.
+// Shows one or two versions of the main page, keeping both at the same place as you scroll.
 const frames = [...document.querySelectorAll('iframe')];
-const select = document.querySelector('select')!;
+const picks = [...document.querySelectorAll<HTMLSelectElement>('section select')];
+const PAGES: Record<string, string> = { current: '/', new: '/compare/new/', latest: '/compare/latest/' };
+const select = document.querySelector<HTMLSelectElement>('#jump')!;
 const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-to]')];
 const IDS = ['top', 'services', 'ai-in-practice', 'work', 'engagement', 'testimonials', 'writing', 'about', 'faq', 'end'];
 let place = { id: 'top', part: 0 };
@@ -15,7 +17,16 @@ function go(frame: HTMLIFrameElement) {
   const at = stops(frame), i = IDS.indexOf(place.id);
   frame.contentWindow!.scrollTo({ top: at[i] + (at[i + 1] - at[i]) * place.part, behavior: 'instant' });
 }
+let pair = ['current', 'latest'];
+function load(i: number, version: string) {
+  picks[i].value = version;
+  if (frames[i].dataset.version === version) return;
+  frames[i].dataset.version = version;
+  frames[i].contentWindow!.location.replace(PAGES[version]);
+}
 function show(view: string) {
+  if (view === 'both') pair.forEach((version, i) => load(i, version));
+  else load(1, view);
   document.body.dataset.view = view;
   for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.to === view));
   leader = null;
@@ -25,9 +36,10 @@ function show(view: string) {
 for (const frame of frames) {
   const ready = () => {
     const doc = frame.contentDocument!, win = frame.contentWindow!;
+    if (win.location.href === 'about:blank') return;
     if (!doc.querySelector('.footer-band')) return void setTimeout(ready, 60);
     const words = doc.querySelector('#top')!.textContent!.trim().split(/\s+/).length;
-    frame.parentElement!.querySelector('span')!.textContent = `· ${words.toLocaleString('en-GB')} words`;
+    frame.parentElement!.querySelector('span')!.textContent = `${words.toLocaleString('en-GB')} words`;
     for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) doc.addEventListener(type, () => (leader = frame), { passive: true });
     win.addEventListener('scroll', () => {
       if (leader !== frame) return;
@@ -43,4 +55,5 @@ for (const frame of frames) {
 }
 select.addEventListener('change', () => { place = { id: select.value, part: 0 }; leader = null; frames.forEach(go); });
 for (const b of buttons) b.addEventListener('click', () => show(b.dataset.to!));
-show(innerWidth > 760 ? 'both' : 'new');
+picks.forEach((pick, i) => pick.addEventListener('change', () => { pair[i] = pick.value; leader = null; load(i, pick.value); }));
+show(innerWidth > 760 ? 'both' : 'latest');

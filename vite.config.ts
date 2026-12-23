@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rollupOptions: {
-      input: { main: 'index.html', experiments: 'experiments/index.html', compare: 'compare/index.html', compareNew: 'compare/new/index.html' },
+      input: { main: 'index.html', experiments: 'experiments/index.html', compare: 'compare/index.html', compareNew: 'compare/new/index.html', compareLatest: 'compare/latest/index.html' },
     },
   },
 });
