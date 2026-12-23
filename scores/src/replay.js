@@ -6,6 +6,7 @@ import { LIVES, fits, pick, rightSlot } from './rules/game.js';
 import { makeGame } from './rules/crows-deck.js';
 import { play } from './rules/one-more-orbit.js';
 import { tower } from './rules/skyline.js';
+import { LEVELS, again } from './rules/tailwind.js';
 
 export class BadRun extends Error {}
 const check = (ok) => { if (!ok) throw new BadRun(); };
@@ -112,6 +113,9 @@ export function beforeOrAfter(day, moves) {
   check(!lives || !queue.length); return { points: right, survived: lives > 0 };
 }
 
+/** moves: [step, buttons] whenever the buttons change. The score is the time in sixtieths of a second, so lower is better. */
+function tailwind(level, moves) { let last = -1; for (const m of moves) { last = int(m?.[0], last + 1, 18000); int(m[1], 0, 15); } const s = again(LEVELS[level], moves, 18001); check(s.won && s.used === moves.length); return s.t - s.won; }
+
 const GAMES = { henhouse, ping, 'block-builder': blockBuilder, skyline, 'crows-deck': crowsDeck, 'one-more-orbit': oneMoreOrbit };
-export const isGame = (g) => Object.hasOwn(GAMES, g) || g === 'before-or-after';
-export function replay(game, seed, moves) { check(Array.isArray(moves) && moves.length <= 60000); try { return GAMES[game](int(seed, 0, 4294967295), moves); } catch (e) { throw e instanceof BadRun ? e : new BadRun(); } }
+export const isGame = (g) => Object.hasOwn(GAMES, g) || g === 'before-or-after' || /^tailwind(-[1-8])?$/.test(g);
+export function replay(game, seed, moves) { check(Array.isArray(moves) && moves.length <= 60000); try { int(seed, 0, 4294967295); if (/^tailwind-[1-8]$/.test(game)) return tailwind(Number(game.at(-1)) - 1, moves); return GAMES[game](int(seed, 0, 4294967295), moves); } catch (e) { throw e instanceof BadRun ? e : new BadRun(); } }

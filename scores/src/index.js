@@ -1,5 +1,6 @@
 // afox-scores: the games' high scores, plus a cookie-free count of visits to the site.
-import { BadRun, beforeOrAfter, isGame, replay } from './replay.js';
+import { BadRun, beforeOrAfter, isGame } from './replay.js';
+import { Checker } from './checker.js';
 import { statsPage } from './stats.js';
 
 const SITES = new Set(['https://afox.im', 'https://www.afox.im']);
@@ -19,7 +20,15 @@ const setUp = (db) => (ready ??= db.batch(TABLES.map((sql) => db.prepare(sql))).
 
 async function body(req, most) { if (Number(req.headers.get('content-length')) > most) throw new BadRun(); const text = await req.text(); if (text.length > most) throw new BadRun(); try { return JSON.parse(text); } catch { throw new BadRun(); } }
 
+/** Tailwind keeps times, so the lowest wins. Its 'whole island' board adds up each player's best time on all eight levels. */
+async function times(db, game, week) {
+  const recent = week ? `AND day > ${day() - 7}` : '';
+  if (game !== 'tailwind') return (await db.prepare(`SELECT initials, MIN(points) AS points, tag FROM scores WHERE game = ? ${recent} GROUP BY tag ORDER BY points, MIN(id) LIMIT 10`).bind(game).all()).results;
+  return (await db.prepare(`SELECT initials, SUM(best) AS points, tag FROM (SELECT tag, initials, game, MIN(points) AS best FROM scores WHERE game LIKE 'tailwind-%' ${recent} GROUP BY tag, game) GROUP BY tag HAVING COUNT(*) = 8 ORDER BY points LIMIT 10`).all()).results;
+}
+
 async function top(db, game, url) {
+  if (game.startsWith('tailwind')) return times(db, game, url.searchParams.get('by') === 'week');
   const by = url.searchParams.get('by'), puzzle = Math.trunc(Number(url.searchParams.get('day'))) || 0;
   if (game === 'before-or-after' && by === 'streak') {
     // The longest run of days in a row finished with a chance left. A run that has ended still counts.
@@ -33,7 +42,12 @@ async function top(db, game, url) {
   return (await db.prepare(`SELECT initials, MAX(points) AS points, tag FROM scores WHERE game = ? ${where} GROUP BY tag ORDER BY points DESC, MIN(id) LIMIT 10`).bind(game, ...args).all()).results;
 }
 
-async function post(db, game, run) {
+/** Playing a run again can take longer than a free request may think for, so it's handed to a helper that's allowed more */
+async function checked(env, tag, game, seed, moves) {
+  const res = await env.CHECK.get(env.CHECK.idFromName(tag)).fetch('https://checker/', { method: 'POST', body: JSON.stringify([game, seed, moves]) }); if (res.status === 422) throw new BadRun(); if (!res.ok) throw new Error('checker'); return Number(await res.text());
+}
+
+async function post(db, game, run, env) {
   const { key, moves, seed } = run, initials = String(run.initials ?? '').toUpperCase();
   if (!/^[A-Z]{3}$/.test(initials) || typeof key !== 'string' || !/^[0-9a-f-]{36}$/.test(key)) throw new BadRun();
   if (RUDE.has(initials)) return [400, { error: 'Pick different initials.' }];
@@ -45,7 +59,7 @@ async function post(db, game, run) {
     puzzle = Number(run.day); const now = day() - day(Date.UTC(2026, 0, 1)) + 1; // someone's "today" can be a day either side, and a waiting score a little older
     if (!Number.isInteger(puzzle) || puzzle > now + 1 || puzzle < now - 7 || !Array.isArray(moves)) throw new BadRun();
     const r = beforeOrAfter(puzzle, moves); points = r.points; survived = Number(r.survived); proof = `${game}:${puzzle}:${tag}`;
-  } else { points = replay(game, seed, moves); proof = `${game}:${await sha(JSON.stringify([seed, moves]))}`; }
+  } else { points = await checked(env, tag, game, seed, moves); proof = `${game}:${await sha(JSON.stringify([seed, moves]))}`; }
   if (!points) return [400, { error: 'There’s nothing to post yet.' }];
   const { meta } = await db.prepare('INSERT INTO scores (game, tag, initials, points, puzzle, survived, proof, day) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (proof) DO NOTHING').bind(game, tag, initials, points, puzzle, survived, proof, day()).run();
   return [200, { points, repeat: !meta.changes }];
@@ -59,6 +73,7 @@ async function count(db, req) {
   if (rows.length) await db.batch(rows.map(([kind, name]) => db.prepare('INSERT INTO visits VALUES (?, ?, ?, 1) ON CONFLICT DO UPDATE SET count = count + 1').bind(day(), kind, name)));
 }
 
+export { Checker };
 export default {
   async fetch(req, env) {
     const url = new URL(req.url), origin = req.headers.get('origin'), ok = SITES.has(origin) || (env.TEST && /^http:\/\/localhost:\d+$/.test(origin ?? ''));
@@ -70,7 +85,7 @@ export default {
       if (place === 'scores' && isGame(game) && !more) {
         await setUp(env.DB);
         if (req.method === 'GET') return json(200, { top: await top(env.DB, game, url) });
-        if (req.method === 'POST' && ok) return json(...(await post(env.DB, game, await body(req, 1_500_000))));
+        if (req.method === 'POST' && ok) return json(...(await post(env.DB, game, await body(req, 1_500_000), env)));
       }
       if (place === 'count' && req.method === 'POST' && ok) { await setUp(env.DB); await count(env.DB, req); return new Response(null, { status: 204, headers: cors }); }
       return json(404, { error: 'Nothing here.' });

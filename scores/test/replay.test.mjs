@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import * as fast from '../src/fast-cave.js';
 import { BadRun, beforeOrAfter, randomSource, replay } from '../src/replay.js';
@@ -8,7 +8,7 @@ import * as slow from '../src/rules/cave.js';
 const runs = readdirSync(new URL('./runs', import.meta.url)).map((f) => JSON.parse(readFileSync(new URL(`./runs/${f}`, import.meta.url))));
 const score = (r) => (r.game === 'before-or-after' ? beforeOrAfter(r.day, r.moves).points : replay(r.game, r.seed, r.moves));
 
-test('real runs, recorded from the games, get the score the player saw', () => { assert.equal(runs.length, 7); for (const r of runs) assert.equal(score(r), r.points, r.game); });
+test('real runs, recorded from the games, get the score the player saw', () => { assert.equal(runs.length, 8); for (const r of runs) assert.equal(score(r), r.points, r.game); });
 
 test('the fast caves are the same caves', () => {
   for (let seed = 1; seed < 250; seed++) {
@@ -21,7 +21,7 @@ test('the fast caves are the same caves', () => {
 
 test('made-up and broken runs are refused, and never crash or hang', () => {
   for (const r of runs) {
-    if (r.game !== 'before-or-after') { let same = true; try { same = replay(r.game, (r.seed + 1) % 4294967296, r.moves) === r.points; } catch (e) { assert.ok(e instanceof BadRun); same = false; } if (r.game !== 'skyline') assert.ok(!same, `${r.game} with another seed`); }
+    if (r.game !== 'before-or-after') { let same = true; try { same = replay(r.game, (r.seed + 1) % 4294967296, r.moves) === r.points; } catch (e) { assert.ok(e instanceof BadRun); same = false; } if (r.game !== "skyline" && !r.game.startsWith("tailwind")) assert.ok(!same, `${r.game} with another seed`); }
     for (const moves of [null, 'x', [null], [[-1, 1]], [[1e9, 1]], [['a', 'b', 'c']], [[0, 'p'], [0, 'p']], [[5, 1], [4, 0]], [{}], [NaN], [[1, 0, 9, 9, 9]], Array(60001).fill([0, 1])]) {
       if (r.game === 'before-or-after') { if (Array.isArray(moves)) assert.throws(() => beforeOrAfter(r.day, moves), BadRun); } else { let p = 0; try { p = replay(r.game, r.seed, moves); } catch (e) { assert.ok(e instanceof BadRun, `${r.game} ${e}`); } assert.equal(p, 0, r.game); }
     }
@@ -29,3 +29,5 @@ test('made-up and broken runs are refused, and never crash or hang', () => {
   }
   assert.ok(replay('henhouse', 5, []) === 0, 'never moving means dawn comes and no hens');
 });
+
+test('the copied games are the ones the players have', { skip: !existsSync(new URL('../../../exp', import.meta.url)) }, () => { for (const [ours, theirs] of [['tailwind/game.js', 'tailwind/game.js'], ['tailwind/levels.js', 'tailwind/levels.js'], ['crows-deck.js', 'crows-deck/rules.js'], ['one-more-orbit.js', 'one-more-orbit/rules.js'], ['skyline.js', 'skyline/rules.js']]) assert.equal(readFileSync(new URL(`../src/rules/${ours}`, import.meta.url), 'utf8'), readFileSync(new URL(`../../../exp/${theirs}`, import.meta.url), 'utf8'), ours); });

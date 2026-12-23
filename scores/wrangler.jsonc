@@ -6,5 +6,8 @@
   "compatibility_date": "2026-09-01",
   "workers_dev": true,
   "d1_databases": [{ "binding": "DB", "database_name": "afox-scores", "database_id": "3e28b667-39f8-43bb-b06e-ebc9474c9196" }],
+  // Plays runs again to check them. Free requests get 10 ms of thinking time, and this gets 30 seconds.
+  "durable_objects": { "bindings": [{ "name": "CHECK", "class_name": "Checker" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Checker"] }],
   "observability": { "enabled": true }
 }
