@@ -65,7 +65,7 @@ export default {
     const cors = { vary: 'Origin', 'cache-control': 'no-store', ...(ok ? { 'access-control-allow-origin': origin } : {}) }, json = (status, data) => Response.json(data, { status, headers: cors });
     try {
       const [, place, game, more] = url.pathname.split('/');
-      if (place === 'stats') { await setUp(env.DB); return statsPage(req, env.DB, day(), sha); }
+      if (place === 'stats') { await setUp(env.DB); return statsPage(req, env.DB, day(), sha, env.SETUP); }
       if (req.method === 'OPTIONS') return new Response(null, { headers: { ...cors, 'access-control-allow-methods': 'GET, POST', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400' } });
       if (place === 'scores' && isGame(game) && !more) {
         await setUp(env.DB);
