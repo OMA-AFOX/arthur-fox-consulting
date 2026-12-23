@@ -1,7 +1,7 @@
 // The scoreboard button. The game never waits for it and works without it.
 // Nothing is sent until someone opens the scores or posts one. If a post can't get through, it's kept
 // on this device and sent the next time they're here. The server plays the run again to work out the score.
-const HOME = '__SCORES_URL__'; // filled in when the site is published
+const HOME = 'https://afox-scores.afox-im.workers.dev'; // filled in when the site is published
 const load = (k, or) => { try { return JSON.parse(localStorage.getItem(k)) ?? or; } catch { return or; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } };
 const NEXT = 'Couldn’t reach the scoreboard. Your score is safe on this device and will be posted next time you’re here.';

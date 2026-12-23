@@ -1,0 +1,1 @@
+import"./modulepreload-polyfill-B5Qt9EMX.js";import{d as o,j as t,r}from"./ProjectCard-Bq98COoR.js";import{c as e}from"./count-XkdUDgHI.js";import{A as s}from"./App-DUWF3Jxy.js";e("home");o.createRoot(document.getElementById("root")).render(t.jsx(r.StrictMode,{children:t.jsx(s,{})}));
