@@ -4,6 +4,7 @@ import { COLS, distances, makeCave, rock } from './fast-cave.js';
 import { EVENTS } from './rules/events.js';
 import { LIVES, fits, pick, rightSlot } from './rules/game.js';
 import { accuracy, challenge } from './rules/dead-reckoning.js';
+import { play } from './rules/one-more-orbit.js';
 import { tower } from './rules/skyline.js';
 
 export class BadRun extends Error {}
@@ -99,6 +100,8 @@ function blockBuilder(seed, moves) {
 }
 
 function skyline(seed, moves) { const s = tower(seed); for (const t of moves) check(!s.over && s.drop(t)); check(s.over); return s.level; }
+/** moves: the step of each tap */
+function oneMoreOrbit(seed, moves) { let last = -1; for (const t of moves) last = int(t, last + 1, HOUR); const points = play(seed, moves); check(points >= 0); return points; }
 function deadReckoning(seed, moves) { check(moves.length === 5); return challenge(seed).reduce((sum, m, i) => sum + accuracy(m, int(moves[i]?.[0], 0, 600), int(moves[i][1], 0, 480)), 0); }
 
 /** moves: the gap chosen for each event. Everyone has the same puzzle, so `day` stands in for the seed. */
@@ -108,6 +111,6 @@ export function beforeOrAfter(day, moves) {
   check(!lives || !queue.length); return { points: right, survived: lives > 0 };
 }
 
-const GAMES = { henhouse, ping, 'block-builder': blockBuilder, skyline, 'dead-reckoning': deadReckoning };
+const GAMES = { henhouse, ping, 'block-builder': blockBuilder, skyline, 'dead-reckoning': deadReckoning, 'one-more-orbit': oneMoreOrbit };
 export const isGame = (g) => Object.hasOwn(GAMES, g) || g === 'before-or-after';
 export function replay(game, seed, moves) { check(Array.isArray(moves) && moves.length <= 60000); try { return GAMES[game](int(seed, 0, 4294967295), moves); } catch (e) { throw e instanceof BadRun ? e : new BadRun(); } }

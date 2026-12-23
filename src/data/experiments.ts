@@ -9,8 +9,8 @@ import type { SecondaryProject } from './content';
  * public/experiments-art/<slug>.jpg, add an entry here, then run `npm run deploy`.
  * Deploying also adds the picture people see when an experiment's link is shared.
  *
- * Not listed, but their repos are kept: one-more-orbit, the-last-lighthouse and life-in-weeks are
- * being rebuilt. meanwhile was folded into overlap, and the-scale-of-money was dropped.
+ * Not listed, but their repos are kept: the-last-lighthouse and life-in-weeks are being
+ * rebuilt. meanwhile was folded into overlap, and the-scale-of-money was dropped.
  */
 interface Entry {
   slug: string;
@@ -50,6 +50,7 @@ export const GAMES = [
     outcome: 'Sonar survival',
     description: 'A pitch-black sea cave. You can only see by sonar, and something else can hear it.',
   },
+  { slug: 'one-more-orbit', name: 'One More Orbit', outcome: 'Timing game', description: 'Swing a rocket from planet to planet. Let go at the right moment, before the planet pulls you in.' },
   { slug: 'dead-reckoning', name: 'Dead Reckoning', outcome: 'Map memory', description: 'Remember the pin. The chart turns and zooms. Can you put it back in the right spot?' },
   { slug: 'skyline', name: 'Skyline', outcome: 'Timing game', description: 'Tap to drop each floor. Every overhang falls away, leaving a narrower target for the next one.' },
 ].map(card);

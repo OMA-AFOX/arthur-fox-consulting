@@ -8,7 +8,7 @@ import * as slow from '../src/rules/cave.js';
 const runs = readdirSync(new URL('./runs', import.meta.url)).map((f) => JSON.parse(readFileSync(new URL(`./runs/${f}`, import.meta.url))));
 const score = (r) => (r.game === 'before-or-after' ? beforeOrAfter(r.day, r.moves).points : replay(r.game, r.seed, r.moves));
 
-test('real runs, recorded from the games, get the score the player saw', () => { assert.equal(runs.length, 6); for (const r of runs) assert.equal(score(r), r.points, r.game); });
+test('real runs, recorded from the games, get the score the player saw', () => { assert.equal(runs.length, 7); for (const r of runs) assert.equal(score(r), r.points, r.game); });
 
 test('the fast caves are the same caves', () => {
   for (let seed = 1; seed < 250; seed++) {
