@@ -98,45 +98,52 @@ export interface FaqItem {
   answer: string;
 }
 
+/*
+ * The page's wording. The rule: plain words, but every section carries a number, a name or Arthur's
+ * experience as a founder and CEO. $470M+ is already in the numbers strip, the work intro and the
+ * story, so don't add it anywhere else. Older versions are in src/split-test, shown at
+ * /homepage-split-test/, which nothing links to and search engines are told to skip.
+ */
+
 /** Headings and paragraphs. In `story`, **two stars** make bold and *one star* makes italics */
 export const COPY = {
   heroTitle: 'Fractional CTO & practical internal AI transformation.',
   heroLead:
-    'I’m Arthur Fox, a software engineer and multi-time startup CEO behind YieldSeeker, TokenPage, and Teya’s first engineering team. Having run product, sales, and marketing in my own businesses, I help founders ship hard software and build internal AI workflows around real commercial bottlenecks.',
-  heroNote: 'Direct founder-to-founder engagements · Scoped on a first call',
-  servicesTitle: 'Two practices, one hands-on builder.',
+    'I’m Arthur Fox, a founder and CEO with an engineer’s background. I built Teya’s first engineering team, then co-founded TokenPage and YieldSeeker, where I’ve hired the team, found the customers and shipped the product. I help founders ship hard software and put AI to work inside their business.',
+  heroNote: 'Founder to founder: you work directly with me, from the first call to launch.',
+  servicesTitle: 'Two practices, one founder who still builds.',
   servicesLead:
-    'Whether you need a new product built from scratch or want your team getting real day-to-day value out of AI, I work directly alongside you to get it built and running.',
+    'I can lead your engineering, build your product, or put AI to work inside your business. Either way, you work with me directly.',
   aiTitle: 'What internal AI actually looks like inside a team.',
   aiLead:
-    'Instead of another chat window nobody opens, we wire focused agents and automations into the tools your team already lives in every day.',
-  workTitle: 'Real products shipped across AI, fintech, games, and Web3.',
+    'It works inside the tools your team already uses, so there’s no new app to remember to open. My own DeFi newsletter already works this way, running itself five days a week with no human input.',
+  workTitle: 'Real products shipped across AI, fintech, games and Web3.',
   workLead:
-    'Over a decade of live launches, from PlayStation launch titles and Teya’s early fintech scaling to autonomous financial agents moving $470M+ onchain.',
+    'Over a decade of live launches: a PlayStation VR launch title, the first engineering team at Teya (now valued at $9B+), and AI agents that have moved $470M+ onchain.',
   experimentsLead: 'Games, apps, music and video I make for myself, outside client work.',
   processTitle: 'Direct, fast, and easy to work with.',
   processLead:
-    'No layers of account managers and no vague roadmaps. Clear scope up front, weekly working builds, and clean handover so your team owns what we ship.',
-  engagementLead: 'Every engagement is scoped directly with you on a first call.',
+    'No account managers and no vague roadmaps. You deal with me, you see working software every week, and your team owns everything at the end.',
+  engagementLead: 'We’ll work out which one fits on the first call.',
   testimonialsTitle: 'From founders and teams I’ve built with.',
   testimonialsLead:
-    'Feedback from clients and partners across YieldSeeker and TokenPage, from multi-million token launches to weekend MVPs and first-of-their-kind mints.',
+    'From multi-million dollar token launches to weekend MVPs and first-of-their-kind mints, for clients and partners of TokenPage and YieldSeeker.',
   writingTitle: '~40,000 readers across two newsletters.',
   writingLead:
-    'I write regularly to explain complex technical and financial ideas clearly. Good technical leadership is as much about clear communication as it is about code.',
-  aboutTitle: 'An engineer’s depth, with a founder’s view of the whole business.',
+    'I explain technical and financial ideas in plain English. It’s the same skill I bring when a founder has a technical decision to make.',
+  aboutTitle: 'A founder and CEO who still writes the code.',
   approach:
-    'Most technical consultants understand the code or understand the commercial pressure, rarely both. Having built engineering teams from scratch and run product, sales, and marketing as a CEO myself, I focus on shipping what actually moves the business forward.',
+    'Most technical consultants know the code or the commercial side, but rarely both. I’ve built engineering teams from scratch and had to find the customers too, so I start with what will move your business forward.',
   story: [
-    'I studied Computing at **Imperial College London** (Masters in Computer Science, First Class Honours) and started my career at **Sony PlayStation’s London Studio**. I worked on *Wonderbook: Book of Spells* and then spent three years helping take *PlayStation VR Worlds* from early prototypes to a global launch title. Working on real-time console games taught me to care deeply about reliability, performance, and finishing what you start.',
-    'From Sony I moved into startups. I co-founded the 360° VR video platform VReel, built coinnodes.io during the 2018 crypto cycle, and joined **Teya** as Employee #8 to build its first engineering team as the payments company grew into a multi-billion dollar business.',
-    'In 2021 I co-founded **TokenPage**, building web apps, smart contracts, and MVPs for teams including Sensay, Zen Academy, Cameo, Frontdoor, and SwapShop. Today I also run **YieldSeeker** as co-founder and CEO, where our autonomous AI agents have processed over $470M in onchain volume across 280,000+ transactions.',
-    'Running my own companies has meant spending just as much time on the commercial side: talking to customers, running sales and marketing, and dealing with messy day-to-day operations. That mix is what I bring into every Fractional CTO and AI engagement: straight talk, practical systems, and software built to hold up.',
+    'I studied Computing at **Imperial College London** and started out at **Sony PlayStation’s London Studio**. I worked on *Wonderbook: Book of Spells*, then spent three years taking *PlayStation VR Worlds* from early prototypes to a global launch. Console games taught me to care about performance and to finish what I start.',
+    'Then I moved into startups. I co-founded VReel, a 360° VR video platform, and built coinnodes.io during the 2018 crypto cycle. I joined **Teya** as employee number eight and built its first engineering team. It’s now a decacorn.',
+    'In 2021 I co-founded **TokenPage**, which has shipped more than 20 products, for clients including Sensay, Cameo and Zen Academy. Today I also run **YieldSeeker**, whose AI agents have moved over $470M across more than 280,000 transactions, all on their own.',
+    'Running my own companies means I’ve spent as much time with customers and day-to-day operations as I have with code. I bring both to every project.',
   ],
-  faqLead: 'Straight answers on how engagements work, who you work with, and how we get started.',
-  closingTitle: 'Building something important, or ready to put AI to work inside your team?',
+  faqLead: 'How I work, who you’ll work with, and how to get started.',
+  closingTitle: 'Something to build, or work you’d rather hand to AI?',
   closingLead:
-    'Book a 30-minute discovery call directly with me. We’ll talk through what you’re trying to ship, where your team is losing time, and whether I’m the right fit to help.',
+    'Book 30 minutes with me. We’ll talk about what you’re building, where your team is losing time, and whether I’m the right person to help.',
 };
 
 export const HERO_LEDGER: ProofStat[] = [
@@ -178,27 +185,25 @@ export const PRACTICES: Practice[] = [
     visual: 'software',
     title: 'Fractional CTO & Software Delivery',
     summary:
-      'Hands-on technical leadership and full-stack engineering for founders who need critical products built properly, from early launches to unblocking stalled roadmaps.',
+      'For founders who need to launch something important, or get a stuck product moving again. I’ve been in that seat myself.',
     capabilities: [
       {
         heading: 'Fractional CTO & technical direction',
         detail:
-          'Owning architecture, hiring standards, vendor calls, and engineering priorities alongside founders so technical decisions match commercial goals.',
+          'I own your architecture, engineering priorities and hiring standards, so technical decisions serve the business.',
       },
       {
-        heading: '0 → 1 product builds & MVPs',
-        detail:
-          'Scoping carefully, cutting unnecessary complexity, and shipping working production software in weeks rather than quarters.',
+        heading: '0 → 1 products & MVPs',
+        detail: 'We agree on the smallest version worth launching, then get it in front of real customers.',
       },
       {
         heading: 'High-stakes systems & Web3',
         detail:
-          'Full-stack web apps, smart contracts, cross-chain launches, and security-first execution paths where mistakes are expensive.',
+          'Web apps and smart contracts, including launches across several chains, where a mistake is expensive.',
       },
       {
         heading: 'Unblocking engineering teams',
-        detail:
-          'Stepping directly into existing codebases, auditing bottlenecks, and raising delivery speed alongside your in-house developers.',
+        detail: 'I get into the code with your engineers, find what’s slowing them down, and fix it.',
       },
     ],
   },
@@ -207,27 +212,25 @@ export const PRACTICES: Practice[] = [
     visual: 'ai',
     title: 'Internal AI Transformation',
     summary:
-      'Because I have run product, sales, marketing, and operations as a startup CEO myself, I know first-hand where teams lose hours and build practical AI workflows that fit how they actually work.',
+      'I’ve run product, sales, marketing and operations as a CEO, so I know where teams lose hours. I build AI that takes on that work reliably, and I already run parts of my own businesses this way.',
     capabilities: [
       {
-        heading: 'Workflow audits rooted in real ops',
-        detail:
-          'Finding where sales, research, marketing, and ops teams burn time on manual work, then prioritising the automations with the clearest payback.',
+        heading: 'Finding what’s worth automating',
+        detail: 'We list where the hours go, then start with the tasks that will pay back fastest.',
       },
       {
-        heading: 'Custom internal agents & automations',
+        heading: 'Custom agents & automations',
         detail:
-          'Reliable agents connected to your CRM, docs, Slack, and data, with clear human approval steps wherever judgement matters.',
+          'AI agents connected to your CRM, documents, Slack and data, with a person approving anything that needs judgement.',
       },
       {
-        heading: 'Production guardrails & safety',
+        heading: 'Safety from the start',
         detail:
-          'Drawing on lessons from running autonomous financial agents 24/7: scoped permissions, audit logs, evals, and predictable failure modes.',
+          'My own agents handle real money around the clock. Yours get the same tight permissions, logs and testing.',
       },
       {
-        heading: 'Team enablement & handover',
-        detail:
-          'Hands-on workshops, internal playbooks, and AI-assisted development practices so your team owns and extends everything after handover.',
+        heading: 'Training & handover',
+        detail: 'I teach your team to run the system and add to it, so you don’t depend on me.',
       },
     ],
   },
@@ -236,38 +239,38 @@ export const PRACTICES: Practice[] = [
 export const AI_IN_PRACTICE: AiPracticeCard[] = [
   {
     num: '01',
-    title: 'Sales & Research Ops',
-    tag: 'COMMERCIAL WORKFLOWS',
+    title: 'Sales & research',
+    tag: 'SALES',
     summary:
-      'Cut hours of manual prep before every call and campaign. Agents research accounts, enrich your CRM, and surface the right context before your team opens their laptop.',
+      'Before each call, your team gets a short brief on the person and their company, without anyone having to research it.',
     examples: [
-      'Automated prospect & account briefs before sales calls',
-      'CRM enrichment, lead scoring, and clean follow-up drafts',
-      'Competitor, market, and customer research compiled on a schedule',
+      'New leads are researched, scored and added to your CRM',
+      'Follow-up emails are drafted and ready to check',
+      'Competitor and market research arrives on a schedule',
     ],
   },
   {
     num: '02',
-    title: 'Internal Knowledge & Reporting',
-    tag: 'OPS & LEADERSHIP',
+    title: 'Knowledge & reporting',
+    tag: 'OPERATIONS',
     summary:
-      'Stop hunting through Slack threads, spreadsheets, and scattered Notion pages. Connect your internal tools so answers and weekly updates arrive automatically.',
+      'Your Monday report is waiting for you, with the numbers and decisions that were scattered across Slack, Notion and spreadsheets.',
     examples: [
-      'Internal agents wired into Notion, Slack, email, and core metrics',
-      'Automated weekly leadership digests and KPI summaries',
-      'Structured approval checkpoints and full audit logs built in',
+      'Ask a question and get the answer from your own documents',
+      'Leaders get a weekly summary without anyone writing it',
+      'A person approves the important steps, and everything is logged',
     ],
   },
   {
     num: '03',
-    title: 'Engineering Velocity',
+    title: 'Engineering speed',
     tag: 'PRODUCT & TECH',
     summary:
-      'Equip a small engineering team to ship like a much larger one, using modern AI-assisted coding workflows, automated QA, and bespoke internal tools.',
+      'A small engineering team can ship like a much larger one, because AI takes the routine checks and first drafts.',
     examples: [
-      'Repo-aware AI coding standards, review checks, and test generation',
-      'Automated Playwright visual & regression checks on every release',
-      'Fast internal dashboards and ops tools built in days, not sprints',
+      'AI that knows your code helps write and review changes',
+      'Every release is checked automatically for anything that broke',
+      'Internal tools and dashboards get built in days',
     ],
   },
 ];
@@ -278,9 +281,9 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     name: 'YieldSeeker',
     category: 'AI & Agents',
     role: 'Co-founder & CEO',
-    metric: '$470M+ agent-led volume · 280k+ txs',
+    metric: '280,000+ transactions made by AI agents',
     summary:
-      'Autonomous AI agents managing onchain yield and borrowing on Base inside isolated, non-custodial smart wallets. Started as an ETHGlobal Agentic Ethereum prize winner (Coinbase Developer Platform AgentKit) and accepted into the Circle Alliance.',
+      'AI agents that manage people’s yield and borrowing on Base, day and night, each in a wallet only its owner controls. It began as a prize winner at ETHGlobal’s Agentic Ethereum and is now part of the Circle Alliance.',
     tags: ['AI Agents', 'DeFi', 'Coinbase TEE', 'Base'],
     image: 'projects/yieldseeker.png',
     imageAlt: 'YieldSeeker live web application',
@@ -293,7 +296,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     role: 'Co-founder',
     metric: '20+ shipped products · Studio behind YieldSeeker',
     summary:
-      'Senior product and engineering studio building AI and crypto software for founders, brands, and institutions. Partnered with teams including Sensay, Zen Academy, Cameo, Frontdoor, and SwapShop from spec through launch day.',
+      'We design and build AI and crypto products for founders and brands, from first spec to launch day. Clients include Sensay, Zen Academy, Cameo, Frontdoor and SwapShop.',
     tags: ['Product Studio', 'AI & Web3', 'Smart Contracts', 'Full-Stack'],
     image: 'projects/tokenpage.png',
     imageAlt: 'TokenPage product and engineering studio',
@@ -306,7 +309,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     role: 'Employee #8 · Engineering Leader',
     metric: 'Decacorn · Multi-billion dollar valuation',
     summary:
-      'Joined at the ground floor of the European payments and point-of-sale fintech (formerly SaltPay) and built the company’s first engineering team across core product delivery and technical hiring during rapid international growth.',
+      'I joined the European payments company (then called SaltPay) as its eighth employee, built its first engineering team, and led the technical hiring as it expanded into new countries.',
     tags: ['Fintech', 'Payments & POS', '0 → 1 Team', 'Scale'],
     image: 'projects/teya.png',
     imageAlt: 'Teya logo and point-of-sale card terminal',
@@ -319,7 +322,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     role: 'Software Engineer · Sony London Studio',
     metric: 'PS VR launch title · 4 shipped games',
     summary:
-      'Engineered PlayStation VR Worlds from early concept through global launch, contributing across The Deep, Street Luge, The London Heist, and Scavengers Odyssey, following earlier work on Wonderbook: Book of Spells.',
+      'I worked on PlayStation VR Worlds from early concept to global launch, across The Deep, Street Luge, The London Heist and Scavengers Odyssey. Before that, I worked on Wonderbook: Book of Spells.',
     tags: ['C++', 'PlayStation VR', 'Real-Time Systems', 'Sony'],
     image: 'projects/psvr.png',
     imageAlt: 'Sony PlayStation VR Worlds official game artwork',
@@ -332,7 +335,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     role: 'Creator & Builder',
     metric: '50+ country packs · 114+ daily builds',
     summary:
-      'Interactive visual history explorer spanning the Big Bang to the age of AI. Built with Vite, a custom high-performance HTML5 canvas timeline, an interactive 3D historical globe, and an AI-assisted daily build loop.',
+      'Explore history from the Big Bang to the age of AI, on a timeline and a 3D globe. AI researches and builds the updates every day. I approve them before anything goes live.',
     tags: ['Vite', '3D Globe', 'Canvas', 'AI-Assisted Dev'],
     image: 'projects/everything-timeline-globe.png',
     imageAlt: 'The Everything Timeline 3D historical globe view',
@@ -345,7 +348,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     role: 'Lead Delivery via TokenPage',
     metric: '$3M+ raised · 3 chains',
     summary:
-      'Partnered from pre-conception through launch to design, build, and deploy Sensay’s ecosystem token and extend it cross-chain across Ethereum, Base, and Arbitrum via LayerZero, with zero margin for error on launch day.',
+      'We worked with Sensay from before the token existed to launch day, then took it from Ethereum to Base and Arbitrum. You only get one go at a launch like this, and it raised over $3M.',
     tags: ['Cross-Chain', 'LayerZero', 'Token Launch', 'Smart Contracts'],
     image: 'projects/sensay.jpg',
     imageAlt: 'Sensay cross-chain token launch',
@@ -472,27 +475,23 @@ export const LEDGER_PROJECTS: SecondaryProject[] = [
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     num: '01',
-    title: 'Discovery',
-    detail:
-      'A direct 30-minute call to understand the business goal, technical reality, and where time or delivery is getting stuck.',
+    title: 'First call',
+    detail: 'In 30 minutes we work out the goal, the limits and what’s getting in the way.',
   },
   {
     num: '02',
-    title: 'Scope & Architecture',
-    detail:
-      'A clear written plan covering milestones, system design, trade-offs, and what we will deliberately leave out.',
+    title: 'Plan',
+    detail: 'You get a written plan: the milestones, the main technical choices, and what we’ll leave out.',
   },
   {
     num: '03',
-    title: 'Build & Ship',
-    detail:
-      'Short iterations with real working software in front of you every week, instead of black-box months or endless slide decks.',
+    title: 'Build',
+    detail: 'You see working software every week, and tell me what to change while it’s still easy to change.',
   },
   {
     num: '04',
-    title: 'Handover & Ownership',
-    detail:
-      'Clean repositories, plain documentation, and team walkthroughs so your people own and run everything independently.',
+    title: 'Handover',
+    detail: 'Your team gets the code, clear documentation and a walkthrough, and can carry on without me.',
   },
 ];
 
@@ -501,15 +500,14 @@ export const ENGAGEMENT_FORMATS: EngagementFormat[] = [
     num: '01',
     tag: 'Project build',
     title: 'Hands-on Build Sprint',
-    headline: 'A defined product or internal AI system, from idea to live.',
+    headline: 'A 0 → 1 product or internal AI system, live in weeks, not quarters.',
     fit: 'Focused delivery',
-    description:
-      'We scope it tightly, build it properly, and get it running in production with clean handover so your team owns it from day one.',
+    description: 'I scope it, build it and get it into production, and your team owns it from day one.',
     highlights: [
-      '0 → 1 product builds, MVPs, or high-stakes launches',
-      'End-to-end internal AI agents and automated team workflows',
-      'Weekly working builds, clear milestones, and launch support',
-      'Full documentation and handover to your team',
+      'New products, MVPs and high-stakes launches',
+      'AI agents and automations that run inside your business',
+      'Working software in front of you every week',
+      'Launch support, documentation and full handover',
     ],
     ctaLabel: 'Discuss a build sprint',
   },
@@ -517,15 +515,14 @@ export const ENGAGEMENT_FORMATS: EngagementFormat[] = [
     num: '02',
     tag: 'Ongoing partner',
     title: 'Fractional CTO & Ongoing Partner',
-    headline: 'Embedded technical and AI leadership alongside your team.',
+    headline: 'A technical leader who’s been a founder, inside your team.',
     fit: 'Typically 1–2 days / week',
-    description:
-      'I join your leadership rhythm to own architecture, unblock engineers, and steadily roll out internal AI workflows across the business.',
+    description: 'I own the architecture, unblock your engineers, help you hire, and roll out AI across the business.',
     highlights: [
-      'Direct technical partner in founder, product, and hiring decisions',
-      'Hands-on architecture, code review, and unblocking delivery',
-      'Continuous rollout and tuning of internal AI systems as you grow',
-      'Flexible cadence that scales with your roadmap',
+      'A direct partner on product, hiring and founder decisions',
+      'Hands-on architecture and code reviews',
+      'New AI systems added and improved as you grow',
+      'More or less of my time as your plans change',
     ],
     ctaLabel: 'Explore an ongoing partnership',
   },
@@ -612,18 +609,18 @@ export const PUBLICATIONS: Publication[] = [
   {
     name: 'A Fox in Web3',
     subscribers: '~20,000 subscribers',
-    cadence: 'Long-form essays & deep dives',
+    cadence: 'Essays',
     description:
-      'Plain-English writing on Web3 products, startup building, and emerging technology, read by founders, engineers, and investors across the space.',
+      'Plain-English essays on Web3, startups and new technology, read by founders, engineers and investors.',
     image: 'projects/substack-web3.png',
     url: 'https://afoxinweb3.tokenpage.xyz',
   },
   {
-    name: "A Fox's DeFi Daily",
+    name: 'A Fox\'s DeFi Daily',
     subscribers: '~20,000 subscribers',
-    cadence: 'Daily market & yield briefing',
+    cadence: 'Five days a week',
     description:
-      'A concise daily rundown of DeFi markets, protocols, and stablecoin yields, powered in part by the same AI-assisted research workflows I build for teams.',
+      'A short round-up of DeFi markets and stablecoin yields. It runs itself: AI researches and writes it with no human input.',
     image: 'projects/substack-defi.png',
     url: 'https://afoxsdefidaily.substack.com',
   },
@@ -631,34 +628,34 @@ export const PUBLICATIONS: Publication[] = [
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: 'Do I work with you directly, or get handed off to junior contractors?',
+    question: 'Will I work with you, or be handed to someone junior?',
     answer:
-      'You work directly with me from the first call through delivery. On larger full-stack or smart-contract builds where extra engineering bandwidth makes sense, I can also bring in my co-founder and trusted senior collaborators through TokenPage, always transparently and with me accountable for the outcome.',
+      'You work with me from the first call to the last. On bigger builds I may bring in my co-founder or senior people I trust from TokenPage. I’ll always tell you first, and I stay responsible for the result.',
   },
   {
-    question: 'What does “internal AI transformation” look like in practice?',
+    question: 'What does “internal AI transformation” mean in practice?',
     answer:
-      'Usually we start by looking at where your team loses the most hours across sales, research, operations, reporting, or engineering. From there I build and wire up practical agents and automations inside the tools you already use (CRM, Notion, Slack, email, codebases), add clear approval steps and safety checks, and train your team to run and extend them.',
+      'We look at where your team loses the most hours, in sales, research, operations, reporting or engineering. I build agents for those jobs inside the tools you already use, and train your team to run them. Some can run alone, like my DeFi newsletter. Others should wait for a person: The Everything Timeline updates itself, but I approve every change before it goes live.',
   },
   {
-    question: 'Do you only work with crypto or Web3 companies?',
+    question: 'Do you only work with crypto companies?',
     answer:
-      'No. My background spans Sony PlayStation, payments fintech at Teya, consumer software, and AI systems alongside Web3. I work with founders and teams in any sector where solid engineering and practical internal AI make a measurable difference.',
+      'No. I’ve worked in games at Sony PlayStation, payments at Teya, consumer software and AI, as well as Web3. I’m happy in any industry where good software or AI would make a clear difference.',
   },
   {
-    question: 'Can you work alongside our existing engineering or ops team?',
+    question: 'Can you work with our existing team?',
     answer:
-      'Yes, most engagements are collaborative. I am comfortable embedding with an in-house team as a Fractional CTO, partnering with a non-technical founder to build a v1, or working with department leads to roll out internal AI workflows without disrupting day-to-day operations.',
+      'Yes, most of my work is alongside a team. I can join your engineers as a fractional CTO, build a first version with a non-technical founder, or help department leads bring in AI without disrupting their week.',
   },
   {
-    question: 'How are engagements scoped and priced?',
+    question: 'How is the work scoped and priced?',
     answer:
-      'Every engagement is scoped after an initial discovery call, either as a focused Hands-on Build Sprint or a Fractional CTO & Ongoing Partner arrangement (typically 1–2 days per week). We agree clear deliverables and timelines upfront before writing a line of code.',
+      'We start with a call. After that it’s either a build sprint or an ongoing fractional CTO role, usually one or two days a week. We agree what you’ll get, by when, before I write any code.',
   },
   {
-    question: 'How quickly can we get started?',
+    question: 'How soon can we start?',
     answer:
-      'I take on a small number of engagements at a time alongside running YieldSeeker. Book a 30-minute discovery call via Calendly or email arthur@tokenpage.xyz with a few lines on what you are building, and I will tell you straight away whether I can help and when I can start.',
+      'I take on a few projects at a time alongside YieldSeeker. Book a 30-minute call, or email arthur@tokenpage.xyz with a few lines about what you’re building. I’ll tell you straight away if I can help and when I could start.',
   },
 ];
 

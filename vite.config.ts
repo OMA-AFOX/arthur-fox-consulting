@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rollupOptions: {
-      input: { main: 'index.html', experiments: 'experiments/index.html', compare: 'compare/index.html', compareNew: 'compare/new/index.html', compareLatest: 'compare/latest/index.html' },
+      input: { main: 'index.html', experiments: 'experiments/index.html', splitTest: 'homepage-split-test/index.html', splitTestV1: 'homepage-split-test/v1/index.html', splitTestV1_1: 'homepage-split-test/v1.1/index.html' },
     },
   },
 });

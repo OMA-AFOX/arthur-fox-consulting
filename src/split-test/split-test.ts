@@ -1,7 +1,7 @@
 // Shows one or two versions of the main page, keeping both at the same place as you scroll.
 const frames = [...document.querySelectorAll('iframe')];
 const picks = [...document.querySelectorAll<HTMLSelectElement>('section select')];
-const PAGES: Record<string, string> = { current: '/', new: '/compare/new/', latest: '/compare/latest/' };
+const PAGES: Record<string, string> = { v1: '/homepage-split-test/v1/', 'v1.1': '/homepage-split-test/v1.1/', current: '/' };
 const select = document.querySelector<HTMLSelectElement>('#jump')!;
 const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-to]')];
 const IDS = ['top', 'services', 'ai-in-practice', 'work', 'engagement', 'testimonials', 'writing', 'about', 'faq', 'end'];
@@ -17,7 +17,7 @@ function go(frame: HTMLIFrameElement) {
   const at = stops(frame), i = IDS.indexOf(place.id);
   frame.contentWindow!.scrollTo({ top: at[i] + (at[i + 1] - at[i]) * place.part, behavior: 'instant' });
 }
-let pair = ['current', 'latest'];
+let pair = ['v1', 'current'];
 function load(i: number, version: string) {
   picks[i].value = version;
   if (frames[i].dataset.version === version) return;
@@ -56,4 +56,4 @@ for (const frame of frames) {
 select.addEventListener('change', () => { place = { id: select.value, part: 0 }; leader = null; frames.forEach(go); });
 for (const b of buttons) b.addEventListener('click', () => show(b.dataset.to!));
 picks.forEach((pick, i) => pick.addEventListener('change', () => { pair[i] = pick.value; leader = null; load(i, pick.value); }));
-show(innerWidth > 760 ? 'both' : 'latest');
+show(innerWidth > 760 ? 'both' : 'current');

@@ -4,11 +4,11 @@ import '../index.css';
 import '../theme.css';
 import App from '../App';
 import { ContentContext } from '../useContent';
-import { draft } from './draft';
+import { v1 } from './v1';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ContentContext.Provider value={draft}>
+    <ContentContext.Provider value={v1}>
       <App />
     </ContentContext.Provider>
   </StrictMode>,

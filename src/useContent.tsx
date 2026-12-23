@@ -3,7 +3,7 @@ import * as current from './data/content';
 
 export type Content = typeof current;
 
-/** The wording the page uses. Wrap the page in a provider to try another version of it (see src/compare) */
+/** The wording the page uses. Wrap the page in a provider to try another version of it (see src/split-test) */
 export const ContentContext = createContext<Content>(current);
 export const useContent = () => useContext(ContentContext);
 

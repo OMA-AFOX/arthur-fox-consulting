@@ -1,11 +1,7 @@
-import * as current from '../data/content';
+import { v1 } from './v1';
 import type { Content } from '../useContent';
 
-/**
- * The third version of the wording: shorter and plainer, with the same sections and layout.
- * To use it, copy these values over the ones in src/data/content.ts and delete src/compare,
- * compare/ and their lines in vite.config.ts.
- */
+/** v1.1: a shorter, plainer rewrite of v1. It was never the main page. */
 type Words = Partial<Record<string, string>>;
 /** Same item, new summary */
 const reword = <T extends object>(items: T[], changes: Partial<T>[]): T[] => items.map((item, i) => ({ ...item, ...changes[i] }));
@@ -18,10 +14,10 @@ const summaries: Words = {
   sensay: 'We worked with Sensay from before the token existed to launch day, then took it from Ethereum to Base and Arbitrum. A launch like this only gets one go, so we planned for no mistakes.',
 };
 
-export const draft: Content = {
-  ...current,
+export const v1_1: Content = {
+  ...v1,
   COPY: {
-    ...current.COPY,
+    ...v1.COPY,
     heroTitle: 'Fractional CTO & internal AI transformation.',
     heroLead:
       'I’m Arthur Fox. I built Teya’s first engineering team and co-founded TokenPage and YieldSeeker, where I’ve run product, sales and marketing as well as the code. I help founders ship software and use AI to take repetitive work off their teams.',
@@ -52,7 +48,7 @@ export const draft: Content = {
   },
   PRACTICES: [
     {
-      ...current.PRACTICES[0],
+      ...v1.PRACTICES[0],
       summary: 'For founders who need to launch a product or get a stuck one moving again.',
       capabilities: [
         { heading: 'Fractional CTO & technical direction', detail: 'I help you decide what to build, who to hire and when to use outside help.' },
@@ -62,7 +58,7 @@ export const draft: Content = {
       ],
     },
     {
-      ...current.PRACTICES[1],
+      ...v1.PRACTICES[1],
       summary: 'I’ve run sales, marketing and operations myself, so I start with the work your team repeats every week.',
       capabilities: [
         { heading: 'Finding what’s worth automating', detail: 'We list where the hours go, then start with the tasks that will pay back fastest.' },
@@ -72,7 +68,7 @@ export const draft: Content = {
       ],
     },
   ],
-  AI_IN_PRACTICE: reword(current.AI_IN_PRACTICE, [
+  AI_IN_PRACTICE: reword(v1.AI_IN_PRACTICE, [
     {
       title: 'Sales & research',
       tag: 'SALES',
@@ -92,14 +88,14 @@ export const draft: Content = {
       examples: ['AI that knows your code helps write and review changes', 'Every release is checked automatically for anything that broke', 'Internal tools and dashboards get built in days'],
     },
   ]),
-  FLAGSHIP_PROJECTS: current.FLAGSHIP_PROJECTS.map((p) => ({ ...p, summary: summaries[p.id] ?? p.summary })),
-  PROCESS_STEPS: reword(current.PROCESS_STEPS, [
+  FLAGSHIP_PROJECTS: v1.FLAGSHIP_PROJECTS.map((p) => ({ ...p, summary: summaries[p.id] ?? p.summary })),
+  PROCESS_STEPS: reword(v1.PROCESS_STEPS, [
     { title: 'First call', detail: 'In 30 minutes we work out the goal, the limits and what’s getting in the way.' },
     { title: 'Plan', detail: 'I write down the milestones, the main technical choices and what we’ll leave out.' },
     { title: 'Build', detail: 'You see working software every week and tell me what to change.' },
     { title: 'Handover', detail: 'Your team gets the code, clear documentation and a walkthrough.' },
   ]),
-  ENGAGEMENT_FORMATS: reword(current.ENGAGEMENT_FORMATS, [
+  ENGAGEMENT_FORMATS: reword(v1.ENGAGEMENT_FORMATS, [
     {
       title: 'Build sprint',
       headline: 'One product or internal AI system, from idea to live.',
@@ -113,7 +109,7 @@ export const draft: Content = {
       highlights: ['A technical partner for product and hiring decisions', 'Hands-on help with architecture and code reviews', 'AI rolled out across the business, a step at a time', 'More or less of my time as your plans change'],
     },
   ]),
-  PUBLICATIONS: reword(current.PUBLICATIONS, [
+  PUBLICATIONS: reword(v1.PUBLICATIONS, [
     { cadence: 'Essays', description: 'Plain-English essays on Web3, startups and new technology, read by founders, engineers and investors.' },
     { cadence: 'Daily briefing', description: 'A short daily round-up of DeFi markets and stablecoin yields. I make it with the same kind of AI research tools I build for teams.' },
   ]),
