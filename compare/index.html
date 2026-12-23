@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Compare the wording | Arthur Fox</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/fox-icon.svg" />
+    <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; }
+      body { display: flex; flex-direction: column; font: 500 15px/1.4 'Host Grotesk', system-ui, sans-serif; background: #0b1a3a; color: #fff; }
+      header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 16px; }
+      h1 { margin: 0; font-size: 16px; font-weight: 600; }
+      .views { display: flex; gap: 4px; padding: 4px; background: #ffffff1f; border-radius: 6px; }
+      button, select { font: inherit; color: #fff; background: none; border: 0; border-radius: 4px; padding: 8px 14px; cursor: pointer; }
+      button[aria-pressed='true'] { background: #fff; color: #142c63; }
+      select { background: #ffffff1f; } option { color: #142c63; }
+      :is(button, select):focus-visible { outline: 2px solid #8ab8ff; outline-offset: 2px; }
+      main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; min-height: 0; }
+      section { display: flex; flex-direction: column; min-width: 0; background: #fff; }
+      section p { margin: 0; padding: 7px 16px; background: #e9f0fe; color: #142c63; font-weight: 600; }
+      iframe { flex: 1; width: 100%; border: 0; }
+      body[data-view='current'] #b, body[data-view='new'] #a { display: none; }
+      body:not([data-view='both']) main { grid-template-columns: 1fr; }
+      @media (max-width: 760px) { h1, [data-to='both'] { display: none; } header { padding: 8px; } button { padding: 8px 12px; } select { max-width: 42vw; } }
+    </style>
+    <script type="module" crossorigin src="/assets/compare-DhM87KAz.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  </head>
+  <body data-view="both">
+    <header>
+      <h1>Compare the wording</h1>
+      <div class="views" role="group" aria-label="Which version to show">
+        <button type="button" data-to="current">Current</button>
+        <button type="button" data-to="new">New</button>
+        <button type="button" data-to="both">Side by side</button>
+      </div>
+      <select aria-label="Go to a section">
+        <option value="top">Opening</option><option value="services">Services</option><option value="ai-in-practice">AI in practice</option><option value="work">Work</option><option value="engagement">How I work</option><option value="testimonials">Testimonials</option><option value="writing">Writing</option><option value="about">About</option><option value="faq">FAQ</option><option value="end">Closing</option>
+      </select>
+    </header>
+    <main>
+      <section id="a"><p>Current <span></span></p><iframe src="/" title="Current version"></iframe></section>
+      <section id="b"><p>New <span></span></p><iframe src="/compare/new/" title="New version"></iframe></section>
+    </main>
+  </body>
+</html>
