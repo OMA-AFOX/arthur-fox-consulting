@@ -24,6 +24,10 @@ function addPreview(file, [, slug, name, description]) {
   writeFileSync(file, html.replace('</title>', () => `</title>\n${meta}\n<meta name="twitter:card" content="summary_large_image" />`));
 }
 
+// The games share one scoreboard button, kept in scores/client.js
+const scoresUrl = /SCORES_URL = '([^']*)'/.exec(readFileSync('src/data/scores.ts', 'utf8'))[1];
+const scoreboard = readFileSync('scores/client.js', 'utf8').replace('__SCORES_URL__', scoresUrl);
+
 const work = mkdtempSync(join(tmpdir(), 'experiments-'));
 try {
   for (const entry of entries) {
@@ -33,6 +37,7 @@ try {
     if (!existsSync(join(from, 'index.html'))) throw new Error(`${slug} has no index.html`);
     rmSync(to, { recursive: true, force: true });
     cpSync(from, to, { recursive: true, filter: (path) => path === from || !skip(path) });
+    if (existsSync(join(to, 'scores.js')) && scoresUrl) writeFileSync(join(to, 'scores.js'), scoreboard);
     addPreview(join(to, 'index.html'), entry);
     console.log(`experiments/${slug}/`);
   }

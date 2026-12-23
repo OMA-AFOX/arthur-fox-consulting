@@ -1,0 +1,9 @@
+{
+  // Published by Cloudflare whenever the scores folder changes on main. The database is created on first publish.
+  "name": "afox-scores",
+  "main": "src/index.js",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": true,
+  "d1_databases": [{ "binding": "DB", "database_name": "afox-scores" }],
+  "observability": { "enabled": true }
+}
