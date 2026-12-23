@@ -22,6 +22,9 @@ const card = ({ slug, ...rest }: Entry): SecondaryProject => ({
 });
 
 export const GAMES = [
+  { slug: 'one-more-orbit', name: 'One More Orbit', outcome: 'Gravity arcade', description: 'Fly past planets using gravity and a tiny fuel tank. How far can you get?' },
+  { slug: 'dead-reckoning', name: 'Dead Reckoning', outcome: 'Map memory', description: 'Remember the pin. The map turns and zooms. Can you put it back in the right spot?' },
+  { slug: 'the-last-lighthouse', name: 'The Last Lighthouse', outcome: 'Coastal rescue', description: 'Guide ships through the reef with one beam. Every ship in the dark drifts towards danger.' },
   {
     slug: 'henhouse',
     name: 'Henhouse',
@@ -49,6 +52,9 @@ export const GAMES = [
 ].map(card);
 
 export const APPS = [
+  { slug: 'life-in-weeks', name: 'Life in Weeks', outcome: 'Personal calendar', description: 'See your life a week at a time. Mark the days that mattered and explore the years ahead.' },
+  { slug: 'meanwhile', name: 'Meanwhile', outcome: 'Living globe', description: 'Spin the globe, move through a day and find out who’s waking up on the other side.' },
+  { slug: 'the-scale-of-money', name: 'The Scale of Money', outcome: 'Visual calculator', description: 'Zoom from a dollar to a trillion. See how long it would take to earn, spend or count it.' },
   {
     slug: 'worth-automating',
     name: 'Worth Automating?',
