@@ -37,8 +37,10 @@ export const MUSIC = [
 ].map(extra);
 
 export const VIDEO = [
-  { path: 'tailwind/video', picture: 'tailwind-video', name: 'Tailwind: the launch video', outcome: 'Trailer, 30 seconds', description: 'Eight levels and one very cross crow, filmed in the game and cut to its own music.' },
-].map(extra);
+  { slug: 'yieldseeker-video', name: 'YieldSeeker: put an agent on it', outcome: 'Film, 38 seconds', description: 'Meet the AI agents that look after your yield, your loans and your portfolio.' },
+].map(card).concat([
+  { path: 'tailwind/video', picture: 'tailwind-video', name: 'Tailwind: the launch video', outcome: 'Trailer, 30 seconds', description: 'Eight levels and one very cross crow, filmed in the game. One tune passes from band to band as the levels change.' },
+].map(extra));
 
 export interface Highlight {
   kind: string;
@@ -55,6 +57,7 @@ export interface Highlight {
 export const HIGHLIGHTS: Highlight[] = [
   { path: 'tailwind', focus: '78%', kind: 'New game', name: 'Tailwind', line: 'A fox, an island and a crow who stole the wind.', cta: 'Play' },
   { path: 'tailwind/video', picture: 'tailwind-video', focus: '63%', kind: 'Video', name: 'Watch the Tailwind trailer', line: 'Thirty seconds, eight levels, one very cross crow.', cta: 'Watch' },
+  { path: 'yieldseeker-video', focus: '50%', kind: 'Video', name: 'YieldSeeker: put an agent on it', line: 'AI agents that look after your money while you sleep.', cta: 'Watch' },
   { path: 'crows-deck', focus: '46%', kind: 'New game', name: 'The Crow’s Deck', line: 'A memory game against a crow who cheats at cards.', cta: 'Play' },
   { path: 'ping', focus: '48%', kind: 'Game', name: 'Ping', line: 'It’s pitch black, you can only see by sonar, and something can hear you.', cta: 'Play' },
   { path: 'overlap', focus: '88%', kind: 'App', name: 'Overlap', line: 'Find a meeting time that’s kind to every city.', cta: 'Open' },
