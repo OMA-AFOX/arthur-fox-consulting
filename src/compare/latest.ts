@@ -4,6 +4,9 @@ import type { Content } from '../useContent';
 /**
  * The fourth version of the wording ("Latest" on /compare/): the shorter version, with the
  * stronger lines from the current page put back and proof added to the AI half.
+ * The rule: plain words, but every section carries a number, a name or Arthur's experience as a
+ * founder and CEO. $470M+ is already in the intro, the strip
+ * under it, the work intro and the story, so don't add it anywhere else.
  * To use it, copy these values over the ones in src/data/content.ts and delete src/compare,
  * compare/ and their lines in vite.config.ts.
  */
@@ -26,26 +29,28 @@ export const latest: Content = {
     ...draft.COPY,
     heroTitle: 'Fractional CTO & practical internal AI transformation.',
     heroLead:
-      'I’m Arthur Fox. I built Teya’s first engineering team, then co-founded TokenPage and YieldSeeker, where I’ve run product, sales and marketing as well as the code. I help founders ship hard software and hand their team’s repetitive work to AI.',
+      'I’m Arthur Fox, a founder and CEO with an engineer’s background. I built Teya’s first engineering team, then co-founded TokenPage and YieldSeeker, whose AI agents have moved $470M+. I’ve hired the team, found the customers and shipped the product, so I can help you do the same.',
     heroNote: 'Founder to founder: you work directly with me, from the first call to launch.',
     servicesTitle: 'Two practices, one hands-on builder.',
     servicesLead: 'I can lead your engineering, build your product, or put AI to work inside your business. Either way, you work with me directly.',
     aiTitle: 'What internal AI actually looks like inside a team.',
     aiLead:
       'It works inside the tools your team already uses, so there’s no new app to remember to open. My own DeFi newsletter already works this way, running itself five days a week with no human input.',
-    workLead: 'Games played on PlayStation VR, payments across Europe, and AI agents trusted with real money.',
+    workLead: 'Over a decade of live launches: a PlayStation VR launch title, the first engineering team at Teya (now valued at $9B+), and AI agents that have moved $470M+ onchain.',
     processTitle: 'Direct, fast, and easy to work with.',
     processLead: 'No account managers and no vague roadmaps. You deal with me, you see working software every week, and your team owns everything at the end.',
     engagementLead: 'We’ll work out which one fits on the first call.',
     testimonialsTitle: 'From founders and teams I’ve built with.',
+    testimonialsLead:
+      'From multi-million dollar token launches to weekend MVPs and first-of-their-kind mints, for clients and partners of TokenPage and YieldSeeker.',
     writingLead: 'I explain technical and financial ideas in plain English. It’s the same skill I bring when a founder has a technical decision to make.',
-    aboutTitle: 'An engineer who has also run the business.',
+    aboutTitle: 'A founder and CEO who still writes the code.',
     approach:
       'Most technical consultants know the code or the commercial side, but rarely both. I’ve built engineering teams from scratch and had to find the customers too, so I start with what will move your business forward.',
     story: [
       draft.COPY.story[0],
       'Then I moved into startups. I co-founded VReel, a 360° VR video platform, and built coinnodes.io during the 2018 crypto cycle. I joined **Teya** as employee number eight and built its first engineering team. It’s now a decacorn.',
-      'In 2021 I co-founded **TokenPage**, which has shipped more than 20 products, for clients including Sensay, Cameo and Zen Academy. Today I also run **YieldSeeker**, whose AI agents have made more than 280,000 transactions on their own.',
+      'In 2021 I co-founded **TokenPage**, which has shipped more than 20 products, for clients including Sensay, Cameo and Zen Academy. Today I also run **YieldSeeker**, whose AI agents have moved over $470M across more than 280,000 transactions, all on their own.',
       'Running my own companies means I’ve spent as much time with customers and day-to-day operations as I have with code. I bring both to every project.',
     ],
     closingTitle: 'Something to build, or work you’d rather hand to AI?',
@@ -54,17 +59,17 @@ export const latest: Content = {
   PRACTICES: [
     {
       ...draft.PRACTICES[0],
-      summary: 'For founders who need to launch something important, or get a stuck product moving again.',
+      summary: 'For founders who need to launch something important, or get a stuck product moving again. I’ve been in that seat myself.',
       capabilities: [
         { heading: 'Fractional CTO & technical direction', detail: 'I own your architecture, engineering priorities and hiring standards, so technical decisions serve the business.' },
-        { heading: '0 → 1 products & MVPs', detail: 'We agree on the smallest version worth launching, then get it live in weeks, not quarters.' },
+        { heading: '0 → 1 products & MVPs', detail: 'We agree on the smallest version worth launching, then get it in front of real customers.' },
         { heading: 'High-stakes systems & Web3', detail: 'Web apps and smart contracts, including launches across several chains, where a mistake is expensive.' },
         { heading: 'Unblocking engineering teams', detail: 'I get into the code with your engineers, find what’s slowing them down, and fix it.' },
       ],
     },
     {
       ...draft.PRACTICES[1],
-      summary: 'I start with the work your team repeats every week, and build AI that does it reliably. I already run parts of my own businesses like this.',
+      summary: 'I’ve run product, sales, marketing and operations as a CEO, so I know where teams lose hours. I build AI that takes on that work reliably, and I already run parts of my own businesses this way.',
       capabilities: [
         { heading: 'Finding what’s worth automating', detail: 'We list where the hours go, then start with the tasks that will pay back fastest.' },
         { heading: 'Custom agents & automations', detail: 'AI agents connected to your CRM, documents, Slack and data, with a person approving anything that needs judgement.' },
@@ -85,7 +90,11 @@ export const latest: Content = {
       summary: 'A small engineering team can ship like a much larger one, because AI takes the routine checks and first drafts.',
     },
   ]),
-  FLAGSHIP_PROJECTS: draft.FLAGSHIP_PROJECTS.map((p) => ({ ...p, summary: summaries[p.id] ?? p.summary })),
+  FLAGSHIP_PROJECTS: draft.FLAGSHIP_PROJECTS.map((p) => ({
+    ...p,
+    summary: summaries[p.id] ?? p.summary,
+    metric: p.id === 'yieldseeker' ? '280,000+ transactions made by AI agents' : p.metric, // $470M+ is in the line just above the cards
+  })),
   PROCESS_STEPS: reword(draft.PROCESS_STEPS, [
     null,
     { detail: 'You get a written plan: the milestones, the main technical choices, and what we’ll leave out.' },
@@ -93,11 +102,17 @@ export const latest: Content = {
     { detail: 'Your team gets the code, clear documentation and a walkthrough, and can carry on without me.' },
   ]),
   ENGAGEMENT_FORMATS: reword(draft.ENGAGEMENT_FORMATS, [
-    null,
+    {
+      title: 'Hands-on Build Sprint',
+      headline: 'A 0 → 1 product or internal AI system, live in weeks, not quarters.',
+      description: 'I scope it, build it and get it into production, and your team owns it from day one.',
+      highlights: ['New products, MVPs and high-stakes launches', 'AI agents and automations that run inside your business', 'Working software in front of you every week', 'Launch support, documentation and full handover'],
+    },
     {
       title: 'Fractional CTO & Ongoing Partner',
-      headline: 'Senior technical and AI leadership, part of the week.',
-      highlights: ['A technical partner for product and hiring decisions', 'Architecture, code reviews and unblocking your engineers', 'AI rolled out across the business, a step at a time', 'More or less of my time as your plans change'],
+      headline: 'A founder-level technical leader inside your team.',
+      description: 'I own the architecture, unblock your engineers, help you hire, and roll out AI across the business.',
+      highlights: ['A direct partner on product, hiring and founder decisions', 'Hands-on architecture and code reviews', 'New AI systems added and improved as you grow', 'More or less of my time as your plans change'],
     },
   ]),
   PUBLICATIONS: reword(draft.PUBLICATIONS, [
