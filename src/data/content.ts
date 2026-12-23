@@ -1,7 +1,13 @@
 export const CALENDLY_URL = 'https://calendly.com/arthur-fox';
 export const CONTACT_EMAIL = 'arthur@tokenpage.xyz';
 
-export type WorkCategory = 'AI & Agents' | 'Software & Web3' | 'Ventures';
+export type WorkCategory =
+  | 'AI & Agents'
+  | 'Product Studio'
+  | 'Fintech & Payments'
+  | 'Games & VR'
+  | 'Interactive Web'
+  | 'Web3 & Token Launch';
 
 export interface ProofStat {
   value: string;
@@ -242,7 +248,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
     id: 'tokenpage',
     name: 'TokenPage',
-    category: 'Ventures',
+    category: 'Product Studio',
     role: 'Co-founder',
     metric: '20+ shipped products · Studio behind YieldSeeker',
     summary:
@@ -255,7 +261,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
     id: 'teya',
     name: 'Teya',
-    category: 'Software & Web3',
+    category: 'Fintech & Payments',
     role: 'Employee #8 · Engineering Leader',
     metric: 'Decacorn · Multi-billion dollar valuation',
     summary:
@@ -268,7 +274,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
     id: 'psvr-worlds',
     name: 'Sony PlayStation · VR Worlds',
-    category: 'Software & Web3',
+    category: 'Games & VR',
     role: 'Software Engineer · Sony London Studio',
     metric: 'PS VR launch title · 4 shipped games',
     summary:
@@ -281,7 +287,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
     id: 'everything-timeline',
     name: 'The Everything Timeline',
-    category: 'Ventures',
+    category: 'Interactive Web',
     role: 'Creator & Builder',
     metric: '50+ country packs · 114+ daily builds',
     summary:
@@ -294,7 +300,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
     id: 'sensay',
     name: 'Sensay ($SNSY)',
-    category: 'Software & Web3',
+    category: 'Web3 & Token Launch',
     role: 'Lead Delivery via TokenPage',
     metric: '$3M+ raised · 3 chains',
     summary:
