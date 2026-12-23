@@ -26,6 +26,7 @@ const card = ({ slug, ...rest }: Entry): SecondaryProject => ({
 });
 
 export const GAMES = [
+  { slug: 'tailwind', name: 'Tailwind', outcome: 'Platform game', description: 'Eight levels and an island map. Run, jump and glide on a fox’s tail to win back the stolen winds.' },
   {
     slug: 'henhouse',
     name: 'Henhouse',
