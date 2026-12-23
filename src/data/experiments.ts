@@ -55,6 +55,7 @@ export interface Highlight {
 export const HIGHLIGHTS: Highlight[] = [
   { path: 'tailwind', focus: '78%', kind: 'New game', name: 'Tailwind', line: 'A fox, an island and a crow who stole the wind.', cta: 'Play' },
   { path: 'tailwind/video', picture: 'tailwind-video', focus: '63%', kind: 'Video', name: 'Watch the Tailwind trailer', line: 'Thirty seconds, eight levels, one very cross crow.', cta: 'Watch' },
+  { path: 'crows-deck', focus: '46%', kind: 'New game', name: 'The Crow’s Deck', line: 'A memory game against a crow who cheats at cards.', cta: 'Play' },
   { path: 'ping', focus: '48%', kind: 'Game', name: 'Ping', line: 'It’s pitch black, you can only see by sonar, and something can hear you.', cta: 'Play' },
   { path: 'overlap', focus: '88%', kind: 'App', name: 'Overlap', line: 'Find a meeting time that’s kind to every city.', cta: 'Open' },
   { path: 'henhouse', focus: '36%', kind: 'Game', name: 'Henhouse', line: 'Creep when the farmer looks away. Freeze when he doesn’t.', cta: 'Play' },
@@ -64,6 +65,7 @@ export const HIGHLIGHTS: Highlight[] = [
 
 export const GAMES = [
   { slug: 'tailwind', name: 'Tailwind', outcome: 'Platform game', description: 'Eight levels and an island map. Run, jump and glide on a fox’s tail to win back the stolen winds.' },
+  { slug: 'crows-deck', name: 'The Crow’s Deck', outcome: 'Memory game', description: 'Remember the cards and find the pairs before your candles go out. The Crow King deals, and he cheats.' },
   {
     slug: 'henhouse',
     name: 'Henhouse',
@@ -89,7 +91,6 @@ export const GAMES = [
     description: 'A pitch-black sea cave. You’re a fox who can only see by sonar, and something else can hear it.',
   },
   { slug: 'one-more-orbit', name: 'One More Orbit', outcome: 'Timing game', description: 'Swing a fox’s rocket from planet to planet. Let go at the right moment, before the planet pulls you in.' },
-  { slug: 'dead-reckoning', name: 'Dead Reckoning', outcome: 'Map memory', description: 'Remember the pin. The chart turns and zooms. Can you put it back in the right spot?' },
   { slug: 'skyline', name: 'Skyline', outcome: 'Timing game', description: 'Tap to drop each floor. Every overhang falls away, leaving a narrower target for the next one.' },
 ].map(card);
 
