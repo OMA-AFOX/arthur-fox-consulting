@@ -77,7 +77,7 @@ export const ADVENTURES = [
 ].map(card);
 
 /** Games you can play in a few minutes */
-export const QUICK_GAMES = [
+export const CASUAL_GAMES = [
   { slug: 'crows-deck', name: 'The Crow’s Deck', outcome: 'Memory game', description: 'Remember the cards and find the pairs before your candles go out. The Crow King deals, and he cheats.' },
   {
     slug: 'henhouse',
