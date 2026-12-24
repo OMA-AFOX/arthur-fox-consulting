@@ -3,6 +3,7 @@ import { Nav } from './components/Nav';
 import { Highlights } from './components/Highlights';
 import { ProjectCard } from './components/ProjectCard';
 import { ADVENTURES, APPS, CASUAL_GAMES, HIGHLIGHTS, MUSIC, VIDEO } from './data/experiments';
+import { useReturn } from './useReturn';
 import { useReveal } from './useReveal';
 
 const home = import.meta.env.BASE_URL;
@@ -15,6 +16,7 @@ const GROUPS = [
 
 export function ExperimentsPage() {
   useReveal();
+  useReturn();
 
   return (
     <div id="top">
