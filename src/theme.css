@@ -321,6 +321,8 @@ html:root .format-title { line-height: 1.2; }
 @media (prefers-reduced-motion: reduce) { .hl-card { transition: none; } .hl-track { scroll-behavior: auto; } }
 .exp-group { margin-top: 36px; scroll-margin-top: 90px; }
 .exp-group h2 { margin: 0 0 16px; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+.exp-part + .exp-part { margin-top: 28px; }
+.exp-part h3 { margin: 0 0 12px; font-size: 18px; font-weight: 600; color: var(--muted-light); }
 
 @media (max-width: 760px) {
   .practice-visual { margin: auto -22px -22px; padding: 18px 12px 14px; }

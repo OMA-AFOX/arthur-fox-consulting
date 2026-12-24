@@ -69,8 +69,15 @@ export const HIGHLIGHTS: Highlight[] = [
   { path: 'one-more-orbit', focus: '60%', kind: 'Game', name: 'One More Orbit', line: 'Let go at the right moment and sail to the next planet.', cta: 'Play' },
 ].map(({ path, picture = path, ...rest }) => ({ ...rest, image: `highlights/${picture}.jpg`, url: `${import.meta.env.BASE_URL}experiments/${path}/` }));
 
-export const GAMES = [
+/** Longer games, with a world and a story */
+export const ADVENTURES = [
   { slug: 'tailwind', name: 'Tailwind', outcome: 'Platform game', description: 'Eight levels and an island map. Run, jump and glide on a fox’s tail to win back the stolen winds.' },
+  { slug: 'foxglove', name: 'Foxglove', outcome: 'Adventure, under construction', description: 'A sunny valley, a thieving Crow King and a fox whose tail picks up whatever she dips it in.' },
+  { slug: 'the-borrowed-crown', name: 'The Borrowed Crown', outcome: 'Role-playing game, under construction', description: 'A travelling theatre whose plays come true, and a young crow who won’t take off his costume.' },
+].map(card);
+
+/** Games you can play in a few minutes */
+export const QUICK_GAMES = [
   { slug: 'crows-deck', name: 'The Crow’s Deck', outcome: 'Memory game', description: 'Remember the cards and find the pairs before your candles go out. The Crow King deals, and he cheats.' },
   {
     slug: 'henhouse',
@@ -98,8 +105,6 @@ export const GAMES = [
   },
   { slug: 'one-more-orbit', name: 'One More Orbit', outcome: 'Timing game', description: 'Swing a fox’s rocket from planet to planet. Let go at the right moment, before the planet pulls you in.' },
   { slug: 'skyline', name: 'Skyline', outcome: 'Timing game', description: 'Tap to drop each floor. Every overhang falls away, leaving a narrower target for the next one.' },
-  { slug: 'foxglove', name: 'Foxglove', outcome: 'Adventure, under construction', description: 'A sunny valley, a thieving Crow King and a fox whose tail picks up whatever she dips it in.' },
-  { slug: 'the-borrowed-crown', name: 'The Borrowed Crown', outcome: 'Role-playing game, under construction', description: 'A travelling theatre whose plays come true, and a young crow who won’t take off his costume.' },
 ].map(card);
 
 export const APPS = [

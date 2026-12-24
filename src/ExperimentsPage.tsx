@@ -2,15 +2,15 @@ import { Footer } from './components/Footer';
 import { Nav } from './components/Nav';
 import { Highlights } from './components/Highlights';
 import { ProjectCard } from './components/ProjectCard';
-import { APPS, GAMES, HIGHLIGHTS, MUSIC, VIDEO } from './data/experiments';
+import { ADVENTURES, APPS, HIGHLIGHTS, MUSIC, QUICK_GAMES, VIDEO } from './data/experiments';
 import { useReveal } from './useReveal';
 
 const home = import.meta.env.BASE_URL;
 const GROUPS = [
-  { title: 'Apps', items: APPS },
-  { title: 'Games', items: GAMES },
-  { title: 'Music', items: MUSIC },
-  { title: 'Video', items: VIDEO },
+  { title: 'Apps', parts: [{ items: APPS }] },
+  { title: 'Games', parts: [{ name: 'Adventures', items: ADVENTURES }, { name: 'Quick games', items: QUICK_GAMES }] },
+  { title: 'Music', parts: [{ items: MUSIC }] },
+  { title: 'Video', parts: [{ items: VIDEO }] },
 ];
 
 export function ExperimentsPage() {
@@ -41,14 +41,19 @@ export function ExperimentsPage() {
           <Highlights items={HIGHLIGHTS} />
 
           <div className="wrap">
-            {GROUPS.map(({ title, items }) => (
+            {GROUPS.map(({ title, parts }) => (
               <section key={title} id={title.toLowerCase()} className="exp-group">
                 <h2>{title}</h2>
-                <div className="secondary-grid">
-                  {items.map((item) => (
-                    <ProjectCard key={item.name} item={item} />
-                  ))}
-                </div>
+                {parts.map(({ name, items }: { name?: string; items: typeof APPS }) => (
+                  <div key={name ?? title} className="exp-part">
+                    {name && <h3>{name}</h3>}
+                    <div className="secondary-grid">
+                      {items.map((item) => (
+                        <ProjectCard key={item.name} item={item} />
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </section>
             ))}
           </div>
