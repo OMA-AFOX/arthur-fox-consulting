@@ -16,6 +16,9 @@ const FILES = [
   [act3('taken'), ['osierhush', 'engine', 'heart', 'throne', 'calhush', 'shed', 'deck']],
   [act4('dark'), ['dark1', 'dark2', 'dark3', 'dark4', 'dark5']],
   [act4('skerry'), ['skerry', 'wreck']],
+  [act4('brack'), ['brack', 'museum', 'healer', 'healday', 'walker', 'wbout']],
+  [act4('fort'), ['fort', 'ward', 'fort_hq', 'fort_night']],
+  [act4('archive'), ['archive', 'reading', 'stacks']],
   // act 4
 ];
 const WHERE = Object.fromEntries(FILES.flatMap(([get, ids]) => ids.map((id) => [id, get])));
@@ -55,6 +58,9 @@ export const CHAPTERS = [
   { act: 'Act 4: What We Carry', list: [
     at('The whole world', 'deck', 14, 12, 'front', { ...ALOFT }),
     at('Juniper: Skerry Loft', 'skerry', 9, 39, 'back', { ...ALOFT }),
+    at('Mortimer: Brack', 'brack', 14, 42, 'right', { ...ALOFT }),
+    at('Ottoline: Fort Marguerite', 'fort', 13, 47.4, 'right', { ...ALOFT }),
+    at('Pim: the Archive', 'archive', 11, 35, 'right', { ...ALOFT }),
     // chapters
   ] },
 ];
