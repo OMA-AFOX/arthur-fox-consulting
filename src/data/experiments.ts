@@ -69,11 +69,12 @@ export const HIGHLIGHTS: Highlight[] = [
   { path: 'one-more-orbit', focus: '60%', kind: 'Game', name: 'One More Orbit', line: 'Let go at the right moment and sail to the next planet.', cta: 'Play' },
 ].map(({ path, picture = path, ...rest }) => ({ ...rest, image: `highlights/${picture}.jpg`, url: `${import.meta.env.BASE_URL}experiments/${path}/` }));
 
-/** Longer games, with a world and a story */
-export const ADVENTURES = [
+/** Games with more to them than a few minutes, of any kind */
+export const BIG_GAMES = [
   { slug: 'tailwind', name: 'Tailwind', outcome: 'Platform game', description: 'Eight levels and an island map. Run, jump and glide on a fox’s tail to win back the stolen winds.' },
   { slug: 'foxglove', name: 'Foxglove', outcome: 'Adventure, under construction', description: 'A sunny valley, a thieving Crow King and a fox whose tail picks up whatever she dips it in.' },
   { slug: 'the-borrowed-crown', name: 'The Borrowed Crown', outcome: 'Role-playing game, under construction', description: 'Two childhood friends, a travelling theatre and an old crown that should have stayed lost.' },
+  { slug: 'rumpus', name: 'Rumpus', outcome: 'Platform fighter, under construction', description: 'Five fighters from five of these experiments, on one small stage. The last one still standing on it wins.' },
 ].map(card);
 
 /** Games you can play in a few minutes */
