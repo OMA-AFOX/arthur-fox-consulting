@@ -73,7 +73,7 @@ export const HIGHLIGHTS: Highlight[] = [
 export const ADVENTURES = [
   { slug: 'tailwind', name: 'Tailwind', outcome: 'Platform game', description: 'Eight levels and an island map. Run, jump and glide on a fox’s tail to win back the stolen winds.' },
   { slug: 'foxglove', name: 'Foxglove', outcome: 'Adventure, under construction', description: 'A sunny valley, a thieving Crow King and a fox whose tail picks up whatever she dips it in.' },
-  { slug: 'the-borrowed-crown', name: 'The Borrowed Crown', outcome: 'Role-playing game, under construction', description: 'A travelling theatre whose plays come true, and a young crow who won’t take off his costume.' },
+  { slug: 'the-borrowed-crown', name: 'The Borrowed Crown', outcome: 'Role-playing game, under construction', description: 'Two childhood friends, a travelling theatre and an old crown that should have stayed lost.' },
 ].map(card);
 
 /** Games you can play in a few minutes */
