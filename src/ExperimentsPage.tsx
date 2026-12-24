@@ -2,13 +2,13 @@ import { Footer } from './components/Footer';
 import { Nav } from './components/Nav';
 import { Highlights } from './components/Highlights';
 import { ProjectCard } from './components/ProjectCard';
-import { APPS, CASUAL_GAMES, CORE_GAMES, HIGHLIGHTS, MUSIC, VIDEO } from './data/experiments';
+import { CASUAL_GAMES, CORE_GAMES, EVERYDAY_APPS, HIGHLIGHTS, MONEY_APPS, MUSIC, VIDEO } from './data/experiments';
 import { useReturn } from './useReturn';
 import { useReveal } from './useReveal';
 
 const home = import.meta.env.BASE_URL;
 const GROUPS = [
-  { title: 'Apps', parts: [{ items: APPS }] },
+  { title: 'Apps', parts: [{ name: 'Everyday tools', items: EVERYDAY_APPS }, { name: 'Money and crypto', items: MONEY_APPS }] },
   { title: 'Games', parts: [{ name: 'Core games', items: CORE_GAMES }, { name: 'Casual games', items: CASUAL_GAMES }] },
   { title: 'Music', parts: [{ items: MUSIC }] },
   { title: 'Video', parts: [{ items: VIDEO }] },
@@ -46,7 +46,7 @@ export function ExperimentsPage() {
             {GROUPS.map(({ title, parts }) => (
               <section key={title} id={title.toLowerCase()} className="exp-group">
                 <h2>{title}</h2>
-                {parts.map(({ name, items }: { name?: string; items: typeof APPS }) => (
+                {parts.map(({ name, items }: { name?: string; items: typeof MUSIC }) => (
                   <div key={name ?? title} className="exp-part">
                     {name && <h3>{name}</h3>}
                     <div className="secondary-grid">

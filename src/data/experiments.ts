@@ -108,7 +108,8 @@ export const CASUAL_GAMES = [
   { slug: 'skyline', name: 'Skyline', outcome: 'Timing game', description: 'Tap to drop each floor. Every overhang falls away, leaving a narrower target for the next one.' },
 ].map(card);
 
-export const APPS = [
+/** Small tools that save you a bit of time */
+export const EVERYDAY_APPS = [
   {
     slug: 'worth-automating',
     name: 'Worth Automating?',
@@ -127,11 +128,21 @@ export const APPS = [
     outcome: 'Picture tool',
     description: 'Turn a screenshot into a neat picture for a website or post. Nothing gets uploaded.',
   },
+  { slug: 'colour-press', name: 'Colour Press', outcome: 'Palette maker', description: 'Turn a photo into a colour palette. Copy the hex codes or save a swatch sheet, all on your device.' },
+].map(card);
+
+/** Apps about money, markets and crypto */
+export const MONEY_APPS = [
+  {
+    slug: 'pecking-order',
+    name: 'Pecking Order',
+    outcome: 'Market sizes',
+    description: 'Companies, coins and gold in one ranking. See what a Dogecoin would cost if it were as big as Nike.',
+  },
   {
     slug: 'before-you-sign',
     name: 'Before You Sign',
     outcome: 'Crypto safety',
     description: 'Paste a transaction and see what it would let someone do, in plain English.',
   },
-  { slug: 'colour-press', name: 'Colour Press', outcome: 'Palette maker', description: 'Turn a photo into a colour palette. Copy the hex codes or save a swatch sheet, all on your device.' },
 ].map(card);
