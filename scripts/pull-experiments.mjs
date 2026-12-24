@@ -11,7 +11,7 @@ const slugs = entries.map((m) => m[1]);
 if (!slugs.length) throw new Error('No experiments found in src/data/experiments.ts');
 
 // Things visitors don't need
-const skip = (path) => /^(\.git.*|README\.md|package(-lock)?\.json|node_modules|.*\.test\.m?js)$/.test(basename(path));
+const skip = (path) => /^(\.git.*|.*\.md|design|package(-lock)?\.json|node_modules|.*\.test\.m?js)$/.test(basename(path));
 
 // What people see when they share a link to an experiment
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
