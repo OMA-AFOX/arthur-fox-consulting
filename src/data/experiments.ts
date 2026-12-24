@@ -99,6 +99,7 @@ export const GAMES = [
   { slug: 'one-more-orbit', name: 'One More Orbit', outcome: 'Timing game', description: 'Swing a fox’s rocket from planet to planet. Let go at the right moment, before the planet pulls you in.' },
   { slug: 'skyline', name: 'Skyline', outcome: 'Timing game', description: 'Tap to drop each floor. Every overhang falls away, leaving a narrower target for the next one.' },
   { slug: 'foxglove', name: 'Foxglove', outcome: 'Adventure, under construction', description: 'A sunny valley, a thieving Crow King and a fox whose tail picks up whatever she dips it in.' },
+  { slug: 'the-borrowed-crown', name: 'The Borrowed Crown', outcome: 'Role-playing game, under construction', description: 'A travelling theatre whose plays come true, and a young crow who won’t take off his costume.' },
 ].map(card);
 
 export const APPS = [
