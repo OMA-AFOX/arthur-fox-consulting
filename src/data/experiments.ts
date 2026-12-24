@@ -35,7 +35,7 @@ const extra = ({ path, picture, ...rest }: Omit<Entry, 'slug'> & { path: string;
 export const MUSIC = [
   { slug: 'teeth-and-neon', name: 'Teeth & Neon', outcome: 'Album, 10 songs', description: 'Pop with sharp edges, sung and rapped by a band of four foxes. Every song has its own stage and dance.' },
 ].map(card).concat([
-  { path: 'tailwind/soundtrack', picture: 'tailwind-soundtrack', name: 'Tailwind: the soundtrack', outcome: 'Album, 22 tracks', description: 'A different style for every place, from calypso to surf guitar to a spooky tango. A small program plays every note.' },
+  { path: 'tailwind/soundtrack', picture: 'tailwind-soundtrack', name: 'Tailwind: the soundtrack', outcome: 'Album, 10 tracks', description: 'A different style for every level, from calypso to surf guitar to a spooky tango. A small program plays every note.' },
 ].map(extra));
 
 export const VIDEO = [
@@ -58,7 +58,7 @@ export interface Highlight {
 /** The big pictures at the top of the page, in order. Pictures are 1600 × 782, at public/highlights/<picture>.jpg */
 export const HIGHLIGHTS: Highlight[] = [
   { path: 'teeth-and-neon', focus: '46%', kind: 'New album', name: 'Teeth & Neon', line: 'Ten pop songs by a band of four foxes.', cta: 'Listen' },
-  { path: 'tailwind', focus: '78%', kind: 'New game', name: 'Tailwind', line: 'A fox, seven worlds and a crow who stole the wind.', cta: 'Play' },
+  { path: 'tailwind', focus: '78%', kind: 'New game', name: 'Tailwind', line: 'A fox, an island and a crow who stole the wind.', cta: 'Play' },
   { path: 'tailwind/video', picture: 'tailwind-video', focus: '63%', kind: 'Video', name: 'Watch the Tailwind trailer', line: 'Thirty seconds, eight levels, one very cross crow.', cta: 'Watch' },
   { path: 'yieldseeker-video', focus: '50%', kind: 'Video', name: 'YieldSeeker: put an agent on it', line: 'AI agents that look after your money while you sleep.', cta: 'Watch' },
   { path: 'crows-deck', focus: '46%', kind: 'New game', name: 'The Crow’s Deck', line: 'A memory game against a crow who cheats at cards.', cta: 'Play' },
@@ -71,7 +71,7 @@ export const HIGHLIGHTS: Highlight[] = [
 
 /** Games with more to them than a few minutes, of any kind */
 export const CORE_GAMES = [
-  { slug: 'tailwind', name: 'Tailwind', outcome: 'Platform game', description: 'Seven worlds and 56 levels. Run, jump and glide on a fox’s tail to win back the stolen winds.' },
+  { slug: 'tailwind', name: 'Tailwind', outcome: 'Platform game', description: 'Eight levels and an island map. Run, jump and glide on a fox’s tail to win back the stolen winds.' },
   { slug: 'foxglove', name: 'Foxglove', outcome: 'Adventure, under construction', description: 'A sunny valley, a thieving Crow King and a fox whose tail picks up whatever she dips it in.' },
   { slug: 'the-borrowed-crown', name: 'The Borrowed Crown', outcome: 'Role-playing game, under construction', description: 'Two childhood friends, a travelling theatre and an old crown that should have stayed lost.' },
   { slug: 'fox-brawl', name: 'Fox Brawl', outcome: 'Platform fighter', description: 'Five fighters from five of these experiments, and five stages that don’t keep still. For one to four, or two on one keyboard.' },
