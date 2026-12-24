@@ -296,7 +296,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     role: 'Co-founder',
     metric: '20+ shipped products · $10M+ from client launches',
     summary:
-      'We design and build AI and crypto products for founders and brands, from first spec to launch day. Clients include Sensay, Zen Academy, Cameo, Frontdoor and SwapShop.',
+      'We design and build AI and crypto products for founders and brands, from first spec to launch day. Clients include Creepz, Sensay, Zen Academy, Cameo, Frontdoor and SwapShop.',
     tags: ['Product Studio', 'AI & Web3', 'Smart Contracts', 'Full-Stack'],
     image: 'projects/tokenpage.png',
     imageAlt: 'TokenPage product and engineering studio',
