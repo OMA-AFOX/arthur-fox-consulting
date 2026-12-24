@@ -20,11 +20,12 @@ const setUp = (db) => (ready ??= db.batch(TABLES.map((sql) => db.prepare(sql))).
 
 async function body(req, most) { if (Number(req.headers.get('content-length')) > most) throw new BadRun(); const text = await req.text(); if (text.length > most) throw new BadRun(); try { return JSON.parse(text); } catch { throw new BadRun(); } }
 
-/** Tailwind keeps times, so the lowest wins. Its 'whole island' board adds up each player's best time on all eight levels. */
+/** Tailwind keeps times, so the lowest wins. Each world also has a board that adds up a player's best times on all eight of its levels: 'tailwind' for World 1, and 'tailwind-world-2' onwards. */
 async function times(db, game, week) {
   const recent = week ? `AND day > ${day() - 7}` : '';
-  if (game !== 'tailwind') return (await db.prepare(`SELECT initials, MIN(points) AS points, tag FROM scores WHERE game = ? ${recent} GROUP BY tag ORDER BY points, MIN(id) LIMIT 10`).bind(game).all()).results;
-  return (await db.prepare(`SELECT initials, SUM(best) AS points, tag FROM (SELECT tag, initials, game, MIN(points) AS best FROM scores WHERE game LIKE 'tailwind-%' ${recent} GROUP BY tag, game) GROUP BY tag HAVING COUNT(*) = 8 ORDER BY points LIMIT 10`).all()).results;
+  const world = game === 'tailwind' ? 1 : Number(/^tailwind-world-(\d)$/.exec(game)?.[1] ?? 0), eight = Array.from({ length: 8 }, (_, i) => `tailwind-${(world - 1) * 8 + i + 1}`);
+  if (!world) return (await db.prepare(`SELECT initials, MIN(points) AS points, tag FROM scores WHERE game = ? ${recent} GROUP BY tag ORDER BY points, MIN(id) LIMIT 10`).bind(game).all()).results;
+  return (await db.prepare(`SELECT initials, SUM(best) AS points, tag FROM (SELECT tag, initials, game, MIN(points) AS best FROM scores WHERE game IN (?, ?, ?, ?, ?, ?, ?, ?) ${recent} GROUP BY tag, game) GROUP BY tag HAVING COUNT(*) = 8 ORDER BY points LIMIT 10`).bind(...eight).all()).results;
 }
 
 async function top(db, game, url) {

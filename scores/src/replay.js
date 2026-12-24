@@ -117,5 +117,7 @@ export function beforeOrAfter(day, moves) {
 function tailwind(level, moves) { let last = -1; for (const m of moves) { last = int(m?.[0], last + 1, 18000); int(m[1], 0, 15); } const s = again(LEVELS[level], moves, 18001); check(s.won && s.used === moves.length); return s.t - s.won; }
 
 const GAMES = { henhouse, ping, 'block-builder': blockBuilder, skyline, 'crows-deck': crowsDeck, 'one-more-orbit': oneMoreOrbit };
-export const isGame = (g) => Object.hasOwn(GAMES, g) || g === 'before-or-after' || /^tailwind(-[1-8])?$/.test(g);
-export function replay(game, seed, moves) { check(Array.isArray(moves) && moves.length <= 60000); try { int(seed, 0, 4294967295); if (/^tailwind-[1-8]$/.test(game)) return tailwind(Number(game.at(-1)) - 1, moves); return GAMES[game](int(seed, 0, 4294967295), moves); } catch (e) { throw e instanceof BadRun ? e : new BadRun(); } }
+export const isGame = (g) => Object.hasOwn(GAMES, g) || g === 'before-or-after' || g === 'tailwind' || /^tailwind-world-[2-7]$/.test(g) || tailwindLevel(g) > 0;
+/** The level a board belongs to, from 1, or 0 if it isn't one of Tailwind's levels */
+export const tailwindLevel = (g) => { const n = Number(/^tailwind-([1-9]\d?)$/.exec(g)?.[1] ?? 0); return n <= LEVELS.length ? n : 0; };
+export function replay(game, seed, moves) { check(Array.isArray(moves) && moves.length <= 60000); try { int(seed, 0, 4294967295); if (tailwindLevel(game)) return tailwind(tailwindLevel(game) - 1, moves); return GAMES[game](int(seed, 0, 4294967295), moves); } catch (e) { throw e instanceof BadRun ? e : new BadRun(); } }
