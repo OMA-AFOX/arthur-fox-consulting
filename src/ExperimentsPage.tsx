@@ -2,14 +2,14 @@ import { Footer } from './components/Footer';
 import { Nav } from './components/Nav';
 import { Highlights } from './components/Highlights';
 import { ProjectCard } from './components/ProjectCard';
-import { APPS, BIG_GAMES, CASUAL_GAMES, HIGHLIGHTS, MUSIC, VIDEO } from './data/experiments';
+import { APPS, CASUAL_GAMES, CORE_GAMES, HIGHLIGHTS, MUSIC, VIDEO } from './data/experiments';
 import { useReturn } from './useReturn';
 import { useReveal } from './useReveal';
 
 const home = import.meta.env.BASE_URL;
 const GROUPS = [
   { title: 'Apps', parts: [{ items: APPS }] },
-  { title: 'Games', parts: [{ name: 'Big games', items: BIG_GAMES }, { name: 'Casual games', items: CASUAL_GAMES }] },
+  { title: 'Games', parts: [{ name: 'Core games', items: CORE_GAMES }, { name: 'Casual games', items: CASUAL_GAMES }] },
   { title: 'Music', parts: [{ items: MUSIC }] },
   { title: 'Video', parts: [{ items: VIDEO }] },
 ];
