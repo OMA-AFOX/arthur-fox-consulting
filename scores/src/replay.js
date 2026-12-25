@@ -97,10 +97,10 @@ function crowsDeck(seed, moves) { check(moves.length < 5000); const g = makeGame
 function beforeOrAfter(seed, moves) { const points = placeAll(EVENTS, seed, moves); check(points >= 0); return points; }
 
 /** moves: [step, buttons] whenever the buttons change. The score is the time in sixtieths of a second, so lower is better. */
-function tailwind(level, moves) { let last = -1; for (const m of moves) { last = int(m?.[0], last + 1, 18000); int(m[1], 0, 15); } const s = again(LEVELS[level], moves, 18001); check(s.won && s.used === moves.length); return s.t - s.won; }
+function tailwind(level, moves, hard) { let last = -1; for (const m of moves) { last = int(m?.[0], last + 1, 18000); int(m[1], 0, 15); } const s = again(LEVELS[level], moves, 18001, null, hard); check(s.won && s.used === moves.length); return s.t - s.won; }
 
 const GAMES = { henhouse, ping, 'before-or-after': beforeOrAfter, 'block-builder': blockBuilder, skyline, 'crows-deck': crowsDeck, 'one-more-orbit': oneMoreOrbit, 'the-last-lighthouse': lastLighthouse };
 export const isGame = (g) => Object.hasOwn(GAMES, g) || g === 'tailwind' || /^tailwind-world-[2-7]$/.test(g) || tailwindLevel(g) > 0;
-/** The level a board belongs to, from 1, or 0 if it isn't one of Tailwind's levels */
-export const tailwindLevel = (g) => { const n = Number(/^tailwind-([1-9]\d?)$/.exec(g)?.[1] ?? 0); return n <= LEVELS.length ? n : 0; };
-export function replay(game, seed, moves) { check(Array.isArray(moves) && moves.length <= 60000); try { int(seed, 0, 4294967295); if (tailwindLevel(game)) return tailwind(tailwindLevel(game) - 1, moves); return GAMES[game](int(seed, 0, 4294967295), moves); } catch (e) { throw e instanceof BadRun ? e : new BadRun(); } }
+/** The level a board belongs to, from 1, or 0 if it isn't one of Tailwind's levels. Each level has a second board, ending in `-hard`, for hard mode: three hearts and no checkpoints */
+export const tailwindLevel = (g) => { const n = Number(/^tailwind-([1-9]\d?)(-hard)?$/.exec(g)?.[1] ?? 0); return n <= LEVELS.length ? n : 0; };
+export function replay(game, seed, moves) { check(Array.isArray(moves) && moves.length <= 60000); try { int(seed, 0, 4294967295); if (tailwindLevel(game)) return tailwind(tailwindLevel(game) - 1, moves, game.endsWith('-hard')); return GAMES[game](int(seed, 0, 4294967295), moves); } catch (e) { throw e instanceof BadRun ? e : new BadRun(); } }

@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import * as fast from '../src/fast-cave.js';
-import { BadRun, randomSource, replay } from '../src/replay.js';
+import { BadRun, isGame, randomSource, replay } from '../src/replay.js';
+import * as hard from '../src/rules/tailwind.js';
 import * as slow from '../src/rules/cave.js';
 
 const runs = readdirSync(new URL('./runs', import.meta.url)).map((f) => JSON.parse(readFileSync(new URL(`./runs/${f}`, import.meta.url))));
@@ -31,3 +32,15 @@ test('made-up and broken runs are refused, and never crash or hang', () => {
 });
 
 test('the copied games are the ones the players have', { skip: !existsSync(new URL('../../../exp', import.meta.url)) }, () => { for (const [ours, theirs] of [['tailwind/game.js', 'tailwind/game.js'], ['tailwind/levels.js', 'tailwind/levels.js'], ['tailwind/build.js', 'tailwind/build.js'], ['tailwind/casts.js', 'tailwind/casts.js'], ...[1, 2, 3, 4, 5, 6, 7].map((n) => [`tailwind/worlds/${n}.js`, `tailwind/worlds/${n}.js`]), ['crows-deck.js', 'crows-deck/rules.js'], ['one-more-orbit.js', 'one-more-orbit/rules.js'], ['skyline.js', 'skyline/rules.js'], ['henhouse.js', 'henhouse/rules.js'], ['events.js', 'before-or-after/events.js'], ['game.js', 'before-or-after/game.js'], ['the-last-lighthouse.js', 'the-last-lighthouse/rules.js']]) assert.equal(readFileSync(new URL(`../src/rules/${ours}`, import.meta.url), 'utf8'), readFileSync(new URL(`../../../exp/${theirs}`, import.meta.url), 'utf8'), ours); });
+
+test('hard runs of Tailwind are played by the hard rules', () => {
+  let won = 0;
+  for (const q of runs) {
+    if (!/^tailwind-\d+$/.test(q.game)) continue;
+    const s = hard.again(hard.LEVELS[Number(q.game.slice(9)) - 1], q.moves, 18001, null, true); let p = 0;
+    try { p = replay(`${q.game}-hard`, q.seed, q.moves); } catch (e) { assert.ok(e instanceof BadRun); }
+    assert.equal(p > 0, Boolean(s.won)); if (s.won) won++;
+  }
+  assert.ok(won, 'at least one clean run counts');
+  assert.ok(isGame('tailwind-56-hard')); assert.ok(!isGame('tailwind-57-hard')); assert.ok(!isGame('tailwind-1-harder'));
+});

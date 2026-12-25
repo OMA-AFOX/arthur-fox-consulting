@@ -26,7 +26,7 @@ function flush() {
   })().finally(() => { sending = null; });
 }
 
-/** `boards` is for a game with several: a list of [id, name], where the lowest number of sixtieths of a second wins. `own` means the game has its own button. */
+/** `boards` is for a game with several: a list of [id, name, heading], where the lowest number of sixtieths of a second wins. `own` means the game has its own button. */
 export function arcade(game, { boards = null, own = false } = {}) {
   const live = HOME.startsWith('http');
   let seed = 0, run = null, tab = 0;
@@ -47,7 +47,7 @@ export function arcade(game, { boards = null, own = false } = {}) {
   </style><button id="open">Scores</button><dialog aria-labelledby="t"><header><h2 id="t">${boards ? 'Best times' : 'High scores'}</h2><button id="close" aria-label="Close">×</button></header>${boards ? '<select aria-label="Which board"></select>' : ''}
   <form hidden><p id="mine"></p><div><input aria-label="Your three initials" required pattern="[A-Za-z]{3}" maxlength="3" autocomplete="off" placeholder="ABC"><button id="send">Post it</button></div><small>${boards ? 'Your initials and time will be public.' : 'Your initials and score will be public.'}</small></form>
   <nav><button id="a">All time</button><button id="b">This week</button></nav><ol></ol><p id="msg" role="status"></p></dialog>`;
-  const q = (s) => root.querySelector(s), btn = q('#open'), dialog = q('dialog'), form = q('form'), msg = q('#msg'); q('input').value = load('arcade-initials', ''); if (own) btn.style.display = 'none'; if (boards) { q('select').append(...boards.map(([v, n]) => new Option(n, v))); q('select').onchange = (e) => { which = e.target.value; show(); }; }
+  const q = (s) => root.querySelector(s), btn = q('#open'), dialog = q('dialog'), form = q('form'), msg = q('#msg'); q('input').value = load('arcade-initials', ''); if (own) btn.style.display = 'none'; if (boards) { for (const [v, n, head] of boards) { let g = head ? [...q('select').querySelectorAll('optgroup')].find((x) => x.label === head) : q('select'); if (!g) { g = document.createElement('optgroup'); g.label = head; q('select').append(g); } g.append(new Option(n, v)); } q('select').onchange = (e) => { which = e.target.value; show(); }; }
   const offer = () => { form.hidden = !run; btn.classList.toggle('new', Boolean(run)); btn.textContent = run ? `Post your score: ${run.points}` : 'Scores'; if (run) q('#mine').textContent = boards ? `Your time on ${boards.find((b) => b[0] === run.game)[1].replace(/^[\d.-]+ /, '')}: ${clock(run.points)}` : `You scored ${run.points}`; };
 
   let version = 0;
