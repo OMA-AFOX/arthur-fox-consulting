@@ -46,7 +46,8 @@ export const VIDEO = [
 ].map(extra));
 
 export interface Highlight {
-  kind: string;
+  /** One of the four tags used by the buttons further up the page, and nothing else */
+  kind: 'App' | 'Game' | 'Music' | 'Video';
   name: string;
   line: string;
   cta: string;
@@ -57,20 +58,22 @@ export interface Highlight {
 }
 
 /**
- * The big pictures at the top of the page: the most finished things first, one slide each, with a mix of kinds near
- * the front. Things still under construction stay out. Pictures are 1600 × 782, at public/highlights/<path>.jpg
+ * The big pictures at the top of the page: the most polished things first, one slide each, with no two of the same kind
+ * of thing side by side near the front. A demo is fine if its button says so. Pictures are 1600 × 782, at
+ * public/highlights/<picture, or path>.jpg, with room at the bottom left for the words.
  */
-export const HIGHLIGHTS: Highlight[] = [
+const highlights: (Omit<Highlight, 'image' | 'url'> & { path: string; picture?: string })[] = [
   { path: 'tailwind', focus: '78%', kind: 'Game', name: 'Tailwind', line: 'A fox, seven worlds and a crow who stole the wind.', cta: 'Play' },
+  { path: 'foxglove', focus: '80%', kind: 'Game', name: 'Foxglove', line: 'A sunny valley, a thieving Crow King and a very handy tail.', cta: 'Play the demo' },
+  { path: 'teeth-and-neon/no-signal', picture: 'no-signal', focus: '50%', kind: 'Video', name: 'No Signal', line: 'Four foxes, one car and no phone signal: the music video.', cta: 'Watch' },
+  { path: 'sizing-up', focus: '62%', kind: 'App', name: 'Sizing Up', line: 'What the world’s biggest things are worth, drawn to scale.', cta: 'Open' },
   { path: 'crows-deck', focus: '46%', kind: 'Game', name: 'The Crow’s Deck', line: 'A memory game against a crow who cheats at cards.', cta: 'Play' },
-  { path: 'teeth-and-neon', focus: '46%', kind: 'Album', name: 'Teeth & Neon', line: 'Ten pop songs by a band of four foxes.', cta: 'Listen' },
-  { path: 'overlap', focus: '88%', kind: 'App', name: 'Overlap', line: 'Find a meeting time that’s kind to every city.', cta: 'Open' },
-  { path: 'the-last-lighthouse', focus: '66%', kind: 'New game', name: 'The Last Lighthouse', line: 'One lamp, a lot of ships, and a crow with a lantern of his own.', cta: 'Play' },
-  { path: 'henhouse', focus: '36%', kind: 'Game', name: 'Henhouse', line: 'Creep when the farmer looks away. Freeze when he doesn’t.', cta: 'Play' },
-  { path: 'ping', focus: '62%', kind: 'Game', name: 'Ping', line: 'It’s pitch black, you can only see by sonar, and something can hear you.', cta: 'Play' },
-  { path: 'yieldseeker-video', focus: '50%', kind: 'Video', name: 'YieldSeeker: put an agent on it', line: 'AI agents that look after your money while you sleep.', cta: 'Watch' },
-  { path: 'one-more-orbit', focus: '60%', kind: 'Game', name: 'One More Orbit', line: 'Let go at the right moment and sail to the next planet.', cta: 'Play' },
-].map(({ path, ...rest }) => ({ ...rest, image: `highlights/${path}.jpg`, url: `${import.meta.env.BASE_URL}experiments/${path}/` }));
+  { path: 'teeth-and-neon', focus: '46%', kind: 'Music', name: 'Teeth & Neon', line: 'Ten pop songs by a band of four foxes.', cta: 'Listen' },
+  { path: 'fox-brawl', focus: '76%', kind: 'Game', name: 'Fox Brawl', line: 'Knock everyone off the island before they do it to you.', cta: 'Play' },
+  { path: 'yieldseeker-video', focus: '66%', kind: 'Video', name: 'YieldSeeker: put an agent on it', line: 'AI agents that look after your money while you sleep.', cta: 'Watch' },
+  { path: 'overlap', focus: '67%', kind: 'App', name: 'Overlap', line: 'Find a meeting time that’s kind to every city.', cta: 'Open' },
+];
+export const HIGHLIGHTS: Highlight[] = highlights.map(({ path, picture = path, ...rest }) => ({ ...rest, image: `highlights/${picture}.jpg`, url: `${import.meta.env.BASE_URL}experiments/${path}/` }));
 
 /** Games with more to them than a few minutes, of any kind */
 export const CORE_GAMES = [
