@@ -139,7 +139,7 @@ export const MONEY_APPS = [
     slug: 'pecking-order',
     name: 'Pecking Order',
     outcome: 'Market sizes',
-    description: 'Companies, coins and gold in one ranking. See what a Dogecoin would cost if it were as big as Nike.',
+    description: 'The world’s biggest companies, coins, funds and metals in one ranking. Compare any two, such as Dogecoin and Nike.',
   },
   {
     slug: 'before-you-sign',
