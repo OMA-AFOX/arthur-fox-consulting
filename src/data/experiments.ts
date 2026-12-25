@@ -136,8 +136,8 @@ export const EVERYDAY_APPS = [
 /** Apps about money, markets and crypto */
 export const MONEY_APPS = [
   {
-    slug: 'pecking-order',
-    name: 'Pecking Order',
+    slug: 'sizing-up',
+    name: 'Sizing Up',
     outcome: 'Market sizes',
     description: 'The world’s biggest companies, coins, funds and metals in one ranking. Compare any two, such as Dogecoin and Nike.',
   },
