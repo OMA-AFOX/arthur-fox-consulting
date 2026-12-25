@@ -8,7 +8,7 @@ import * as slow from '../src/rules/cave.js';
 const runs = readdirSync(new URL('./runs', import.meta.url)).map((f) => JSON.parse(readFileSync(new URL(`./runs/${f}`, import.meta.url))));
 const score = (r) => (r.game === 'before-or-after' ? beforeOrAfter(r.day, r.moves).points : replay(r.game, r.seed, r.moves));
 
-test('real runs, recorded from the games, get the score the player saw', () => { assert.equal(runs.length, 14); for (const r of runs) assert.equal(score(r), r.points, r.game); });
+test('real runs, recorded from the games, get the score the player saw', () => { assert.equal(runs.length, 15); for (const r of runs) assert.equal(score(r), r.points, r.game); });
 
 test('the fast caves are the same caves', () => {
   for (let seed = 1; seed < 250; seed++) {
@@ -30,4 +30,4 @@ test('made-up and broken runs are refused, and never crash or hang', () => {
   assert.ok(replay('henhouse', 5, []) === 0, 'never moving means dawn comes and no hens');
 });
 
-test('the copied games are the ones the players have', { skip: !existsSync(new URL('../../../exp', import.meta.url)) }, () => { for (const [ours, theirs] of [['tailwind/game.js', 'tailwind/game.js'], ['tailwind/levels.js', 'tailwind/levels.js'], ['tailwind/build.js', 'tailwind/build.js'], ...[1, 2, 3, 4, 5, 6, 7].map((n) => [`tailwind/worlds/${n}.js`, `tailwind/worlds/${n}.js`]), ['crows-deck.js', 'crows-deck/rules.js'], ['one-more-orbit.js', 'one-more-orbit/rules.js'], ['skyline.js', 'skyline/rules.js']]) assert.equal(readFileSync(new URL(`../src/rules/${ours}`, import.meta.url), 'utf8'), readFileSync(new URL(`../../../exp/${theirs}`, import.meta.url), 'utf8'), ours); });
+test('the copied games are the ones the players have', { skip: !existsSync(new URL('../../../exp', import.meta.url)) }, () => { for (const [ours, theirs] of [['tailwind/game.js', 'tailwind/game.js'], ['tailwind/levels.js', 'tailwind/levels.js'], ['tailwind/build.js', 'tailwind/build.js'], ...[1, 2, 3, 4, 5, 6, 7].map((n) => [`tailwind/worlds/${n}.js`, `tailwind/worlds/${n}.js`]), ['crows-deck.js', 'crows-deck/rules.js'], ['one-more-orbit.js', 'one-more-orbit/rules.js'], ['skyline.js', 'skyline/rules.js'], ['the-last-lighthouse.js', 'the-last-lighthouse/rules.js']]) assert.equal(readFileSync(new URL(`../src/rules/${ours}`, import.meta.url), 'utf8'), readFileSync(new URL(`../../../exp/${theirs}`, import.meta.url), 'utf8'), ours); });
