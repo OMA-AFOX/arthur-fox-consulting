@@ -153,3 +153,14 @@ export const MONEY_APPS = [
     description: 'Paste a transaction and see what it would let someone do, in plain English.',
   },
 ].map(card);
+
+/** Things that have a website of their own, so these links leave this site */
+export const EXPLORE_APPS: SecondaryProject[] = [
+  {
+    name: 'The Everything Timeline',
+    outcome: 'History, on its own site',
+    description: 'All of history on one timeline, from the Big Bang to today, and a globe that shows who ruled where in any year.',
+    image: 'experiments-art/the-everything-timeline.jpg',
+    url: 'https://theeverythingtimeline.com/',
+  },
+];
