@@ -55,19 +55,20 @@ export interface Highlight {
   focus: string;
 }
 
-/** The big pictures at the top of the page, in order. Pictures are 1600 × 782, at public/highlights/<picture>.jpg */
+/**
+ * The big pictures at the top of the page: the most finished things first, one slide each, with a mix of kinds near
+ * the front. Things still under construction stay out. Pictures are 1600 × 782, at public/highlights/<path>.jpg
+ */
 export const HIGHLIGHTS: Highlight[] = [
-  { path: 'teeth-and-neon', focus: '46%', kind: 'New album', name: 'Teeth & Neon', line: 'Ten pop songs by a band of four foxes.', cta: 'Listen' },
-  { path: 'tailwind', focus: '78%', kind: 'New game', name: 'Tailwind', line: 'A fox, seven worlds and a crow who stole the wind.', cta: 'Play' },
-  { path: 'tailwind/video', picture: 'tailwind-video', focus: '63%', kind: 'Video', name: 'Watch the Tailwind trailer', line: 'Thirty seconds, eight levels, one very cross crow.', cta: 'Watch' },
-  { path: 'yieldseeker-video', focus: '50%', kind: 'Video', name: 'YieldSeeker: put an agent on it', line: 'AI agents that look after your money while you sleep.', cta: 'Watch' },
-  { path: 'crows-deck', focus: '46%', kind: 'New game', name: 'The Crow’s Deck', line: 'A memory game against a crow who cheats at cards.', cta: 'Play' },
-  { path: 'ping', focus: '48%', kind: 'Game', name: 'Ping', line: 'It’s pitch black, you can only see by sonar, and something can hear you.', cta: 'Play' },
+  { path: 'tailwind', focus: '78%', kind: 'Game', name: 'Tailwind', line: 'A fox, seven worlds and a crow who stole the wind.', cta: 'Play' },
+  { path: 'crows-deck', focus: '46%', kind: 'Game', name: 'The Crow’s Deck', line: 'A memory game against a crow who cheats at cards.', cta: 'Play' },
+  { path: 'teeth-and-neon', focus: '46%', kind: 'Album', name: 'Teeth & Neon', line: 'Ten pop songs by a band of four foxes.', cta: 'Listen' },
   { path: 'overlap', focus: '88%', kind: 'App', name: 'Overlap', line: 'Find a meeting time that’s kind to every city.', cta: 'Open' },
   { path: 'henhouse', focus: '36%', kind: 'Game', name: 'Henhouse', line: 'Creep when the farmer looks away. Freeze when he doesn’t.', cta: 'Play' },
-  { path: 'tailwind/soundtrack', picture: 'tailwind-soundtrack', focus: '32%', kind: 'Music', name: 'The Tailwind soundtrack', line: 'Calypso, swing, surf guitar and a tango for a crow.', cta: 'Listen' },
+  { path: 'yieldseeker-video', focus: '50%', kind: 'Video', name: 'YieldSeeker: put an agent on it', line: 'AI agents that look after your money while you sleep.', cta: 'Watch' },
+  { path: 'ping', focus: '48%', kind: 'Game', name: 'Ping', line: 'It’s pitch black, you can only see by sonar, and something can hear you.', cta: 'Play' },
   { path: 'one-more-orbit', focus: '60%', kind: 'Game', name: 'One More Orbit', line: 'Let go at the right moment and sail to the next planet.', cta: 'Play' },
-].map(({ path, picture = path, ...rest }) => ({ ...rest, image: `highlights/${picture}.jpg`, url: `${import.meta.env.BASE_URL}experiments/${path}/` }));
+].map(({ path, ...rest }) => ({ ...rest, image: `highlights/${path}.jpg`, url: `${import.meta.env.BASE_URL}experiments/${path}/` }));
 
 /** Games with more to them than a few minutes, of any kind */
 export const CORE_GAMES = [
