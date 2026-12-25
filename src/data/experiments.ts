@@ -38,8 +38,10 @@ export const MUSIC = [
 ].map(extra));
 
 export const VIDEO = [
+  { path: 'teeth-and-neon/no-signal', picture: 'no-signal-video', name: 'No Signal', outcome: 'Music video, 3 minutes', description: 'Four foxes throw a phone in the river and drive north, into the lights. From the album Teeth & Neon.' },
+].map(extra).concat([
   { slug: 'yieldseeker-video', name: 'YieldSeeker: put an agent on it', outcome: 'Film, 38 seconds', description: 'Meet the AI agents that look after your yield, your loans and your portfolio.' },
-].map(card).concat([
+].map(card), [
   { path: 'tailwind/video', picture: 'tailwind-video', name: 'Tailwind: the launch video', outcome: 'Trailer, 55 seconds', description: 'Seven worlds and one very cross crow, filmed in the game. One tune passes from band to band as the worlds change.' },
 ].map(extra));
 
