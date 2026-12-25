@@ -34,13 +34,13 @@ const extra = ({ path, picture, ...rest }: Omit<Entry, 'slug'> & { path: string;
 export const MUSIC = [
   { slug: 'teeth-and-neon', name: 'Teeth & Neon', outcome: 'Album, 10 songs', description: 'Pop with sharp edges, sung and rapped by a band of four foxes. Every song has its own stage and dance.' },
 ].map(card).concat([
-  { path: 'tailwind/soundtrack', picture: 'tailwind-soundtrack', name: 'Tailwind: the soundtrack', outcome: 'Album, 22 tracks', description: 'A different style for every place, from calypso to surf guitar to a spooky tango. A small program plays every note.' },
+  { path: 'tailwind/soundtrack', picture: 'tailwind-soundtrack', name: 'Tailwind: the soundtrack', outcome: 'Album, 61 tracks', description: 'A new tune for every level, from calypso and ska to Balkan brass and a spooky tango. A small program plays every note.' },
 ].map(extra));
 
 export const VIDEO = [
   { slug: 'yieldseeker-video', name: 'YieldSeeker: put an agent on it', outcome: 'Film, 38 seconds', description: 'Meet the AI agents that look after your yield, your loans and your portfolio.' },
 ].map(card).concat([
-  { path: 'tailwind/video', picture: 'tailwind-video', name: 'Tailwind: the launch video', outcome: 'Trailer, 30 seconds', description: 'Eight levels and one very cross crow, filmed in the game. One tune passes from band to band as the levels change.' },
+  { path: 'tailwind/video', picture: 'tailwind-video', name: 'Tailwind: the launch video', outcome: 'Trailer, 55 seconds', description: 'Seven worlds and one very cross crow, filmed in the game. One tune passes from band to band as the worlds change.' },
 ].map(extra));
 
 export interface Highlight {
