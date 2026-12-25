@@ -9,8 +9,7 @@ import type { SecondaryProject } from './content';
  * public/experiments-art/<slug>.jpg, add an entry here, then run `npm run deploy`.
  * Deploying also adds the picture people see when an experiment's link is shared.
  *
- * Not listed, but their repos are kept: the-last-lighthouse and life-in-weeks are being
- * rebuilt. meanwhile was folded into overlap, and the-scale-of-money was dropped.
+ * Not listed, but their repos are kept: life-in-weeks is being rebuilt. meanwhile was folded into overlap, and the-scale-of-money was dropped.
  */
 interface Entry {
   slug: string;
@@ -64,6 +63,7 @@ export const HIGHLIGHTS: Highlight[] = [
   { path: 'crows-deck', focus: '46%', kind: 'Game', name: 'The Crow’s Deck', line: 'A memory game against a crow who cheats at cards.', cta: 'Play' },
   { path: 'teeth-and-neon', focus: '46%', kind: 'Album', name: 'Teeth & Neon', line: 'Ten pop songs by a band of four foxes.', cta: 'Listen' },
   { path: 'overlap', focus: '88%', kind: 'App', name: 'Overlap', line: 'Find a meeting time that’s kind to every city.', cta: 'Open' },
+  { path: 'the-last-lighthouse', focus: '66%', kind: 'New game', name: 'The Last Lighthouse', line: 'One lamp, a lot of ships, and a crow with a lantern of his own.', cta: 'Play' },
   { path: 'henhouse', focus: '36%', kind: 'Game', name: 'Henhouse', line: 'Creep when the farmer looks away. Freeze when he doesn’t.', cta: 'Play' },
   { path: 'yieldseeker-video', focus: '50%', kind: 'Video', name: 'YieldSeeker: put an agent on it', line: 'AI agents that look after your money while you sleep.', cta: 'Watch' },
   { path: 'ping', focus: '48%', kind: 'Game', name: 'Ping', line: 'It’s pitch black, you can only see by sonar, and something can hear you.', cta: 'Play' },
@@ -80,6 +80,7 @@ export const CORE_GAMES = [
 
 /** Games you can play in a few minutes */
 export const CASUAL_GAMES = [
+  { slug: 'the-last-lighthouse', name: 'The Last Lighthouse', outcome: 'Arcade game', description: 'You’re a fox with one lamp. Swing the light round to keep ships off the rocks, and see off the Crow King on night seven.' },
   { slug: 'crows-deck', name: 'The Crow’s Deck', outcome: 'Memory game', description: 'Remember the cards and find the pairs before your candles go out. The Crow King deals, and he cheats.' },
   {
     slug: 'henhouse',
