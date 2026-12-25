@@ -86,7 +86,7 @@ export const CASUAL_GAMES = [
     slug: 'henhouse',
     name: 'Henhouse',
     outcome: 'One-button stealth',
-    description: 'You’re a fox. Creep when the farmer looks away, and freeze when his torch comes round.',
+    description: 'Six raids, six places. Creep when the farmer looks away, hide behind a cow, and let the dog sleep.',
   },
   {
     slug: 'block-builder',
@@ -98,7 +98,7 @@ export const CASUAL_GAMES = [
     slug: 'before-or-after',
     name: 'Before or After',
     outcome: 'Daily history puzzle',
-    description: 'Put eight events from history in the right order. There’s a new puzzle every day.',
+    description: 'Help the fox postmaster put eight stamps from history in order. There’s a new puzzle every day.',
   },
   {
     slug: 'ping',
@@ -107,7 +107,7 @@ export const CASUAL_GAMES = [
     description: 'A pitch-black sea cave. You’re a fox who can only see by sonar, and something else can hear it.',
   },
   { slug: 'one-more-orbit', name: 'One More Orbit', outcome: 'Timing game', description: 'Swing a fox’s rocket from planet to planet. Let go at the right moment, before the planet pulls you in.' },
-  { slug: 'skyline', name: 'Skyline', outcome: 'Timing game', description: 'Tap to drop each floor. Every overhang falls away, leaving a narrower target for the next one.' },
+  { slug: 'skyline', name: 'Skyline', outcome: 'Timing game', description: 'A fox works the crane. Tap to drop each floor, and anything hanging over the edge falls away.' },
 ].map(card);
 
 /** Small tools that save you a bit of time */

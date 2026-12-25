@@ -1,8 +1,9 @@
 // Plays a run again from its starting number and the player's moves, and returns the real score.
 // The page never gets to say what it scored. Each function must match the game's own rules.
 import { COLS, distances, makeCave, rock } from './fast-cave.js';
-import { EVENTS } from './rules/events.js';
-import { LIVES, fits, pick, rightSlot } from './rules/game.js';
+import { EARLY, EVENTS } from './rules/events.js';
+import { LIVES, fits, puzzle, rightSlot } from './rules/game.js';
+import { play as sneak } from './rules/henhouse.js';
 import { makeGame } from './rules/crows-deck.js';
 import { play } from './rules/one-more-orbit.js';
 import { LONGEST, play as keepWatch } from './rules/the-last-lighthouse.js';
@@ -16,25 +17,8 @@ export const randomSource = (seed) => () => { seed = (Math.imul(1664525, seed) +
 const DT = 1 / 60, HOUR = 60 * 60 * 60; // steps in an hour, longer than anyone plays
 
 /** moves: [step, 1 or 0] each time the button goes down or up */
-function henhouse(seed, moves) {
-  const random = randomSource(seed), between = ([a, b]) => a + random() * (b - a);
-  const away = (n) => [Math.max(0.7, 1.7 - n * 0.12), Math.max(1.3, 3.2 - n * 0.2)], look = (n) => [0.9, Math.min(2.4, 1.5 + n * 0.1)];
-  const s = { hens: 0, beam: 0 };
-  const yard = () => { Object.assign(s, { x: 0, v: 0, torch: 'away', timer: between(away(s.hens)) + 0.4, dawn: 40, home: false }); const count = s.hens < 3 ? 2 : 1; s.bushes = Array.from({ length: count }, (_, i) => ((i + 0.35 + random() * 0.4) / count) * 0.8 + 0.08); };
-  let held = 0, next = 0, last = -1; yard();
-  for (const m of moves) { int(m?.[0], last + 1, HOUR); int(m[1], 0, 1); last = m[0]; }
-  for (let t = 0; t < HOUR; t++) {
-    if (!s.home && moves[next]?.[0] === t) held = moves[next++][1]; else check(moves[next]?.[0] !== t);
-    s.beam += ((s.torch === 'look' ? 1 : 0) - s.beam) * Math.min(1, DT * 13);
-    if (s.home) { s.torch = 'away'; s.since += DT; if (s.since > 1.85) yard(); continue; }
-    s.v += (held - s.v) * Math.min(1, DT * 9); s.x += s.v * 0.115 * DT; s.dawn -= DT; s.timer -= DT;
-    if (s.timer <= 0) { if (s.torch === 'away') { s.torch = 'warn'; s.timer = 0.6; } else if (s.torch === 'warn') { s.torch = 'look'; s.timer = between(look(s.hens)); } else { s.torch = 'away'; s.timer = between(away(s.hens)); } }
-    if (s.torch === 'look' && s.beam > 0.75 && s.v > 0.3 && !s.bushes.some((b) => Math.abs(b - s.x) < 0.045)) return s.hens;
-    if (s.dawn <= 0) return s.hens;
-    if (s.x >= 1) { s.hens++; s.home = true; s.since = 0; }
-  }
-  throw new BadRun();
-}
+/** moves: [step, held] whenever the button changes */
+function henhouse(seed, moves) { let last = -1; for (const m of moves) { last = int(m?.[0], last + 1, HOUR); int(m[1], 0, 1); } const points = sneak(seed, moves); check(points >= 0); return points; }
 
 /** moves: [step, 'p'] for a ping, [step, x, y] when the steering changes (hundredths) */
 function ping(seed, moves) {
@@ -111,7 +95,7 @@ function crowsDeck(seed, moves) { check(moves.length < 5000); const g = makeGame
 
 /** moves: the gap chosen for each event. Everyone has the same puzzle, so `day` stands in for the seed. */
 export function beforeOrAfter(day, moves) {
-  const [first, ...queue] = pick(EVENTS, day), line = [first]; let lives = LIVES, right = 0;
+  const [first, ...queue] = puzzle(EARLY, EVENTS, day), line = [first]; let lives = LIVES, right = 0;
   for (const slot of moves) { check(lives && queue.length); const e = queue.shift(), ok = fits(line, e, int(slot, 0, line.length)); line.splice(ok ? slot : rightSlot(line, e), 0, e); if (ok) right++; else lives--; }
   check(!lives || !queue.length); return { points: right, survived: lives > 0 };
 }
