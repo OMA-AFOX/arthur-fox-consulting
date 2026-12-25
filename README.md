@@ -18,6 +18,8 @@ npm run build
 `/experiments/` lists side projects. Each one is its own repo under [OMA-AFOX](https://github.com/OMA-AFOX) and is served from `/experiments/<slug>/`.
 They have no websites of their own: deploying this site copies in the `main` branch of each. So after changing an experiment, deploy this site to put it live.
 
+**The foxes you play as are all male, in every one of Arthur's games: he, him, his.** That includes the foxes in Tailwind, Foxglove, The Borrowed Crown and Fox Brawl. The exception is Juno, the singer from Teeth & Neon, who is female. Arthur asked for this on 25 December 2026, after the wrong word kept turning up.
+
 To add one, follow the note at the top of `src/data/experiments.ts`.
 
 ## Deploying
