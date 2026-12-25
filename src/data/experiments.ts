@@ -87,6 +87,7 @@ export const CORE_GAMES = [
 export const CASUAL_GAMES = [
   { slug: 'the-last-lighthouse', name: 'The Last Lighthouse', outcome: 'Arcade game', description: 'You’re a fox with one lamp. Swing the light round to keep ships off the rocks, and see off the Crow King on night seven.' },
   { slug: 'crows-deck', name: 'The Crow’s Deck', outcome: 'Memory game', description: 'Remember the cards and find the pairs before your candles go out. The Crow King deals, and he cheats.' },
+  { slug: 'foxtrot', name: 'Foxtrot', outcome: 'Snake game', description: 'Lead a line of lost cubs home through the snow. The longer it gets, the more it’s worth, and the more the Crow King wants it.' },
   { slug: 'one-more-orbit', name: 'One More Orbit', outcome: 'Timing game', description: 'Swing a fox’s rocket from planet to planet. Let go at the right moment, before the planet pulls you in.' },
   {
     slug: 'henhouse',

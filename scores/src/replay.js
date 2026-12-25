@@ -5,6 +5,7 @@ import { EVENTS } from './rules/events.js';
 import { play as placeAll } from './rules/game.js';
 import { play as sneak } from './rules/henhouse.js';
 import { makeGame } from './rules/crows-deck.js';
+import { replay as leadHome } from './rules/foxtrot.js';
 import { play } from './rules/one-more-orbit.js';
 import { LONGEST, play as keepWatch } from './rules/the-last-lighthouse.js';
 import { tower } from './rules/skyline.js';
@@ -90,6 +91,8 @@ function skyline(seed, moves) { const s = tower(seed); for (const t of moves) ch
 function oneMoreOrbit(seed, moves) { let last = -1; for (const t of moves) last = int(t, last + 1, HOUR); const points = play(seed, moves); check(points >= 0); return points; }
 /** moves: [step, direction, lamp turned up] when those change, or [step, 'k', offer] at dawn */
 function lastLighthouse(seed, moves) { let last = -1; for (const m of moves) { last = int(m?.[0], last, LONGEST); check(m.length === 3); int(m[2], 0, 2); if (m[1] !== 'k') int(m[1], 0, 719); } const points = keepWatch(seed, moves); check(points >= 0); return points; }
+/** moves: [step, way] for each turn: 0 up, 1 right, 2 down, 3 left */
+function foxtrot(seed, moves) { let last = -1; for (const m of moves) { check(m?.length === 2); last = int(m[0], last + 1, 40000); int(m[1], 0, 3); } const g = leadHome(seed, moves); check(g); return g.score; }
 /** moves: the place of each card turned over */
 function crowsDeck(seed, moves) { check(moves.length < 5000); const g = makeGame(seed); g.deal(); for (const m of moves) { const r = g.pick(int(m, 0, 23)); check(r); if (r.won) g.deal(); } check(g.over); return g.score; }
 
@@ -99,7 +102,7 @@ function beforeOrAfter(seed, moves) { const points = placeAll(EVENTS, seed, move
 /** moves: [step, buttons] whenever the buttons change. The score is the time in sixtieths of a second, so lower is better. */
 function tailwind(level, moves, hard) { let last = -1; for (const m of moves) { last = int(m?.[0], last + 1, 18000); int(m[1], 0, 15); } const s = again(LEVELS[level], moves, 18001, null, hard); check(s.won && s.used === moves.length); return s.t - s.won; }
 
-const GAMES = { henhouse, ping, 'before-or-after': beforeOrAfter, 'block-builder': blockBuilder, skyline, 'crows-deck': crowsDeck, 'one-more-orbit': oneMoreOrbit, 'the-last-lighthouse': lastLighthouse };
+const GAMES = { henhouse, ping, 'before-or-after': beforeOrAfter, 'block-builder': blockBuilder, skyline, 'crows-deck': crowsDeck, 'one-more-orbit': oneMoreOrbit, 'the-last-lighthouse': lastLighthouse, foxtrot };
 export const isGame = (g) => Object.hasOwn(GAMES, g) || g === 'tailwind' || /^tailwind-world-[2-7]$/.test(g) || tailwindLevel(g) > 0;
 /** The level a board belongs to, from 1, or 0 if it isn't one of Tailwind's levels. Each level has a second board, ending in `-hard`, for hard mode: three hearts and no checkpoints */
 export const tailwindLevel = (g) => { const n = Number(/^tailwind-([1-9]\d?)(-hard)?$/.exec(g)?.[1] ?? 0); return n <= LEVELS.length ? n : 0; };
