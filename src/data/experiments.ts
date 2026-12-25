@@ -67,8 +67,8 @@ export const HIGHLIGHTS: Highlight[] = [
   { path: 'overlap', focus: '88%', kind: 'App', name: 'Overlap', line: 'Find a meeting time that’s kind to every city.', cta: 'Open' },
   { path: 'the-last-lighthouse', focus: '66%', kind: 'New game', name: 'The Last Lighthouse', line: 'One lamp, a lot of ships, and a crow with a lantern of his own.', cta: 'Play' },
   { path: 'henhouse', focus: '36%', kind: 'Game', name: 'Henhouse', line: 'Creep when the farmer looks away. Freeze when he doesn’t.', cta: 'Play' },
+  { path: 'ping', focus: '62%', kind: 'Game', name: 'Ping', line: 'It’s pitch black, you can only see by sonar, and something can hear you.', cta: 'Play' },
   { path: 'yieldseeker-video', focus: '50%', kind: 'Video', name: 'YieldSeeker: put an agent on it', line: 'AI agents that look after your money while you sleep.', cta: 'Watch' },
-  { path: 'ping', focus: '48%', kind: 'Game', name: 'Ping', line: 'It’s pitch black, you can only see by sonar, and something can hear you.', cta: 'Play' },
   { path: 'one-more-orbit', focus: '60%', kind: 'Game', name: 'One More Orbit', line: 'Let go at the right moment and sail to the next planet.', cta: 'Play' },
 ].map(({ path, ...rest }) => ({ ...rest, image: `highlights/${path}.jpg`, url: `${import.meta.env.BASE_URL}experiments/${path}/` }));
 
@@ -84,6 +84,7 @@ export const CORE_GAMES = [
 export const CASUAL_GAMES = [
   { slug: 'the-last-lighthouse', name: 'The Last Lighthouse', outcome: 'Arcade game', description: 'You’re a fox with one lamp. Swing the light round to keep ships off the rocks, and see off the Crow King on night seven.' },
   { slug: 'crows-deck', name: 'The Crow’s Deck', outcome: 'Memory game', description: 'Remember the cards and find the pairs before your candles go out. The Crow King deals, and he cheats.' },
+  { slug: 'one-more-orbit', name: 'One More Orbit', outcome: 'Timing game', description: 'Swing a fox’s rocket from planet to planet. Let go at the right moment, before the planet pulls you in.' },
   {
     slug: 'henhouse',
     name: 'Henhouse',
@@ -102,14 +103,13 @@ export const CASUAL_GAMES = [
     outcome: 'History puzzle',
     description: 'Help the fox postmaster put stamps from history in order. Keep going, round after round, until your chances run out.',
   },
+  { slug: 'skyline', name: 'Skyline', outcome: 'Timing game', description: 'A fox works the crane. Tap to drop each floor, and anything hanging over the edge falls away.' },
   {
     slug: 'ping',
     name: 'Ping',
     outcome: 'Sonar survival',
     description: 'A pitch-black sea cave. You’re a fox who can only see by sonar, and something else can hear it.',
   },
-  { slug: 'one-more-orbit', name: 'One More Orbit', outcome: 'Timing game', description: 'Swing a fox’s rocket from planet to planet. Let go at the right moment, before the planet pulls you in.' },
-  { slug: 'skyline', name: 'Skyline', outcome: 'Timing game', description: 'A fox works the crane. Tap to drop each floor, and anything hanging over the edge falls away.' },
 ].map(card);
 
 /** Small tools that save you a bit of time */
