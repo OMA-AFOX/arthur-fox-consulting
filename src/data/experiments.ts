@@ -40,7 +40,7 @@ export const MUSIC = [
 export const VIDEO = [
   { slug: 'yieldseeker-video', name: 'YieldSeeker: put an agent on it', outcome: 'Film, 38 seconds', description: 'Meet the AI agents that look after your yield, your loans and your portfolio.' },
 ].map(card).concat([
-  { path: 'tailwind/video', picture: 'tailwind-video', name: 'Tailwind: the launch video', outcome: 'Trailer, 30 seconds', description: 'Eight levels and one very cross crow, filmed in the game. One tune passes from band to band as the levels change.' },
+  { path: 'tailwind/video', picture: 'tailwind-video', name: 'Tailwind: the launch video', outcome: 'Trailer, 55 seconds', description: 'Seven worlds and one very cross crow, filmed in the game. One tune passes from band to band as the worlds change.' },
 ].map(extra));
 
 export interface Highlight {
