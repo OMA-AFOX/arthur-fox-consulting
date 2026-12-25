@@ -97,8 +97,8 @@ export const CASUAL_GAMES = [
   {
     slug: 'before-or-after',
     name: 'Before or After',
-    outcome: 'Daily history puzzle',
-    description: 'Help the fox postmaster put eight stamps from history in order. There’s a new puzzle every day.',
+    outcome: 'History puzzle',
+    description: 'Help the fox postmaster put stamps from history in order. Keep going, round after round, until your chances run out.',
   },
   {
     slug: 'ping',

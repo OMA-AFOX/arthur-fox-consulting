@@ -1,5 +1,5 @@
 // afox-scores: the games' high scores, plus a cookie-free count of visits to the site.
-import { BadRun, beforeOrAfter, isGame } from './replay.js';
+import { BadRun, isGame } from './replay.js';
 import { Checker } from './checker.js';
 import { statsPage } from './stats.js';
 
@@ -30,15 +30,7 @@ async function times(db, game, week) {
 
 async function top(db, game, url) {
   if (game.startsWith('tailwind')) return times(db, game, url.searchParams.get('by') === 'week');
-  const by = url.searchParams.get('by'), puzzle = Math.trunc(Number(url.searchParams.get('day'))) || 0;
-  if (game === 'before-or-after' && by === 'streak') {
-    // The longest run of days in a row finished with a chance left. A run that has ended still counts.
-    const { results } = await db.prepare('SELECT tag, initials, puzzle FROM scores WHERE game = ? AND survived = 1 AND puzzle > ? ORDER BY tag, puzzle LIMIT 20000').bind(game, puzzle - 400).all();
-    const best = new Map(); let run = 0, last = null;
-    for (const r of results) { run = last && last.tag === r.tag && last.puzzle === r.puzzle - 1 ? run + 1 : 1; last = r; const b = best.get(r.tag); if (!b || run >= b.points) best.set(r.tag, { initials: r.initials, points: Math.max(run, b?.points ?? 0), tag: r.tag }); }
-    return [...best.values()].sort((a, b) => b.points - a.points).slice(0, 10);
-  }
-  const [where, args] = game === 'before-or-after' ? ['AND puzzle = ?', [puzzle]] : by === 'week' ? ['AND day > ?', [day() - 7]] : ['', []];
+  const [where, args] = url.searchParams.get('by') === 'week' ? ['AND day > ?', [day() - 7]] : ['', []];
   // One line per player: their best, with the initials they used for it
   return (await db.prepare(`SELECT initials, MAX(points) AS points, tag FROM scores WHERE game = ? ${where} GROUP BY tag ORDER BY points DESC, MIN(id) LIMIT 10`).bind(game, ...args).all()).results;
 }
@@ -55,14 +47,9 @@ async function post(db, game, run, env) {
   const tag = (await sha(key)).slice(0, 12); // the browser's own ID is never stored, only this fingerprint of it
   const sent = await db.prepare('SELECT COUNT(*) AS n FROM scores WHERE tag = ? AND day = ?').bind(tag, day()).first('n');
   if (sent >= 100) return [400, { error: 'That’s a lot of scores for one day. Come back tomorrow.' }];
-  let points, puzzle = null, survived = null, proof;
-  if (game === 'before-or-after') {
-    puzzle = Number(run.day); const now = day() - day(Date.UTC(2026, 0, 1)) + 1; // someone's "today" can be a day either side, and a waiting score a little older
-    if (!Number.isInteger(puzzle) || puzzle > now + 1 || puzzle < now - 7 || !Array.isArray(moves)) throw new BadRun();
-    const r = beforeOrAfter(puzzle, moves); points = r.points; survived = Number(r.survived); proof = `${game}:${puzzle}:${tag}`;
-  } else { points = await checked(env, tag, game, seed, moves); proof = `${game}:${await sha(JSON.stringify([seed, moves]))}`; }
+  const points = await checked(env, tag, game, seed, moves), proof = `${game}:${await sha(JSON.stringify([seed, moves]))}`;
   if (!points) return [400, { error: 'There’s nothing to post yet.' }];
-  const { meta } = await db.prepare('INSERT INTO scores (game, tag, initials, points, puzzle, survived, proof, day) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (proof) DO NOTHING').bind(game, tag, initials, points, puzzle, survived, proof, day()).run();
+  const { meta } = await db.prepare('INSERT INTO scores (game, tag, initials, points, proof, day) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (proof) DO NOTHING').bind(game, tag, initials, points, proof, day()).run();
   return [200, { points, repeat: !meta.changes }];
 }
 

@@ -1,8 +1,8 @@
 // Plays a run again from its starting number and the player's moves, and returns the real score.
 // The page never gets to say what it scored. Each function must match the game's own rules.
 import { COLS, distances, makeCave, rock } from './fast-cave.js';
-import { EARLY, EVENTS } from './rules/events.js';
-import { LIVES, fits, puzzle, rightSlot } from './rules/game.js';
+import { EVENTS } from './rules/events.js';
+import { play as placeAll } from './rules/game.js';
 import { play as sneak } from './rules/henhouse.js';
 import { makeGame } from './rules/crows-deck.js';
 import { play } from './rules/one-more-orbit.js';
@@ -93,18 +93,14 @@ function lastLighthouse(seed, moves) { let last = -1; for (const m of moves) { l
 /** moves: the place of each card turned over */
 function crowsDeck(seed, moves) { check(moves.length < 5000); const g = makeGame(seed); g.deal(); for (const m of moves) { const r = g.pick(int(m, 0, 23)); check(r); if (r.won) g.deal(); } check(g.over); return g.score; }
 
-/** moves: the gap chosen for each event. Everyone has the same puzzle, so `day` stands in for the seed. */
-export function beforeOrAfter(day, moves) {
-  const [first, ...queue] = puzzle(EARLY, EVENTS, day), line = [first]; let lives = LIVES, right = 0;
-  for (const slot of moves) { check(lives && queue.length); const e = queue.shift(), ok = fits(line, e, int(slot, 0, line.length)); line.splice(ok ? slot : rightSlot(line, e), 0, e); if (ok) right++; else lives--; }
-  check(!lives || !queue.length); return { points: right, survived: lives > 0 };
-}
+/** moves: the gap chosen for each event, round after round */
+function beforeOrAfter(seed, moves) { const points = placeAll(EVENTS, seed, moves); check(points >= 0); return points; }
 
 /** moves: [step, buttons] whenever the buttons change. The score is the time in sixtieths of a second, so lower is better. */
 function tailwind(level, moves) { let last = -1; for (const m of moves) { last = int(m?.[0], last + 1, 18000); int(m[1], 0, 15); } const s = again(LEVELS[level], moves, 18001); check(s.won && s.used === moves.length); return s.t - s.won; }
 
-const GAMES = { henhouse, ping, 'block-builder': blockBuilder, skyline, 'crows-deck': crowsDeck, 'one-more-orbit': oneMoreOrbit, 'the-last-lighthouse': lastLighthouse };
-export const isGame = (g) => Object.hasOwn(GAMES, g) || g === 'before-or-after' || g === 'tailwind' || /^tailwind-world-[2-7]$/.test(g) || tailwindLevel(g) > 0;
+const GAMES = { henhouse, ping, 'before-or-after': beforeOrAfter, 'block-builder': blockBuilder, skyline, 'crows-deck': crowsDeck, 'one-more-orbit': oneMoreOrbit, 'the-last-lighthouse': lastLighthouse };
+export const isGame = (g) => Object.hasOwn(GAMES, g) || g === 'tailwind' || /^tailwind-world-[2-7]$/.test(g) || tailwindLevel(g) > 0;
 /** The level a board belongs to, from 1, or 0 if it isn't one of Tailwind's levels */
 export const tailwindLevel = (g) => { const n = Number(/^tailwind-([1-9]\d?)$/.exec(g)?.[1] ?? 0); return n <= LEVELS.length ? n : 0; };
 export function replay(game, seed, moves) { check(Array.isArray(moves) && moves.length <= 60000); try { int(seed, 0, 4294967295); if (tailwindLevel(game)) return tailwind(tailwindLevel(game) - 1, moves); return GAMES[game](int(seed, 0, 4294967295), moves); } catch (e) { throw e instanceof BadRun ? e : new BadRun(); } }
