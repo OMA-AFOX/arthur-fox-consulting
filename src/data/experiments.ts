@@ -39,6 +39,7 @@ export const MUSIC = [
 
 export const VIDEO = [
   { path: 'teeth-and-neon/no-signal', picture: 'no-signal-video', name: 'No Signal', outcome: 'Music video, 3 minutes', description: 'Four foxes throw a phone in the river and drive north, into the lights. From the album Teeth & Neon.' },
+  { path: 'teeth-and-neon/music-video', picture: 'teeth-and-neon-video', name: 'Teeth & Neon', outcome: 'Music video, 3 minutes', description: 'A city locks its doors and hangs up a NO FOXES sign. Four foxes come in anyway. The title track of the album.' },
 ].map(extra).concat([
   { slug: 'yieldseeker-video', name: 'YieldSeeker: put an agent on it', outcome: 'Film, 38 seconds', description: 'Meet the AI agents that look after your yield, your loans and your portfolio.' },
 ].map(card), [
