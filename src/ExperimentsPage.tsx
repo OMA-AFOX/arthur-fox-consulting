@@ -8,6 +8,7 @@ import { useReveal } from './useReveal';
 
 const home = import.meta.env.BASE_URL;
 const GROUPS = [
+  // Core or casual goes by how complex a thing is, not its subject: Overlap and Worth Automating? are for work, but simple, so they're casual
   { title: 'Apps', parts: [{ name: 'Core apps', items: [...MONEY_APPS, ...EXPLORE_APPS] }, { name: 'Casual apps', items: EVERYDAY_APPS }] },
   { title: 'Games', parts: [{ name: 'Core games', items: CORE_GAMES }, { name: 'Casual games', items: CASUAL_GAMES }] },
   { title: 'Music', parts: [{ items: MUSIC }] },
