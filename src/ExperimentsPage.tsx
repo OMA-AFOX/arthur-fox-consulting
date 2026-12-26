@@ -8,7 +8,7 @@ import { useReveal } from './useReveal';
 
 const home = import.meta.env.BASE_URL;
 const GROUPS = [
-  { title: 'Apps', parts: [{ name: 'Everyday tools', items: EVERYDAY_APPS }, { name: 'Money, crypto and history', items: [...MONEY_APPS, ...EXPLORE_APPS] }] },
+  { title: 'Apps', parts: [{ name: 'Money and crypto', items: MONEY_APPS }, { name: 'Casual apps', items: [...EXPLORE_APPS, ...EVERYDAY_APPS] }] },
   { title: 'Games', parts: [{ name: 'Core games', items: CORE_GAMES }, { name: 'Casual games', items: CASUAL_GAMES }] },
   { title: 'Music', parts: [{ items: MUSIC }] },
   { title: 'Video', parts: [{ items: VIDEO }] },

@@ -140,7 +140,11 @@ export const EVERYDAY_APPS = [
 ].map(card);
 
 /** Apps about money, markets and crypto */
+// Adding Up and Dividing Up live in public/experiments until they have repositories of their own
 export const MONEY_APPS = [
+  { path: 'adding-up', picture: 'adding-up', name: 'Adding Up', outcome: 'Portfolio checker', description: 'See your stocks, crypto, cash, property and debts as one number, then replay 2008 or 2022 to see what a bad year would do.' },
+  { path: 'dividing-up', picture: 'dividing-up', name: 'Dividing Up', outcome: 'Budget tracker', description: 'See what’s left this month, and who owes whom when you share rent, bills or dinner.' },
+].map(extra).concat([
   {
     slug: 'sizing-up',
     name: 'Sizing Up',
@@ -153,7 +157,7 @@ export const MONEY_APPS = [
     outcome: 'Crypto safety',
     description: 'Paste a transaction and see what it would let someone do, in plain English.',
   },
-].map(card);
+].map(card));
 
 /** Things that have a website of their own, so these links leave this site */
 export const EXPLORE_APPS: SecondaryProject[] = [
