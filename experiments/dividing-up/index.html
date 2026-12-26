@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dividing Up · Arthur Fox</title>
+<meta name="description" content="A budget tracker that shows what’s left this month, and works out who owes whom when you share costs. It stays on your device.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Arthur Fox"><meta property="og:title" content="Dividing Up"><meta property="og:description" content="See what’s left this month, and who owes whom when you share costs. It stays on your device."><meta property="og:url" content="https://afox.im/experiments/dividing-up/"><meta property="og:image" content="https://afox.im/experiments-art/dividing-up.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3b1f4a">
+<link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <nav><a href="../">← Experiments</a><div class="set"><label><span class="sr">Currency</span><select id="cur"></select></label></div></nav>
+    <h1>Dividing Up</h1>
+    <div id="example" hidden><p><b>This is an example.</b> Have a look round, then add your own. What you enter stays in this browser.</p><button id="start">Start mine</button></div>
+    <div class="when"><button id="prev" aria-label="Month before">‹</button><b id="month" aria-live="polite"></b><button id="next" aria-label="Month after">›</button></div>
+    <section class="worth" aria-label="This month">
+      <div><p class="label" id="net-label"></p><p id="net"></p><p id="day"></p></div>
+      <dl id="sums"></dl>
+    </section>
+    <div class="views" role="group" aria-label="View"><button data-view="budget" aria-pressed="true">Budget</button><button data-view="shared" aria-pressed="false">Shared costs</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <p id="status" role="status" hidden></p>
+  <div id="budget">
+    <section id="empty" hidden><h2>Start with what comes in</h2><p>Add your pay, then your rent and regular bills. Set those to repeat and you’ll only enter them once.</p><div class="btns" style="margin-top:16px"><button class="main" data-add="in">Add income</button><button class="alt" data-add="out">Add a cost</button></div></section>
+    <div id="full">
+      <div>
+        <section aria-labelledby="split-h"><h2 id="split-h">Needs, wants and saving</h2><div id="bar" role="img"></div><table id="split"></table><p class="sub" id="split-note"></p></section>
+        <section aria-labelledby="cats-h"><div class="h"><h2 id="cats-h">Where it goes</h2><button id="aim" class="link" aria-expanded="false"></button></div><table id="cats"></table></section>
+        <section aria-labelledby="months-h"><h2 id="months-h">Six months of spending</h2><div id="months"></div></section>
+      </div>
+      <section aria-labelledby="list-h"><div class="h"><h2 id="list-h">In and out</h2><div class="btns"><button class="alt" data-add="in">Add income</button><button class="main" data-add="out">Add a cost</button></div></div><div id="list"></div></section>
+    </div>
+  </div>
+  <div id="shared" hidden>
+    <section aria-labelledby="people-h"><div class="h"><h2 id="people-h">Who owes whom</h2><button class="main" data-add="share">Add a shared cost</button></div><div id="people"></div><p class="sub">This tracks what’s between you and each person, up to today. Only your share counts in your budget.</p></section>
+    <section aria-labelledby="shared-h"><h2 id="shared-h">Shared costs</h2><div id="shared-list"></div></section>
+  </div>
+</main>
+<footer class="wrap">
+  <div class="acts"><button id="save">Save a backup</button><button id="load">Open a backup</button><button id="wipe">Delete everything</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+  <p>Your budget is saved only in this browser. Nothing you enter is sent anywhere, so clearing your browser’s data deletes it. Keep a backup.</p>
+  <p>The 50/30/20 split is a well-known rule of thumb, not financial advice. To see what you own and owe as well, try <a href="../adding-up/">Adding Up</a>.</p>
+</footer>
+<dialog id="dlg" aria-labelledby="dlg-h"><form id="form" method="dialog" novalidate><div class="h"><h2 id="dlg-h"></h2><button type="button" id="dlg-x" class="link">Close</button></div><div id="step"></div></form></dialog>
+<script type="module" src="main.js"></script>
+</body>
+</html>
