@@ -16,6 +16,8 @@ interface Entry {
   name: string;
   outcome: string;
   description: string;
+  /** A small label on the picture, such as "Under construction" */
+  tag?: string;
 }
 
 const card = ({ slug, ...rest }: Entry): SecondaryProject => ({
@@ -79,8 +81,8 @@ export const HIGHLIGHTS: Highlight[] = highlights.map(({ path, picture = path, .
 /** Games with more to them than a few minutes, of any kind */
 export const CORE_GAMES = [
   { slug: 'tailwind', name: 'Tailwind', outcome: 'Platform game', description: 'Seven worlds and 56 levels. Run, jump and glide on a fox’s tail to win back the stolen winds.' },
-  { slug: 'foxglove', name: 'Foxglove', outcome: 'Adventure, demo to play', description: 'A sunny valley, a thieving Crow King and a fox whose tail picks up whatever he dips it in.' },
-  { slug: 'the-borrowed-crown', name: 'Fox Fables: The Borrowed Crown', outcome: 'Role-playing game, under construction', description: 'Two childhood friends, a travelling theatre and an old crown that should have stayed lost.' },
+  { slug: 'foxglove', name: 'Foxglove', tag: 'Under construction', outcome: 'Adventure, demo to play', description: 'A sunny valley, a thieving Crow King and a fox whose tail picks up whatever he dips it in.' },
+  { slug: 'the-borrowed-crown', name: 'Fox Fables: The Borrowed Crown', tag: 'Under construction', outcome: 'Role-playing, demo to play', description: 'Two childhood friends, a travelling theatre and an old crown that should have stayed lost.' },
   { slug: 'fox-brawl', name: 'Fox Brawl', outcome: 'Platform fighter', description: 'Five fighters from five of these experiments, and five stages that don’t keep still. For one to four, or two on one keyboard.' },
 ].map(card);
 

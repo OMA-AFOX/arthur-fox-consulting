@@ -14,6 +14,7 @@ export function ProjectCard({ item }: { item: SecondaryProject }) {
           loading="lazy"
         />
         <span className="sec-sheen" aria-hidden="true" />
+        {item.tag ? <span className="sec-tag">{item.tag}</span> : null}
       </div>
       <div className="sec-info">
         <div className="sec-top">

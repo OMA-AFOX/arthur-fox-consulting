@@ -52,6 +52,8 @@ export interface FlagshipProject {
 export interface SecondaryProject {
   name: string;
   outcome: string;
+  /** A small label on the picture */
+  tag?: string;
   description: string;
   image: string;
   url?: string;
