@@ -138,7 +138,7 @@ function drawResult(t) {
 // Adding and changing
 const typeButtons = () => [...Object.entries(CLASSES), ['debt', DEBT]].map(([k, c]) => `<button type="button" data-type="${k}"><b>${c.one}</b><span>${c.hint}</span></button>`).join('');
 let draft = null;
-function begin() { if (example) { example = false; view = 'own'; draw(); } }
+function begin() { if (example) { document.body.classList.remove('wait'); example = false; view = 'own'; draw(); } }
 function open(h) {
   begin();
   draft = h ? { ...h } : null;
@@ -243,8 +243,9 @@ function wire() {
 function setCurs() { $('cur').innerHTML = Object.keys(CURS).filter((c) => fx[c] || c === me.cur).map((c) => `<option value="${c}"${c === me.cur ? ' selected' : ''}>${c}</option>`).join(''); }
 
 restore(); setCurs(); wire(); draw();
+if (example) document.body.classList.add('wait');
 try {
-  const r = await fetch(DATA);
+  const r = await fetch(DATA, { signal: AbortSignal.timeout(9000) });
   if (!r.ok) throw new Error(r.status);
   const d = await r.json();
   prices = index(d.items); all = [...prices.values()];
@@ -253,5 +254,5 @@ try {
   if (!example) for (const h of me.items) if (h.live && prices.get(h.live)) h.price = prices.get(h.live)[3];
   fresh = d.built; loaded = true;
   $('fresh').textContent = `Prices updated ${new Date(fresh).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}. Shares without round-the-clock trading use their last close.`;
-  setCurs(); draw();
-} catch { say('Live prices didn’t load, so this uses the last ones you saw. Reload to try again.'); draw(); }
+  document.body.classList.remove('wait'); setCurs(); draw();
+} catch { document.body.classList.remove('wait'); say('Live prices didn’t load, so this uses the last ones you saw. Reload to try again.'); draw(); }
