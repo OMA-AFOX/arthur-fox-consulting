@@ -335,7 +335,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     name: 'The Everything Timeline',
     category: 'Interactive Web',
     role: 'Creator & Builder',
-    metric: '50+ country packs · 114+ daily builds',
+    metric: '50+ country packs · 125+ daily builds',
     summary:
       'Explore history from the Big Bang to the age of AI, on a timeline and a 3D globe. AI researches and builds the updates every day. I approve them before anything goes live.',
     tags: ['Vite', '3D Globe', 'Canvas', 'AI-Assisted Dev'],
