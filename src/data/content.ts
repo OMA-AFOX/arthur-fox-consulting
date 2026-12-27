@@ -146,7 +146,7 @@ export const COPY = {
   faqLead: 'How I work, who you’ll work with, and how to get started.',
   closingTitle: 'Something to build, or work you’d rather hand to AI?',
   closingLead:
-    'Book 30 minutes with me. We’ll talk about what you’re building, where your team is losing time, and whether I’m the right person to help.',
+    'Book 30 minutes with me. We’ll talk about what you’re building, where your team is losing time, and what I’d do first.',
 };
 
 export const HERO_LEDGER: ProofStat[] = [
