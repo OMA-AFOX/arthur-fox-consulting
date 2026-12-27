@@ -103,7 +103,8 @@ export interface FaqItem {
 /*
  * The page's wording. The rule: plain words, but every section carries a number, a name or Arthur's
  * experience as a founder and CEO. $470M+ is already in the numbers strip, the work intro and the
- * story, so don't add it anywhere else. Older versions are in src/split-test, shown at
+ * story, so don't add it anywhere else. Say what Arthur does ("I lead", "I help", "I take responsibility for"), never
+ * what he "can" or "could" do, which sounds like asking for a chance. Older versions are in src/split-test, shown at
  * /homepage-split-test/, which nothing links to and search engines are told to skip.
  */
 
@@ -115,7 +116,7 @@ export const COPY = {
   heroNote: 'Founder to founder: you work directly with me, from the first call to launch.',
   servicesTitle: 'Two practices, one founder who still builds.',
   servicesLead:
-    'I can lead your engineering, build your product, or put AI to work inside your business. Either way, you work with me directly.',
+    'I lead your engineering, build your product, or put AI to work inside your business. Either way, you work with me directly, and I take responsibility for the result.',
   aiTitle: 'What internal AI actually looks like inside a team.',
   aiLead:
     'It works inside the tools your team already uses, so there’s no new app to remember to open. My own DeFi newsletter already works this way, running itself five days a week with no human input.',
@@ -647,7 +648,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Can you work with our existing team?',
     answer:
-      'Yes, most of my work is alongside a team. I can join your engineers as a fractional CTO, build a first version with a non-technical founder, or help department leads bring in AI without disrupting their week.',
+      'Yes, most of my work is alongside a team. I join your engineers as a fractional CTO, build a first version with a non-technical founder, or help department leads bring in AI without disrupting their week.',
   },
   {
     question: 'How is the work scoped and priced?',
@@ -657,7 +658,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'How soon can we start?',
     answer:
-      'I take on a few projects at a time alongside YieldSeeker. Book a 30-minute call, or email arthur@tokenpage.xyz with a few lines about what you’re building. I’ll tell you straight away if I can help and when I could start.',
+      'I take on a few projects at a time alongside YieldSeeker. Book a 30-minute call, or email arthur@tokenpage.xyz with a few lines about what you’re building. I’ll tell you straight away whether it’s a good fit and when we’d start.',
   },
 ];
 
