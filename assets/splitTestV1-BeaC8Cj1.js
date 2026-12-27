@@ -1,1 +1,0 @@
-import"./modulepreload-polyfill-B5Qt9EMX.js";import{c as r,j as t,r as o,C as e}from"./useReveal-U8ydLQUN.js";import{A as s}from"./App-BJT8VA5r.js";import{v as i}from"./v1-CKE8lrWH.js";r.createRoot(document.getElementById("root")).render(t.jsx(o.StrictMode,{children:t.jsx(e.Provider,{value:i,children:t.jsx(s,{})})}));
