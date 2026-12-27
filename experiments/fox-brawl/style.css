@@ -66,3 +66,5 @@ ul { margin: 0; padding-left: 1em; display: grid; gap: 0.2em; list-style: square
 @media (max-width: 640px) { .slots { grid-template-columns: 1fr 1fr; } #ways { gap: calc(var(--px) * 2); } .way { padding-inline: 0.1em; } .card { padding-right: 0.3em; } .card > div { min-width: 3.4em; } #select { --text: 18px; } }
 @media (max-height: 520px) and (min-width: 641px) { #select { --text: 15px; gap: 5px; } .who canvas, .gap { width: 52px; } .place img { height: 46px; object-fit: cover; } #note { --text: 17px; gap: 6px; } .runners .pick { height: 74px; } }
 @media (prefers-reduced-motion: reduce) { .pop, .hit { animation: none; } }
+footer.wrap { flex-wrap: wrap; } #note p:empty { display: none; }
+@media (max-width: 640px) { #ways { flex-wrap: wrap; } .way { flex: 1 1 40%; } }

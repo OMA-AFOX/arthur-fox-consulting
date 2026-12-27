@@ -6,6 +6,7 @@ import { TINT, makeShow } from './play.js';
 import { drawArena } from './arena.js';
 import { cast, damage, makeScene } from './scene.js';
 import { duck, follow, isQuiet, load, music, mute, pauseAll, sound, wake } from './sound.js';
+import { add, keep, load as loadSave, same } from './saves.js';
 import { FOOT, ORDER, outfit } from './sprites.js';
 import { STAGES } from './stages.js';
 import { frame } from './window.js';
@@ -21,7 +22,8 @@ const KINDS = { you: 'You', two: 'Player 2', easy: 'Easy', normal: 'Normal', har
 const $ = (id) => document.getElementById(id), root = document.body, canvas = $('stage');
 const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) k === 'class' ? (e.className = v) : k.includes('-') || k === 'role' ? e.setAttribute(k, v) : (e[k] = v); e.append(...kids); return e; };
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), thumbs = matchMedia('(pointer: coarse)');
-const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(`fox-brawl-${k}`)); localStorage.setItem(`fox-brawl-${k}`, JSON.stringify(v)); } catch { return null; } };
+// Everything that's kept. A save link adds to it
+let save = loadSave(), holds = true; const gift = await keep.fromLink(), hold = () => { holds = keep.write(save); }; let gave = ''; if (gift) { const both = add(save, gift); gave = same(both, save) ? 'You already have everything in that save.' : 'Save opened, and added to yours.'; save = both; hold(); } else if (gift === null) gave = 'That save link is broken. Ask for a new one.';
 const title = makeScene(canvas), show = makeShow(canvas, { onEvent }); let screen = 'title', px = 3, met = null, game = null;
 
 // ---- Windows and sizes. Everything is drawn in whole art pixels, so it stays sharp
@@ -30,7 +32,7 @@ const watch = new ResizeObserver((all) => all.forEach((e) => dress(e.target))); 
 const STILL = 3.55;
 function fit() {
   const dpr = devicePixelRatio || 1, W = innerWidth * dpr, H = innerHeight * dpr, tall = innerHeight >= innerWidth; let s;
-  if (screen === 'title' || screen === 'select') {
+  if (screen !== 'fight') {
     s = Math.max(1, Math.floor(Math.min(W / (tall ? 194 : 380), H / (tall ? 345 : 268)))); px = s / dpr;
     const w = Math.ceil(W / s), h = Math.ceil(H / s); title.size(w, h, Math.round((tall ? 0.36 : 0.42) * h) + (tall ? 10 : 0)); canvas.style.width = `${w * px}px`; canvas.style.height = `${h * px}px`;
     root.style.setProperty('--logo', tall ? `${Math.round(h * 0.09) * px}px` : `${5 * px}px`);
@@ -38,7 +40,7 @@ function fit() {
   root.style.setProperty('--px', `${px}px`); root.style.setProperty('--text', `${Math.max(16, Math.min(34, px * 9))}px`);
   const img = document.querySelector('h1 img'), size = () => { img.style.width = `${img.naturalWidth * px}px`; }; img.complete && img.naturalWidth ? size() : 0; img.onload = size;
   ['title', 'select', 'note'].forEach((id) => dress($(id)));
-  if (screen === 'title' || screen === 'select') paintTitle(STILL); else show.draw();
+  if (screen !== 'fight') paintTitle(STILL); else show.draw();
 }
 addEventListener('resize', fit);
 function go(to) { screen = to; root.dataset.screen = to; $('note').hidden = true; $('note').replaceChildren(); $('shout').textContent = ''; fit(); }
@@ -59,14 +61,15 @@ function meet(id) {
 $('ways').append(
   el('button', { type: 'button', class: 'way', textContent: 'Fight', onclick: () => { wake(); sound('pick'); openSelect('fight'); } }),
   el('button', { type: 'button', class: 'way', textContent: 'The Gauntlet', onclick: () => { wake(); sound('pick'); openSelect('gauntlet'); } }),
-  el('button', { type: 'button', class: 'way', textContent: 'How to play', onclick: () => { wake(); sound('pick'); openHelp(); } }));
+  el('button', { type: 'button', class: 'way', textContent: 'How to play', onclick: () => { wake(); sound('pick'); openHelp(); } }),
+  el('button', { type: 'button', class: 'way', textContent: 'Your save', onclick: () => { wake(); sound('pick'); openSave(); } }));
 arrows($('ways'), () => [...$('ways').children]);
 function arrows(box, list) { box.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const all = list(), i = all.indexOf(document.activeElement); if (i < 0) return; e.preventDefault(); all[(i + d + all.length) % all.length].focus(); }); }
 const paintTitle = (t) => { title.draw(calm.matches ? STILL : t, screen === 'title' ? met : null); if (screen === 'title') Object.entries(damage(calm.matches ? STILL : t)).forEach(([id, n]) => { const s = `${n}%`; if (numbers[id].textContent !== s) { numbers[id].textContent = s; numbers[id].style.color = heat(n); } }); };
 const heat = (n) => (n < 30 ? '#fffaf0' : n < 60 ? '#ffe9a0' : n < 90 ? '#ffc53d' : n < 130 ? '#ff8a4a' : '#ff5a5a');
 
 // ---- Choosing a match
-const setup = Object.assign({ slots: [['you', 'glider'], ['normal', 'badger'], ['off', 'knight'], ['off', 'crow']], stage: 'island', tricks: true, lives: 3, runner: 'glider' }, store('setup') ?? {}); let mode = 'fight';
+const setup = save.setup; let mode = 'fight';
 const thumbsOf = {};
 function snapshot(stage) { // a small picture of a stage
   if (thumbsOf[stage]) return thumbsOf[stage]; const c = document.createElement('canvas'); c.width = 300; c.height = 170; const m = F.newMatch({ stage }); for (let i = 0; i < 330; i++) F.step(m, [0, 0]); const cam = { x: 0, y: 30 };
@@ -77,14 +80,14 @@ const coatsFor = (ids) => ids.map((id, i) => ids.slice(0, i).filter((o) => o ===
 function cycle(list, now, d) { return list[(list.indexOf(now) + d + list.length) % list.length]; }
 function openSelect(which) { mode = which; go('select'); drawSelect(); $('select').querySelector('.go').focus({ preventScroll: true }); $('select').scrollTop = 0; music('theme'); }
 function drawSelect(keep) {
-  const save = () => store('setup', setup), redo = (key) => { save(); sound('move'); drawSelect(key); }, k = (key, props) => ({ type: 'button', 'data-key': key, ...props }), box = $('select');
+  const redo = (key) => { hold(); sound('move'); drawSelect(key); }, k = (key, props) => ({ type: 'button', 'data-key': key, ...props }), box = $('select');
   const back = el('button', k('back', { class: 'quiet', textContent: '← Back', onclick: () => { sound('back'); go('title'); meet(met); $('ways').children[0].focus(); } }));
   if (mode === 'gauntlet') {
-    const best = store('gauntlet') ?? {}, id = setup.runner;
+    const best = save.best, id = setup.runner, run = save.run;
     box.replaceChildren(el('header', {}, back, el('h2', { textContent: 'The Gauntlet' })), el('p', { textContent: 'Everyone else, one after another, each on their own ground. Then the Crow King, who has brought spare lives.' }),
       el('div', { class: 'runners', role: 'group', 'aria-label': 'Your fighter' }, ...ORDER.map((o) => el('button', k(o, { class: 'pick', 'aria-label': PEOPLE[o].name, 'aria-pressed': String(o === id), onclick: () => { setup.runner = o; redo(o); } }), portrait(o), best[o] ? el('span', { class: 'medal', textContent: '★' }) : ''))),
       el('div', {}, el('b', { textContent: PEOPLE[id].name }), el('p', { textContent: PEOPLE[id].line }), el('p', { class: 'dim', textContent: best[id] ? `Beaten in ${clock(best[id])}` : 'Not beaten yet' })),
-      el('footer', {}, el('button', k('go', { class: 'go', textContent: 'Start', onclick: () => startGauntlet(id) }))));
+      el('footer', {}, ...(run ? [el('button', k('new', { class: 'opt', textContent: 'Start again', onclick: () => startGauntlet(id) })), el('button', k('go', { class: 'go', textContent: `Carry on as ${PEOPLE[run.id].short}, round ${run.n + 1}`, onclick: () => fightRound(run) }))] : [el('button', k('go', { class: 'go', textContent: 'Start', onclick: () => startGauntlet(id) }))])));
   } else {
     const ids = setup.slots.map((s) => s[1]), playing = setup.slots.filter((s) => s[0] !== 'off'), coats = coatsFor(ids);
     const cards = setup.slots.map(([kind, id], i) => { const off = kind === 'off', name = `Fighter ${i + 1}`; return el('div', { class: `slot${off ? ' off' : ''}`, role: 'group', 'aria-label': name },
@@ -157,15 +160,15 @@ function startGauntlet(id) {
   const rest = ORDER.filter((o) => o !== id && o !== 'crow').sort(() => Math.random() - 0.5); const rounds = [...rest, ...(id === 'crow' ? [] : ['crow'])].map((o, i) => ({ id: o, level: ['easy', 'normal', 'normal', 'hard'][i], stage: PEOPLE[o].home }));
   rounds.push({ id: 'crow', level: 'hard', stage: 'roost', boss: true, coat: id === 'crow' ? 1 : 0 }); fightRound({ id, rounds, n: 0, frames: 0, tries: 0 });
 }
-function fightRound(run) { const r = run.rounds[run.n]; startMatch({ slots: [{ kind: 'you', id: run.id }, { kind: r.level, id: r.id }], stage: r.stage, lives: r.boss ? 3 : 2, run, extra: r.boss ? (m) => { m.fighters[1].lives = 5; } : undefined }); shoutFor(r.boss ? 'He’s brought spares' : `Round ${run.n + 1}`, 40); }
+function fightRound(run) { save.run = run; hold(); const r = run.rounds[run.n]; startMatch({ slots: [{ kind: 'you', id: run.id }, { kind: r.level, id: r.id }], stage: r.stage, lives: r.boss ? 3 : 2, run, extra: r.boss ? (m) => { m.fighters[1].lives = 5; } : undefined }); shoutFor(r.boss ? 'He’s brought spares' : `Round ${run.n + 1}`, 40); }
 function nextRound(won) {
   const run = game.run, note = $('note'), r = run.rounds[run.n]; run.frames += game.m.t; const more = won && run.n + 1 < run.rounds.length, next = more ? run.rounds[run.n + 1] : r; if (won) music('win');
   const leaveIt = el('button', { type: 'button', class: 'opt', textContent: 'Leave', onclick: leave });
   if (won && !more) {
-    const best = store('gauntlet') ?? {}, time = run.frames / 60, first = !best[run.id]; if (first || time < best[run.id]) best[run.id] = time; store('gauntlet', best);
+    const best = save.best, time = run.frames / 60; if (!best[run.id] || time < best[run.id]) best[run.id] = time; save.run = null; hold();
     note.replaceChildren(el('div', { class: 'winner' }, portrait(run.id), el('div', {}, el('h2', { textContent: 'The Gauntlet is yours' }), el('p', { textContent: `${clock(time)}, with ${run.tries === 0 ? 'no second tries' : run.tries === 1 ? 'one second try' : `${run.tries} second tries`}. The Crow King says it doesn’t count.` }))), el('footer', {}, el('button', { type: 'button', class: 'go', textContent: 'Lovely', onclick: leave })));
   } else {
-    if (won) run.n++; else run.tries++;
+    if (won) run.n++; else run.tries++; hold();
     note.replaceChildren(el('div', { class: 'winner' }, portrait(next.id), el('div', {}, el('h2', { textContent: won ? `Next: ${PEOPLE[next.id].name}` : `${PEOPLE[r.id].name} wins` }), el('p', { textContent: won ? (next.boss ? 'He’s asked for a rematch. He’s asked for five lives as well, and nobody stopped him.' : STAGES[next.stage].trick) : 'Have another go. It only costs you time.' }))), el('footer', {}, leaveIt, el('button', { type: 'button', class: 'go', textContent: won ? 'Fight!' : 'Try again', onclick: () => fightRound(run) })));
   }
   note.hidden = false; dress(note); note.querySelector('.go').focus();
@@ -181,6 +184,16 @@ function openHelp() {
   note.hidden = false; dress(note); note.querySelector('.go').focus();
 }
 
+// ---- Your save
+function openSave(said = '') {
+  go('help'); const note = $('note'), n = Object.keys(save.best).length, say = (t) => openSave(t), b = (textContent, onclick, cls = 'opt') => el('button', { type: 'button', class: cls, textContent, onclick });
+  note.replaceChildren(el('h2', { textContent: 'Your save' }), el('p', { textContent: `${n ? `You’ve beaten the Gauntlet with ${n === ORDER.length ? 'everybody' : n === 1 ? 'one fighter' : `${n} fighters`}.` : 'You haven’t beaten the Gauntlet yet.'}${save.run ? ` You’re on round ${save.run.n + 1} as ${PEOPLE[save.run.id].short}.` : ''}` }),
+    el('p', { class: 'dim', textContent: holds ? 'The game saves by itself, between rounds of the Gauntlet too. Use these to carry on in another browser, or to keep a copy. Opening a save adds it to yours.' : 'This browser isn’t keeping saves, perhaps because it’s a private window. Save to a file or copy a link before you go.' }),
+    el('p', { role: 'status', textContent: said }), el('footer', { class: 'wrap' }, b('Save to a file', async () => say(await keep.give(save))), b('Open a save file', async () => { const v = await keep.pick(); if (v === undefined) return; if (!v) return say('That isn’t a Fox Brawl save.'); const both = add(save, v), news = !same(both, save); Object.assign(save, { best: both.best, run: both.run }); hold(); say(news ? 'Added to yours.' : 'You already have everything in that save.'); }), b('Copy a save link', async () => say(await keep.copy(save)))),
+    el('footer', {}, b('Done', () => { sound('back'); go('title'); meet(met); $('ways').children[0].focus(); }, 'go')));
+  note.hidden = false; dress(note); note.querySelector('.go').focus();
+}
+
 // ---- Thumbs
 {
   const stick = $('stick'), knob = stick.firstElementChild, bits = { JUMP: F.JUMP, ATTACK: F.ATTACK, SPECIAL: F.SPECIAL, SHIELD: F.SHIELD }; let way = 0, down = 0, id = null; const send = () => setTouch(way | down);
@@ -192,8 +205,8 @@ const paintSound = () => { $('sound').textContent = isQuiet() ? 'Sound off' : 'S
 $('sound').onclick = () => { wake(); mute(!isQuiet()); paintSound(); if (!isQuiet() && screen !== 'fight') music('theme'); }; paintSound();
 addEventListener('pointerdown', () => { wake(); if (screen === 'title') music('theme'); }, { once: true }); addEventListener('keydown', (e) => { if (e.key === 'Tab') return; wake(); if (screen === 'title') music('theme'); }, { once: true });
 
-meet(null); go('title');
+meet(null); go('title'); hold(); if (gave) openSave(gave);
 document.fonts?.ready.then(() => ['title'].forEach((id) => { $(id).dataset.key = ''; dress($(id)); }));
 let last = 0; requestAnimationFrame(function tick(now) { requestAnimationFrame(tick); if (screen === 'fight') runMatch(now); else if (!calm.matches && now - last > 31) { last = now; paintTitle(now / 1000); } });
 // For checking the game by hand in the browser's console
-window.foxBrawl = { get game() { return game; }, startMatch, show, F, finish, duck };
+window.foxBrawl = { get save() { return save; }, nextRound, get game() { return game; }, startMatch, show, F, finish, duck };
