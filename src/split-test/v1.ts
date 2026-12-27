@@ -212,7 +212,7 @@ export const v1: Content = {
       summary:
         'Interactive visual history explorer spanning the Big Bang to the age of AI. Built with Vite, a custom high-performance HTML5 canvas timeline, an interactive 3D historical globe, and an AI-assisted daily build loop.',
       tags: ['Vite', '3D Globe', 'Canvas', 'AI-Assisted Dev'],
-      image: 'projects/everything-timeline-globe.png',
+      image: 'projects/everything-timeline-1700.jpg',
       imageAlt: 'The Everything Timeline 3D historical globe view',
       url: 'https://theeverythingtimeline.com',
     },

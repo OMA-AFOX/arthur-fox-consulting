@@ -339,8 +339,8 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     summary:
       'Explore history from the Big Bang to the age of AI, on a timeline and a 3D globe. AI researches and builds the updates every day. I approve them before anything goes live.',
     tags: ['Vite', '3D Globe', 'Canvas', 'AI-Assisted Dev'],
-    image: 'projects/everything-timeline-globe.png',
-    imageAlt: 'The Everything Timeline 3D historical globe view',
+    image: 'projects/everything-timeline-1700.jpg',
+    imageAlt: 'The Everything Timeline’s 3D globe showing the empires of 1700, from the Ottomans to the Safavids',
     url: 'https://theeverythingtimeline.com',
   },
   {
