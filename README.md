@@ -30,3 +30,7 @@ npm run deploy    # the same, then publish to the gh-pages branch
 ```
 
 Commit and push to `main` first. `npm run dev` shows this site but not the experiments themselves.
+
+## Saves in the core games
+
+Every core game keeps your place the same way: by itself, as a file, and as a link. What that means, the rules, and the code to copy into a new one are in [docs/game-saves](docs/game-saves/README.md).
