@@ -38,7 +38,7 @@ function fit() {
     root.style.setProperty('--logo', tall ? `${Math.round(h * 0.09) * px}px` : `${5 * px}px`);
   } else { s = Math.max(1, Math.floor(Math.min(W / (tall ? 290 : 400), H / (tall ? 420 : 226)))); px = s / dpr; const w = Math.ceil(W / s), h = Math.ceil(H / s); show.size(w, h, tall ? 0.5 : 0.7); canvas.style.width = `${w * px}px`; canvas.style.height = `${h * px}px`; }
   root.style.setProperty('--px', `${px}px`); root.style.setProperty('--text', `${Math.max(16, Math.min(34, px * 9))}px`);
-  const img = document.querySelector('h1 img'), size = () => { img.style.width = `${img.naturalWidth * px}px`; }; img.complete && img.naturalWidth ? size() : 0; img.onload = size;
+  document.querySelector('h1 img').style.width = `${(tall ? 173 : 220) * px}px`; // the title is smooth, so it can be any size
   ['title', 'select', 'note'].forEach((id) => dress($(id)));
   if (screen !== 'fight') paintTitle(STILL); else show.draw();
 }

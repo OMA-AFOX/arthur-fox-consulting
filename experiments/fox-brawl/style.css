@@ -5,7 +5,7 @@ html, body { height: 100%; margin: 0; overflow: hidden; }
 body { --px: 3px; --text: 27px; --pale: #c9cdf0; background: #2b56c4; color: #fffaf0; font: var(--text)/1 'Jersey 10', ui-monospace, monospace; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 #stage { position: fixed; left: 0; top: 0; image-rendering: pixelated; }
 h1 { position: fixed; left: 0; right: 0; top: var(--logo, 4%); margin: 0; text-align: center; pointer-events: none; font-size: 0; }
-h1 img, canvas, .place img { image-rendering: pixelated; }
+canvas, .place img { image-rendering: pixelated; }
 h2 { margin: 0; font-weight: 400; font-size: 1.35em; color: #ffe173; }
 p { margin: 0; text-wrap: pretty; } b, strong, th { font-weight: 400; } b { color: #ffe173; }
 .dim { color: var(--pale); }
