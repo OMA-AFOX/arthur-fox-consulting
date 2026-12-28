@@ -66,7 +66,7 @@ export interface Highlight {
  * public/highlights/<picture, or path>.jpg, with room at the bottom left for the words.
  */
 const highlights: (Omit<Highlight, 'image' | 'url'> & { path: string; picture?: string })[] = [
-  { path: 'tailwind', focus: '78%', kind: 'Game', name: 'Tailwind', line: 'A fox, seven worlds and a crow who stole the wind.', cta: 'Play' },
+  { path: 'tailwind', focus: '63%', kind: 'Game', name: 'Tailwind', line: 'A fox, seven worlds and a crow who stole the wind.', cta: 'Play' },
   { path: 'foxglove', focus: '80%', kind: 'Game', name: 'Foxglove', line: 'A sunny valley, a thieving Crow King and a very handy tail.', cta: 'Play the demo' },
   { path: 'teeth-and-neon/no-signal', picture: 'no-signal', focus: '50%', kind: 'Video', name: 'No Signal', line: 'Four foxes, one car and no phone signal: the music video.', cta: 'Watch' },
   { path: 'sizing-up', focus: '62%', kind: 'App', name: 'Sizing Up', line: 'What the world’s biggest things are worth, drawn to scale.', cta: 'Open' },
